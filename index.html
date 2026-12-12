@@ -221,10 +221,13 @@ async function loadLocal(id,onProg){
  const tryLoad=async extra=>{
   if(w){try{await w.exit()}catch(e){}}
   wLoaded=false;
-  w=new Wllama(WASM,{logger:LoggerWithoutDebug,suppressNativeLog:true,allowOffline:true});
-  await w.loadModelFromUrl({url:'https://huggingface.co/'+m.repo+'/resolve/main/'+m.file},Object.assign({},opts,extra));
+  const me=new Wllama(WASM,{logger:LoggerWithoutDebug,suppressNativeLog:true,allowOffline:true});
+  w=me;
+  await me.loadModelFromUrl({url:'https://huggingface.co/'+m.repo+'/resolve/main/'+m.file},Object.assign({},opts,extra));
+  if(w!==me){me.exit().catch(()=>{});throw new Error('yükleme iptal edildi')}
  };
- try{await tryLoad({})}catch(e){console.warn('GPU ile yüklenemedi, işlemciyle deneniyor',e);await tryLoad({n_gpu_layers:0})}
+ // Ekran kartı (WebGPU) iPhone'da takılabiliyor: yedek model her zaman işlemciyle çalışır.
+ await tryLoad({n_gpu_layers:0});
  wLoaded=true;
 }
 function ensureLocal(){
@@ -272,9 +275,19 @@ async function remote(msgs,signal,onText){
   }
  }
 }
+// Bekçi süreler: telefondaki model takılırsa sonsuza kadar bekletme.
+const LOAD_MS=180000,FIRST_MS=120000,IDLE_MS=60000;
+const fail=msg=>Object.assign(new Error(msg),{msg,timeout:true});
+function resetLocal(){const old=w;w=null;wLoaded=false;loading=null;if(old)old.exit().catch(()=>{})}
+function timeout(p,ms,msg){let t;return Promise.race([p,new Promise((_,rej)=>{t=setTimeout(()=>rej(fail(msg)),ms)})]).finally(()=>clearTimeout(t))}
 async function local(msgs,signal,onText){
- await w.createChatCompletion({messages:msgs,stream:true,abortSignal:signal,max_tokens:600,temperature:0.6,top_p:0.9,
-  onData:ch=>{const d=ch.choices&&ch.choices[0]&&ch.choices[0].delta;if(d&&d.content)onText(d.content)}});
+ let last=Date.now(),got=false,t;
+ const gen=w.createChatCompletion({messages:msgs,stream:true,abortSignal:signal,max_tokens:600,temperature:0.6,top_p:0.9,
+  onData:ch=>{const d=ch.choices&&ch.choices[0]&&ch.choices[0].delta;if(d&&d.content){got=true;last=Date.now();onText(d.content)}}});
+ const dog=new Promise((_,rej)=>{t=setInterval(()=>{if(Date.now()-last>(got?IDLE_MS:FIRST_MS))rej(fail(got?'Telefondaki model cevabın ortasında takıldı ve durduruldu. Tekrar dener misin?':'Telefondaki model 2 dakikada cevap veremedi ve durduruldu. Ayarlar\'dan Hafif yedeği dene; daha küçük olduğu için telefonda daha rahat çalışır.'))},2000)});
+ try{await Promise.race([gen,dog])}
+ catch(e){if(e.timeout)resetLocal();throw e}
+ finally{clearInterval(t)}
 }
 const remoteErr=e=>e.status===401||e.status===403?'Groq anahtarın geçersiz. Ayarlar\'dan yeni bir anahtar gir.':e.status===429?'Ücretsiz kullanım hakkın şimdilik doldu. Biraz bekleyip tekrar dene; yedek modeli indirirsen o arada o cevap verir.':'gpt-oss-120b şu an cevap veremedi, tekrar dener misin?';
 
@@ -293,7 +306,8 @@ async function ask(text){
  const onText=t=>{am.text+=t;if(!raf)raf=requestAnimationFrame(paint)};
  const runLocal=async()=>{
   am.by='Telefondaki model';
-  if(!wLoaded){am.text='';if(last)last.textContent='Telefondaki model hazırlanıyor…';await ensureLocal()}
+  if(!wLoaded){am.text='';if(last)last.textContent='Telefondaki model belleğe yükleniyor… İlk seferde 1 dakika kadar sürebilir.';await timeout(ensureLocal(),LOAD_MS,'Telefondaki model 3 dakikada yüklenemedi. Telefonun belleği yetmiyor olabilir; Ayarlar\'dan Hafif yedeği dene.').catch(e=>{if(e.timeout)resetLocal();throw e})}
+  if(last&&!am.text)last.textContent='Düşünüyor…';
   const h=prev.slice(-8);while(h.length&&h[0].role!=='user')h.shift();
   await local([{role:'system',content:sys()},...intro(),...h],ctl.signal,onText);
  };
