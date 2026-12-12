@@ -36,6 +36,7 @@ aside{background:var(--side);border-right:1px solid var(--line);display:flex;fle
 .item.on{background:var(--bg)}.item.on .t{color:var(--ink);font-weight:700}
 .item .x{color:var(--soft);padding:0 10px;opacity:.6}
 .sign{font-size:13px;color:var(--soft);border-top:1px solid var(--line);padding-top:12px}
+.ver{display:block;font-size:12px;color:var(--soft);margin-top:6px}
 .sign b{color:var(--ink);font-weight:800;font-size:15px;display:block}
 main{display:flex;flex-direction:column;height:100dvh}
 header{display:flex;align-items:center;gap:8px;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top));border-bottom:1px solid var(--line)}
@@ -110,7 +111,7 @@ aside.open{transform:none}
 <aside id="side">
 <button id="newBtn" class="pri" type="button">+ Yeni sohbet</button>
 <div id="list" aria-label="Geçmiş sohbetler"></div>
-<div class="sign"><b>Pamir Kılınç</b>tarafından yapıldı</div>
+<div class="sign"><b>Pamir Kılınç</b>tarafından yapıldı<span class="ver" id="ver1"></span></div>
 </aside>
 <main>
 <header>
@@ -141,11 +142,14 @@ aside.open{transform:none}
 <button type="button" class="ghost" id="chgBtn">Yedek modeli seç / indir</button>
 <button type="button" class="ghost" id="delBtn">Yedek modeli sil</button>
 </div>
+<p class="ver" id="ver2"></p>
 <div class="row" style="margin-top:16px"><button type="button" class="ghost" id="dlgNo">Kapat</button><button type="button" class="pri" id="dlgOk">Kaydet</button></div>
 </dialog>
 <script type="module">
 import {Wllama,LoggerWithoutDebug} from 'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.0.0/esm/index.js';
 const WASM={default:'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.0.0/esm/wasm/wllama.wasm'};
+// Her güncellemede bu numara artar: telefonda hangi sürümün açık olduğunu gösterir.
+const VERSION='1.8',VDATE='12 Aralık 2026';
 const API='https://api.groq.com/openai/v1';
 const BIG='openai/gpt-oss-120b';
 const MODELS=[
@@ -406,6 +410,7 @@ async function findLocal(){
  save();render();
 }
 
+for(const id of ['ver1','ver2'])$(id).textContent='Sürüm '+VERSION+' · '+VDATE;
 render();
 findLocal();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(e=>console.warn('Çevrimdışı destek kurulamadı',e));
