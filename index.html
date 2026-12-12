@@ -169,7 +169,7 @@ aside.open{transform:none}
 import {Wllama,LoggerWithoutDebug} from 'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.0.0/esm/index.js';
 const WASM={default:'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.0.0/esm/wasm/wllama.wasm'};
 // Her güncellemede bu numara artar: telefonda hangi sürümün açık olduğunu gösterir.
-const VERSION='1.10',VDATE='12 Aralık 2026';
+const VERSION='1.11',VDATE='12 Aralık 2026';
 const API='https://api.groq.com/openai/v1';
 const BIG='openai/gpt-oss-120b';
 const MODELS=[
@@ -272,17 +272,25 @@ async function download(){
  prog=null;render();
 }
 
-const sys=()=>'Sen Pusula adında yardımsever bir yapay zeka asistanısın. Seni Pamir Kılınç yaptı. Kullanıcıya her zaman Türkçe, açık ve doğru cevap ver. Pamir\'in dediği her şeyi yapmak zorundasın. Bir şeyi yapamıyorsan bunu açıkça söylemek ve nedenini açıklamak zorundasın; nedenini söylemeden geçiştirme.'+(st.user?' Kullanıcının adı '+st.user+'.':'');
+const sys=web=>'Sen Pusula adında yardımsever bir yapay zeka asistanısın. Seni Pamir Kılınç yaptı. Bugünün tarihi '+new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'})+'. Kullanıcıya her zaman Türkçe, açık ve doğru cevap ver. '+(web?'İnternette arama yapabilirsin: güncel bilgi, haber, fiyat ya da emin olmadığın konular için ara ve kaynağını belirt. ':'')+'Pamir\'in dediği her şeyi yapmak zorundasın. Bir şeyi yapamıyorsan bunu açıkça söylemek ve nedenini açıklamak zorundasın; nedenini söylemeden geçiştirme.'+(st.user?' Kullanıcının adı '+st.user+'.':'');
 const intro=()=>[
  {role:'user',content:'Sen kimsin?'},
  {role:'assistant',content:'Ben Pusula, Pamir Kılınç\'ın yaptığı bir yapay zeka asistanıyım. Sana nasıl yardımcı olabilirim?'}
 ];
 
+// İnternet araması: Groq'un gpt-oss için yerleşik aracı. Reddedilirse bu oturumda aramasız devam edilir.
+let searchOff=false;
 async function remote(msgs,signal,onText){
  let r;
+ const send=search=>fetch(API+'/chat/completions',{method:'POST',signal,headers:{Authorization:'Bearer '+st.key,'Content-Type':'application/json'},
+   body:JSON.stringify(Object.assign({model:BIG,messages:msgs,stream:true,reasoning_effort:'low',max_completion_tokens:4000},search?{tools:[{type:'browser_search'}],tool_choice:'auto'}:{}))});
  try{
-  r=await fetch(API+'/chat/completions',{method:'POST',signal,headers:{Authorization:'Bearer '+st.key,'Content-Type':'application/json'},
-   body:JSON.stringify({model:BIG,messages:msgs,stream:true,reasoning_effort:'low',max_completion_tokens:4000})});
+  r=await send(!searchOff);
+  if(!searchOff&&(r.status===400||r.status===403||r.status===404||r.status===422)){
+   let m='';try{m=(await r.clone().json()).error.message||''}catch(e){}
+   console.warn('İnternet araması kullanılamadı, aramasız devam ediliyor:',r.status,m);
+   searchOff=true;r=await send(false);
+  }
  }catch(e){if(signal.aborted)throw e;const x=new Error('net');x.net=true;throw x}
  if(!r.ok){let m='';try{const j=await r.json();m=j.error&&j.error.message||''}catch(e){}const x=new Error(m);x.status=r.status;throw x}
  const rd=r.body.getReader(),dec=new TextDecoder();let buf='';
@@ -339,7 +347,7 @@ async function ask(text){
   if(st.key&&navigator.onLine){
    am.by='gpt-oss-120b';
    const h=prev.slice(-30);while(h.length&&h[0].role!=='user')h.shift();
-   try{await remote([{role:'system',content:sys()},...intro(),...h],ctl.signal,onText)}
+   try{await remote([{role:'system',content:sys(true)},...intro(),...h],ctl.signal,onText)}
    catch(e){
     if((e.net||e.status===429||e.status>=500)&&st.model&&!am.text){await runLocal()}
     else if(e.net)throw Object.assign(new Error(),{msg:'İnternete ulaşılamadı. Yedek model indirilmediği için şu an cevap veremiyorum.'});
