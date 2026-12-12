@@ -72,6 +72,7 @@ header h1 small{display:block;font-size:12px;font-weight:500;color:var(--soft);m
 .model[aria-pressed=true]{border-color:var(--acc)}
 .model b{font-size:18px;display:block}
 .model span{display:block;color:var(--soft);font-size:14px}
+.model .ok{color:var(--ink);font-weight:700;margin-top:6px}
 .bar{height:10px;background:var(--side);border-radius:99px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .2s}
 .stat{text-align:center;color:var(--soft);font-size:14px;margin:0}
@@ -162,7 +163,7 @@ const fmt=t=>esc(t).split(/```[\w-]*\n?([\s\S]*?)(?:```|$)/).map((p,i)=>i%2?'<pr
 const mb=b=>(b/1048576).toLocaleString('tr-TR',{maximumFractionDigits:0})+' MB';
 const chat=()=>st.chats.find(c=>c.id===st.cur);
 const ready=()=>!!(st.key||st.model);
-let w=null,wLoaded=false,loading=null,busy=null,setup=!ready(),prog=null,errMsg='',keyErr='';
+let disk={},w=null,wLoaded=false,loading=null,busy=null,setup=!ready(),prog=null,errMsg='',keyErr='';
 
 function side(){
  $('list').innerHTML=st.chats.map(c=>'<div class="item'+(c.id===st.cur?' on':'')+'"><button type="button" class="t" data-id="'+esc(c.id)+'">'+esc(c.title)+'</button><button type="button" class="x" data-del="'+esc(c.id)+'" aria-label="Sil">✕</button></div>').join('');
@@ -178,6 +179,7 @@ function bubble(m,i){
  const cp=m.role==='assistant'&&m.text&&!m.err&&!m.wait?'<button type="button" class="copy" data-copy="'+i+'">Kopyala</button>':'';
  return '<div class="msg '+(m.role==='user'?'me':'ai')+'"><div><div class="bub">'+body+'</div>'+(m.role==='assistant'?'<div class="meta">'+tag+cp+'</div>':'')+'</div></div>';
 }
+const diskLine=id=>{const d=disk[id];if(!d)return '';return '<span class="ok">'+(d.done?'✓ Telefonda tam ('+mb(d.size)+')'+(st.model===id?' · kullanılıyor':''):'Yarım kaldı: '+mb(d.size)+' indi')+'</span>'};
 const logo='<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#pus"/></svg>';
 function setupView(){
  if(prog){
@@ -188,8 +190,8 @@ function setupView(){
  '<section class="card"><h3>1. gpt-oss-120b\'yi bağla (ücretsiz)</h3><ol><li><a href="https://console.groq.com" target="_blank" rel="noopener">console.groq.com</a> adresinde ücretsiz hesap aç. Kredi kartı gerekmez.</li><li><a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a> sayfasında “Create API Key” ile bir anahtar oluştur.</li><li>Anahtarı kopyalayıp buraya yapıştır.</li></ol>'+
  '<div class="field"><input id="keySetup" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="gsk_…" aria-label="Groq anahtarı" value="'+esc(st.key)+'"><button type="button" class="pri" id="keyGo">Bağla</button></div>'+(keyErr?'<p class="err">'+esc(keyErr)+'</p>':'')+'</section>'+
  '<section class="card"><h3>2. İnternetsiz yedek (isteğe bağlı)</h3>'+(errMsg?'<p class="err">'+esc(errMsg)+'</p>':'')+
- '<div class="models">'+MODELS.map(m=>'<button type="button" class="model" data-model="'+m.id+'" aria-pressed="'+(st.pick===m.id)+'"><b>'+m.name+(st.model===m.id?' · indirildi':'')+'</b><span>'+esc(m.info)+'</span></button>').join('')+'</div>'+
- '<button type="button" class="pri" id="goBtn">Yedeği indir</button><p class="stat">Wi-Fi\'a bağlıyken indirmeni öneririm.</p></section>'+
+ '<div class="models">'+MODELS.map(m=>'<button type="button" class="model" data-model="'+m.id+'" aria-pressed="'+(st.pick===m.id)+'"><b>'+m.name+'</b><span>'+esc(m.info)+'</span>'+diskLine(m.id)+'</button>').join('')+'</div>'+
+ '<button type="button" class="pri" id="goBtn">'+(disk[st.pick]&&disk[st.pick].done?'Bu yedeği kullan':disk[st.pick]?'Kaldığı yerden devam et':'Yedeği indir')+'</button><p class="stat">Wi-Fi\'a bağlıyken indirmeni öneririm.</p></section>'+
  (ready()?'<button type="button" class="ghost" id="doneBtn">Sohbete dön</button>':'')+'</div>';
 }
 function draw(){
@@ -235,6 +237,7 @@ async function download(){
  try{
   await loadLocal(st.pick,p=>{prog=p;draw()});
   st.model=st.pick;save();setup=false;
+  await findLocal();
  }catch(e){
   console.error(e);
   errMsg=navigator.onLine?'Model indirilemedi. Telefonda yeterli boş yer olduğundan emin olup tekrar dene; olmazsa hafif yedeği seç.':'İnternet yok. Yedek modeli indirmek için internete bağlan.';
@@ -342,11 +345,13 @@ $('msgs').addEventListener('click',async e=>{
  const cp=e.target.closest('[data-copy]');
  if(cp){const m=chat().msgs[+cp.dataset.copy];navigator.clipboard.writeText(m.text).then(()=>{cp.textContent='Kopyalandı'},()=>{cp.textContent='Kopyalanamadı'})}
 });
-$('setBtn').addEventListener('click',()=>{
+$('setBtn').addEventListener('click',async()=>{
  $('userIn').value=st.user;$('keyIn').value=st.key;$('keyMsg').textContent='Anahtar yalnızca bu telefonda saklanır.';$('keyMsg').className='';
- const m=MODELS.find(x=>x.id===st.model);
- $('mInfo').textContent=m?m.name+' indirildi ('+m.info.split('·')[0].trim()+').':'Henüz indirilmedi. İnternet yokken Pusula\'nın çalışması için indir.';
+ $('mInfo').textContent='Telefon kontrol ediliyor…';
  $('dlg').showModal();
+ await findLocal();
+ const lines=MODELS.filter(m=>disk[m.id]).map(m=>m.name+': '+(disk[m.id].done?'telefonda tam ('+mb(disk[m.id].size)+')'+(st.model===m.id?', kullanılıyor':''):'yarım kaldı ('+mb(disk[m.id].size)+' indi). "Yedek modeli seç / indir" ile kaldığı yerden devam et.'));
+ $('mInfo').textContent=lines.length?lines.join(' · '):'Telefonda yedek model yok. İnternet yokken Pusula\'nın çalışması için indir.';
 });
 $('dlgNo').addEventListener('click',()=>$('dlg').close());
 $('dlgOk').addEventListener('click',async()=>{
@@ -370,13 +375,21 @@ $('delBtn').addEventListener('click',async()=>{
 });
 addEventListener('online',status);addEventListener('offline',status);
 
+// Telefonda hangi model dosyası var, tam mı yarım mı?
+async function scan(){
+ const list=await (w||new Wllama(WASM,{logger:LoggerWithoutDebug})).cacheManager.list();
+ const r={};
+ for(const m of MODELS){
+  const e=list.find(x=>x.name.endsWith('_'+m.file));
+  if(e&&e.size>0)r[m.id]={size:e.size,done:!!(e.metadata&&e.metadata.originalURL)&&e.metadata.originalSize===e.size};
+ }
+ return r;
+}
 async function findLocal(){
- if(st.model)return;
- try{
-  const list=await new Wllama(WASM,{logger:LoggerWithoutDebug}).cacheManager.list();
-  const m=MODELS.find(x=>list.some(e=>e.name.endsWith('_'+x.file)&&e.size>1e8));
-  if(m){st.model=m.id;st.pick=m.id;save();if(setup&&!prog){setup=false}render()}
- }catch(e){console.warn('Önbellek okunamadı',e)}
+ try{disk=await scan()}catch(e){console.warn('Telefondaki dosyalar okunamadı',e);return}
+ if(st.model&&!(disk[st.model]&&disk[st.model].done)){st.model=null;wLoaded=false}
+ if(!st.model){const m=MODELS.find(x=>disk[x.id]&&disk[x.id].done);if(m){st.model=m.id;st.pick=m.id;if(setup&&!prog)setup=false}}
+ save();render();
 }
 
 render();
