@@ -5,6 +5,8 @@ Telefonda çalışan, açık kaynak yapay zeka asistanı.
 - **Asıl model:** gpt-oss-120b (Groq'un ücretsiz katmanı üzerinden)
 - **İnternetsiz yedek:** Qwen2.5 (telefonun tarayıcısında, [wllama](https://github.com/ngxson/wllama) ile çalışır)
 
+**Adres:** https://pmrkilinc-coder.github.io/Pusula/
+
 ## Kullanım
 
 1. Sayfayı iPhone'da Safari ile aç, Paylaş → **Ana Ekrana Ekle**.
