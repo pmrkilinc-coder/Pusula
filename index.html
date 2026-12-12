@@ -220,7 +220,7 @@ async function loadLocal(id,onProg){
   if(w){try{await w.exit()}catch(e){}}
   wLoaded=false;
   w=new Wllama(WASM,{logger:LoggerWithoutDebug,suppressNativeLog:true,allowOffline:true});
-  await w.loadModelFromHF({repo:m.repo,file:m.file},Object.assign({},opts,extra));
+  await w.loadModelFromUrl({url:'https://huggingface.co/'+m.repo+'/resolve/main/'+m.file},Object.assign({},opts,extra));
  };
  try{await tryLoad({})}catch(e){console.warn('GPU ile yüklenemedi, işlemciyle deneniyor',e);await tryLoad({n_gpu_layers:0})}
  wLoaded=true;
@@ -370,7 +370,18 @@ $('delBtn').addEventListener('click',async()=>{
 });
 addEventListener('online',status);addEventListener('offline',status);
 
+async function findLocal(){
+ if(st.model)return;
+ try{
+  const list=await new Wllama(WASM,{logger:LoggerWithoutDebug}).cacheManager.list();
+  const m=MODELS.find(x=>list.some(e=>e.name.endsWith('_'+x.file)&&e.size>1e8));
+  if(m){st.model=m.id;st.pick=m.id;save();if(setup&&!prog){setup=false}render()}
+ }catch(e){console.warn('Önbellek okunamadı',e)}
+}
+
 render();
+findLocal();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(e=>console.warn('Çevrimdışı destek kurulamadı',e));
 </script>
 </body>
 </html>
