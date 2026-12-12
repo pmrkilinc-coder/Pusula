@@ -327,7 +327,7 @@ async function ask(text){
   if(!am.text)am.text='(boş cevap geldi, tekrar dener misin?)';
  }catch(e){
   if(ctl.signal.aborted)am.text=am.text||'(durduruldu)';
-  else{console.error(e);am.err=true;am.text=e.msg||'Bir hata oldu. Sohbet çok uzadıysa yeni bir sohbet aç ve tekrar dene.'}
+  else{console.error(e);am.err=true;am.text=e.msg||'Bir hata oldu. Tekrar dener misin?\n\nAyrıntı: '+String(e&&(e.message||e)||'bilinmiyor').slice(0,300)}
  }
  busy=null;$('send').textContent='Gönder';$('send').classList.remove('stop');
  save();draw();

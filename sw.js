@@ -1,15 +1,18 @@
 // Pusula — Pamir Kılınç
 // İnternet yokken de açılabilmesi için sayfayı ve yapay zeka motorunu telefonda saklar.
 // Model dosyaları burada değil, motorun kendi deposunda saklanır.
-const CACHE = 'pusula-v3';
+const CACHE = 'pusula-v4';
 const WLLAMA = 'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.0.0/esm/';
+// iPhone (Safari) motorun uyumluluk sürümünü kullanır: onu da sakla.
+const COMPAT = 'https://cdn.jsdelivr.net/npm/@wllama/wllama-compat@4.0.0/wasm/wllama.wasm';
 const CORE = [
   'manifest.json',
   'icon-192.png',
   'icon-512.png',
   'apple-touch-icon.png',
   WLLAMA + 'index.js',
-  WLLAMA + 'wasm/wllama.wasm'
+  WLLAMA + 'wasm/wllama.wasm',
+  COMPAT
 ];
 
 self.addEventListener('install', e => {
@@ -34,7 +37,7 @@ self.addEventListener('activate', e => {
 });
 
 const isPage = r => r.mode === 'navigate';
-const isLib = u => u.startsWith(WLLAMA) || u.startsWith('https://fonts.googleapis.com/') || u.startsWith('https://fonts.gstatic.com/');
+const isLib = u => u.startsWith(WLLAMA) || u.startsWith(COMPAT) || u.startsWith('https://fonts.googleapis.com/') || u.startsWith('https://fonts.gstatic.com/');
 
 // Sayfa: önce internetten dene (güncellemeler gelsin), olmazsa telefondakini aç.
 async function page(req) {
