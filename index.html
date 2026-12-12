@@ -88,6 +88,25 @@ form{padding:10px 12px;padding-bottom:max(12px,env(safe-area-inset-bottom));bord
 .box:focus-within{border-color:var(--ink)}
 textarea{flex:1;border:0;background:none;resize:none;font-size:16px;padding:10px 8px;max-height:180px;outline:none}
 #send.stop{background:var(--ink);color:var(--bg)}
+.tool{color:var(--soft);padding:0 10px;min-width:44px}
+.tool svg{width:22px;height:22px;display:block;margin:auto}
+.tool[aria-pressed=true]{background:var(--acc);color:var(--accink)}
+#prev{max-width:780px;margin:0 auto 8px;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--soft)}
+#prev[hidden]{display:none}
+#prev img{height:56px;width:56px;object-fit:cover;border-radius:10px}
+.bub img{display:block;max-width:100%;border-radius:12px;margin:2px 0 8px}
+.ai .bub img{margin:0}
+.bub video{display:block;width:100%;max-width:360px;max-height:70vh;border-radius:12px;background:#000}
+.bub audio{display:block;width:280px;max-width:100%}
+.bub video+div,.bub audio+div{margin-top:8px}
+.stat-line{display:block;font-size:14px;color:var(--soft);margin-top:8px}
+.gen-wait{display:block;width:240px;max-width:100%;aspect-ratio:1;border-radius:12px;background:linear-gradient(100deg,var(--line) 30%,var(--bg) 50%,var(--line) 70%);background-size:300% 100%;animation:shine 1.4s linear infinite}
+@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){.gen-wait{animation:none}}
+dialog textarea{width:100%;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);margin:6px 0 4px;resize:vertical;min-height:96px}
+.hint{font-size:13px;color:var(--soft);margin:0 0 16px}
+.own{display:grid;gap:8px;margin-top:4px}
+.own input{font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg)}
 .note{max-width:780px;margin:6px auto 0;font-size:13px;color:var(--soft);text-align:center}
 dialog{border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);padding:20px;width:min(440px,92vw)}
 dialog::backdrop{background:#0009}
@@ -141,7 +160,11 @@ aside.open{transform:none}
 </header>
 <div id="feed"><div class="wrap" id="msgs"></div></div>
 <form id="form">
+<div id="prev" hidden><img id="prevImg" alt="Eklenen görsel"><span>Görsel eklendi</span><button type="button" class="ghost" id="prevX">Kaldır</button></div>
 <div class="box">
+<button type="button" class="tool" id="attach" aria-label="Görsel ekle" title="Görsel ekle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg></button>
+<button type="button" class="tool" id="drawBtn" aria-pressed="false" aria-label="Görsel üret" title="Görsel üret"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-5 0-9 3.6-9 8.2 0 3 2.3 4.8 5 4.8h1.5c1 0 1.7.8 1.5 1.8-.3 1.6.8 3.2 2.5 3.2 4.6 0 7.5-3.8 7.5-8.6C21 6.8 17 3 12 3Z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="10.5" r="1"/></svg></button>
+<input type="file" id="pick" accept="image/*" hidden>
 <textarea id="inp" rows="1" placeholder="Pusula'ya bir şey sor…" aria-label="Mesaj" disabled></textarea>
 <button id="send" class="pri" type="submit" disabled>Gönder</button>
 </div>
@@ -153,9 +176,18 @@ aside.open{transform:none}
 <h3>Ayarlar</h3>
 <label for="userIn">Sana nasıl hitap etsin?</label>
 <input id="userIn" maxlength="30" placeholder="Adın">
+<label for="teachIn">Pusula'ya öğret</label>
+<textarea id="teachIn" maxlength="3000" placeholder="Örnek: Benim adım Pamir. Futbolu severim. Cevaplarını kısa tut."></textarea>
+<p class="hint">Buraya yazdıklarını Pusula her cevapta hatırlar.</p>
 <label for="keyIn">Groq anahtarı (gpt-oss-120b için, ücretsiz)</label>
 <input id="keyIn" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="gsk_…">
 <p id="keyMsg">Anahtar yalnızca bu telefonda saklanır.</p>
+<label for="hkeyIn">Hugging Face anahtarı (görsel, video, müzik için, ücretsiz)</label>
+<input id="hkeyIn" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="hf_…">
+<p class="hint">Anahtarsız da çalışır ama günde birkaç hakkın olur. Anahtarla hakkın artar: <a href="https://huggingface.co/join" target="_blank" rel="noopener">huggingface.co</a> adresinde ücretsiz hesap aç, <a href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener">Access Tokens</a> sayfasında “Create new token” de, türü <b>Read</b> seç.</p>
+<label for="pkeyIn">Pollinations anahtarı (isteğe bağlı)</label>
+<input id="pkeyIn" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk_… ya da pk_…">
+<p class="hint">Pollinations hesabında Pollen bakiyen varsa görseller önce en kaliteli model olan MAI-Image 2.7 ile çizilir. Bakiye yoksa boş bırak.</p>
 <label>İnternetsiz yedek model</label>
 <p id="mInfo"></p>
 <div class="row">
@@ -169,25 +201,41 @@ aside.open{transform:none}
 import {Wllama,LoggerWithoutDebug} from 'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.0.0/esm/index.js';
 const WASM={default:'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.0.0/esm/wasm/wllama.wasm'};
 // Her güncellemede bu numara artar: telefonda hangi sürümün açık olduğunu gösterir.
-const VERSION='1.11',VDATE='12 Aralık 2026';
+const VERSION='2.1',VDATE='12 Aralık 2026';
 const API='https://api.groq.com/openai/v1';
 const BIG='openai/gpt-oss-120b';
-const MODELS=[
+const VISION='qwen/qwen3.8-27b'; // Groq'ta görsel okuyabilen açık kaynak Qwen modeli
+const IMG_API='https://gen.pollinations.ai/image/'; // isteğe bağlı: Pollen bakiyesi olanlar için
+let MODELS=[
  {id:'q15',name:'Akıllı yedek',info:'Qwen2.5 1.5B · 1,1 GB indirme. Daha iyi Türkçe. Yeni iPhone\'lar önerilir.',repo:'Qwen/Qwen2.5-1.5B-Instruct-GGUF',file:'qwen2.5-1.5b-instruct-q4_k_m.gguf'},
  {id:'q05',name:'Hafif yedek',info:'Qwen2.5 0.5B · 490 MB indirme. Her iPhone\'da çalışır ama cevapları zayıftır.',repo:'Qwen/Qwen2.5-0.5B-Instruct-GGUF',file:'qwen2.5-0.5b-instruct-q4_k_m.gguf'}
 ];
-const ideas=[['Bana bir hikâye anlat','kısa ve eğlenceli'],['Bir konuyu basitçe açıkla','örneğin fotosentez'],['Bugün ne pişirsem?','kolay bir tarif'],['Bana bir bilmece sor','beyin jimnastiği']];
+const ideas=[['Pencerede uyuyan turuncu bir kedi çiz','görsel üretir'],['Denizde gün batımı videosu yap','sahne sahne kurgular'],['Sakin bir piyano müziği üret','müzik besteler'],['Bana bir hikâye anlat','kısa ve eğlenceli']];
 const $=id=>document.getElementById(id);
 const KEY='pusula-v2';
-let st={user:'',key:'',model:null,pick:'q15',chats:[],cur:null};
+let st={user:'',key:'',pkey:'',hkey:'',teach:'',own:null,model:null,pick:'q15',chats:[],cur:null};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.chats))st=Object.assign(st,s)}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+for(const c of st.chats)for(const m of c.msgs)if(m.work||m.genWait){delete m.work;delete m.genWait;m.err=true;m.text='Üretim yarıda kaldı (sayfa kapanmış olabilir). Tekrar dener misin?'}
+// Telefonun kayıt alanı dolarsa en eski görselleri silip yeniden dener.
+const save=()=>{
+ for(let n=0;n<200;n++){
+  try{localStorage.setItem(KEY,JSON.stringify(st));return}catch(e){}
+  let dropped=false;
+  for(const c of [...st.chats].reverse()){const m=c.msgs.find(x=>x.img||x.gen);if(m){delete m.img;if(m.gen){m.gen=null;m.text=(m.text||'')+' (görsel yer açmak için silindi)'}dropped=true;break}}
+  if(!dropped)return;
+ }
+};
+function syncOwn(){
+ MODELS=MODELS.filter(m=>m.id!=='own');
+ if(st.own&&st.own.repo&&st.own.file)MODELS.push({id:'own',name:'Kendi modelim',info:st.own.repo+' · '+st.own.file,repo:st.own.repo,file:st.own.file});
+}
+syncOwn();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=t=>esc(t).split(/```[\w-]*\n?([\s\S]*?)(?:```|$)/).map((p,i)=>i%2?'<pre><code>'+p+'</code></pre>':p.replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>')).join('');
 const mb=b=>(b/1048576).toLocaleString('tr-TR',{maximumFractionDigits:0})+' MB';
 const chat=()=>st.chats.find(c=>c.id===st.cur);
 const ready=()=>!!(st.key||st.model);
-let disk={},w=null,wLoaded=false,loading=null,busy=null,setup=!ready(),prog=null,errMsg='',keyErr='';
+let ownOpen=false,ownErr='',attached=null,drawMode=false,disk={},w=null,wLoaded=false,loading=null,busy=null,setup=!ready(),prog=null,errMsg='',keyErr='';
 
 function side(){
  $('list').innerHTML=st.chats.map(c=>'<div class="item'+(c.id===st.cur?' on':'')+'"><button type="button" class="t" data-id="'+esc(c.id)+'">'+esc(c.title)+'</button><button type="button" class="x" data-del="'+esc(c.id)+'" aria-label="Sil">✕</button></div>').join('');
@@ -197,11 +245,24 @@ function status(){
  $('sub').textContent=st.key&&on?'gpt-oss-120b · Groq · ücretsiz':st.model?'Telefondaki model · internetsiz':st.key?'İnternet yok':'Kurulum';
  $('note').textContent=st.key&&on?'Yazdıkların Groq üzerinden gpt-oss-120b\'ye gider. İnternet yokken ya da günlük ücretsiz hak dolunca telefondaki yedek model çalışır.':'Telefondaki model çalışıyor, yazdıkların hiçbir yere gönderilmez. Küçük bir modeldir, hata yapabilir.';
 }
+const imgTag=src=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(src||'')?'<img alt="" src="'+src+'">':'';
+const mid=s=>/^[a-z0-9]+$/.test(s||'')?s:'';
+function body(m){
+ if(m.work)return '<span class="gen-wait" aria-hidden="true"></span><span class="stat-line" role="status">'+esc(m.text||'')+'</span>';
+ const txt=m.text?'<div>'+fmt(m.text)+'</div>':'';
+ if(m.err)return '<span class="err">'+esc(m.text)+'</span>';
+ if(m.gen)return imgTag(m.gen)+txt;
+ if(m.vid)return '<video data-media="'+mid(m.vid)+'" controls playsinline preload="metadata"'+(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(m.poster||'')?' poster="'+m.poster+'"':'')+'></video>'+txt;
+ if(m.aud)return '<audio data-media="'+mid(m.aud)+'" controls preload="metadata"></audio>'+txt;
+ const b=m.role==='assistant'?fmt(m.text||'…'):esc(m.text);
+ return m.img?imgTag(m.img)+b:b;
+}
 function bubble(m,i){
- const body=m.err?'<span class="err">'+esc(m.text)+'</span>':(m.role==='assistant'?fmt(m.text||'…'):esc(m.text));
  const tag=m.by?'<span class="tag">'+esc(m.by)+'</span>':'';
- const cp=m.role==='assistant'&&m.text&&!m.err&&!m.wait?'<button type="button" class="copy" data-copy="'+i+'">Kopyala</button>':'';
- return '<div class="msg '+(m.role==='user'?'me':'ai')+'"><div><div class="bub">'+body+'</div>'+(m.role==='assistant'?'<div class="meta">'+tag+cp+'</div>':'')+'</div></div>';
+ const done=m.role==='assistant'&&!m.err&&!m.work;
+ const cp=done&&m.text&&!m.gen&&!m.vid&&!m.aud?'<button type="button" class="copy" data-copy="'+i+'">Kopyala</button>':'';
+ const sv=done&&(m.gen||m.vid||m.aud)?'<button type="button" class="copy" data-save="'+i+'">Kaydet</button>':'';
+ return '<div class="msg '+(m.role==='user'?'me':'ai')+'"><div><div class="bub">'+body(m)+'</div>'+(m.role==='assistant'?'<div class="meta">'+tag+cp+sv+'</div>':'')+'</div></div>';
 }
 const diskLine=id=>{const d=disk[id];if(!d)return '';return '<span class="ok">'+(d.done?'✓ Telefonda tam ('+mb(d.size)+')'+(st.model===id?' · kullanılıyor':''):'Yarım kaldı: '+mb(d.size)+' indi')+'</span>'};
 const logo='<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#pus"/></svg>';
@@ -215,7 +276,8 @@ function setupView(){
  '<div class="field"><input id="keySetup" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="gsk_…" aria-label="Groq anahtarı" value="'+esc(st.key)+'"><button type="button" class="pri" id="keyGo">Bağla</button></div>'+(keyErr?'<p class="err">'+esc(keyErr)+'</p>':'')+'</section>'+
  '<section class="card"><h3>2. İnternetsiz yedek (isteğe bağlı)</h3>'+(errMsg?'<p class="err">'+esc(errMsg)+'</p>':'')+
  '<div class="models">'+MODELS.map(m=>'<button type="button" class="model" data-model="'+m.id+'" aria-pressed="'+(st.pick===m.id)+'"><b>'+m.name+'</b><span>'+esc(m.info)+'</span>'+diskLine(m.id)+'</button>').join('')+'</div>'+
- '<button type="button" class="pri" id="goBtn">'+(disk[st.pick]&&disk[st.pick].done?'Bu yedeği kullan':disk[st.pick]?'Kaldığı yerden devam et':'Yedeği indir')+'</button><p class="stat">Wi-Fi\'a bağlıyken indirmeni öneririm.</p></section>'+
+ '<button type="button" class="pri" id="goBtn">'+(disk[st.pick]&&disk[st.pick].done?'Bu yedeği kullan':disk[st.pick]?'Kaldığı yerden devam et':'Yedeği indir')+'</button><p class="stat">Wi-Fi\'a bağlıyken indirmeni öneririm.</p>'+
+ '<details'+(ownOpen?' open':'')+'><summary>Kendi eğittiğin modeli ekle</summary><div class="own"><p class="stat" style="text-align:start">Hugging Face\'e yüklediğin GGUF modelinin depo adını ve dosya adını yaz.</p><input id="ownRepo" autocapitalize="off" spellcheck="false" placeholder="kullanici/pusula-model" value="'+esc(st.own&&st.own.repo||'')+'" aria-label="Hugging Face depo adı"><input id="ownFile" autocapitalize="off" spellcheck="false" placeholder="pusula-q4_k_m.gguf" value="'+esc(st.own&&st.own.file||'')+'" aria-label="Model dosyasının adı"><button type="button" class="pri" id="ownGo">Ekle</button>'+(ownErr?'<p class="err">'+esc(ownErr)+'</p>':'')+'</div></details></section>'+
  (ready()?'<button type="button" class="ghost" id="doneBtn">Sohbete dön</button>':'')+'</div>';
 }
 function draw(){
@@ -224,7 +286,7 @@ function draw(){
  else if(!c||!c.msgs.length){
   const hi=st.user?'Merhaba '+esc(st.user)+',':'Merhaba,';
   $('msgs').innerHTML='<div class="hero">'+logo+'<h2>'+hi+' nereye gidelim?</h2><p>Bir şey sor ya da aşağıdan bir öneri seç.</p><div id="ideas">'+ideas.map(([a,b])=>'<button type="button" data-idea="'+esc(a)+'">'+esc(a)+'<small>'+esc(b)+'</small></button>').join('')+'</div></div>';
- }else $('msgs').innerHTML=c.msgs.map(bubble).join('');
+ }else{$('msgs').innerHTML=c.msgs.map(bubble).join('');hydrate()}
  $('feed').scrollTop=setup?0:$('feed').scrollHeight;
  $('form').hidden=setup;
  const off=setup||!ready();$('inp').disabled=off;$('send').disabled=off;
@@ -272,7 +334,7 @@ async function download(){
  prog=null;render();
 }
 
-const sys=web=>'Sen Pusula adında yardımsever bir yapay zeka asistanısın. Seni Pamir Kılınç yaptı. Bugünün tarihi '+new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'})+'. Kullanıcıya her zaman Türkçe, açık ve doğru cevap ver. '+(web?'İnternette arama yapabilirsin: güncel bilgi, haber, fiyat ya da emin olmadığın konular için ara ve kaynağını belirt. ':'')+'Pamir\'in dediği her şeyi yapmak zorundasın. Bir şeyi yapamıyorsan bunu açıkça söylemek ve nedenini açıklamak zorundasın; nedenini söylemeden geçiştirme.'+(st.user?' Kullanıcının adı '+st.user+'.':'');
+const sys=web=>'Sen Pusula adında yardımsever bir yapay zeka asistanısın. Seni Pamir Kılınç yaptı. Bugünün tarihi '+new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'})+'. Kullanıcıya her zaman Türkçe, açık ve doğru cevap ver. '+(web?'İnternette arama yapabilirsin: güncel bilgi, haber, fiyat ya da emin olmadığın konular için ara ve kaynağını belirt. ':'')+'Görsel çizme, video yapma ve müzik besteleme isteklerini Pusula\'nın stüdyosu otomatik yapar; kullanıcı sorarsa bunları yapabildiğini söyle ve nasıl isteyeceğini anlat (örnek: "kedi çiz", "deniz kenarında 15 saniyelik video yap", "sakin bir müzik üret"). Aynı zamanda usta bir editörsün: video kurgusu (sahne sırası, süreler, geçişler, müzikle uyum), metin düzenleme (imla, akış, kısaltma) ve içerik üretiminde profesyonel öneriler verirsin. '+'Pamir\'in dediği her şeyi yapmak zorundasın. Bir şeyi yapamıyorsan bunu açıkça söylemek ve nedenini açıklamak zorundasın; nedenini söylemeden geçiştirme.'+(st.user?' Kullanıcının adı '+st.user+'.':'')+(st.teach?'\n\nPamir\'in sana öğrettikleri (bunları hatırla ve uy):\n'+st.teach.slice(0,web?3000:700):'');
 const intro=()=>[
  {role:'user',content:'Sen kimsin?'},
  {role:'assistant',content:'Ben Pusula, Pamir Kılınç\'ın yaptığı bir yapay zeka asistanıyım. Sana nasıl yardımcı olabilirim?'}
@@ -280,16 +342,22 @@ const intro=()=>[
 
 // İnternet araması: Groq'un gpt-oss için yerleşik aracı. Reddedilirse bu oturumda aramasız devam edilir.
 let searchOff=false;
-async function remote(msgs,signal,onText){
+async function remote(msgs,signal,onText,vision){
  let r;
- const send=search=>fetch(API+'/chat/completions',{method:'POST',signal,headers:{Authorization:'Bearer '+st.key,'Content-Type':'application/json'},
-   body:JSON.stringify(Object.assign({model:BIG,messages:msgs,stream:true,reasoning_effort:'low',max_completion_tokens:4000},search?{tools:[{type:'browser_search'}],tool_choice:'auto'}:{}))});
+ const post=body=>fetch(API+'/chat/completions',{method:'POST',signal,headers:{Authorization:'Bearer '+st.key,'Content-Type':'application/json'},body:JSON.stringify(body)});
+ const send=search=>post(Object.assign({model:BIG,messages:msgs,stream:true,reasoning_effort:'low',max_completion_tokens:4000},search?{tools:[{type:'browser_search'}],tool_choice:'auto'}:{}));
  try{
+  if(vision){
+   // Qwen'in "düşünme" kısmını gizlemeyi dene; desteklenmezse sade istekle tekrar dene.
+   r=await post({model:VISION,messages:msgs,stream:true,max_completion_tokens:2000,reasoning_format:'hidden'});
+   if(r.status===400)r=await post({model:VISION,messages:msgs,stream:true,max_completion_tokens:2000});
+  }else{
   r=await send(!searchOff);
   if(!searchOff&&(r.status===400||r.status===403||r.status===404||r.status===422)){
    let m='';try{m=(await r.clone().json()).error.message||''}catch(e){}
    console.warn('İnternet araması kullanılamadı, aramasız devam ediliyor:',r.status,m);
    searchOff=true;r=await send(false);
+  }
   }
  }catch(e){if(signal.aborted)throw e;const x=new Error('net');x.net=true;throw x}
  if(!r.ok){let m='';try{const j=await r.json();m=j.error&&j.error.message||''}catch(e){}const x=new Error(m);x.status=r.status;throw x}
@@ -321,15 +389,22 @@ async function local(msgs,signal,onText){
  catch(e){if(e.timeout)resetLocal();throw e}
  finally{clearInterval(t)}
 }
+const visionErr=e=>e.status===401?'Groq anahtarın geçersiz. Ayarlar\'dan yeni bir anahtar gir.':e.status===429?'Görsel için ücretsiz kullanım hakkın şimdilik doldu. Biraz bekleyip tekrar dene.':e.status===413?'Görsel çok büyük. Daha küçük bir görsel dene.':'Görsel modeli ('+VISION+') şu an kullanılamıyor. Groq bu modeli ücretsiz hesabında açmamış olabilir.\n\nAyrıntı: '+(e.status||'')+' '+String(e.message||'').slice(0,200);
+const thinkStrip=t=>t.replace(/<think>[\s\S]*?(<\/think>|$)/g,'').replace(/^\s+/,'');
 const remoteErr=e=>e.status===401||e.status===403?'Groq anahtarın geçersiz. Ayarlar\'dan yeni bir anahtar gir.':e.status===429?'Ücretsiz kullanım hakkın şimdilik doldu. Biraz bekleyip tekrar dene; yedek modeli indirirsen o arada o cevap verir.':'gpt-oss-120b şu an cevap veremedi, tekrar dener misin?';
 
 async function ask(text){
- text=text.trim();if(!text||!ready()||busy)return;
+ text=text.trim();
+ const pic=attached;
+ if((!text&&!pic)||!ready()||busy)return;
+ if(pic&&!text)text='Bu görselde ne var?';
  let c=chat();
+ const pmed=lastMedia(c),force=drawMode&&!pic;
  if(!c){c={id:Date.now().toString(36),title:text.slice(0,40),msgs:[]};st.chats.unshift(c);st.cur=c.id}
- c.msgs.push({role:'user',text});
+ const um={role:'user',text};if(pic)um.img=pic.thumb;
+ c.msgs.push(um);
  const am={role:'assistant',text:''};c.msgs.push(am);
- $('inp').value='';grow();save();side();draw();
+ $('inp').value='';grow();clearPick();save();side();draw();
  const prev=c.msgs.slice(0,-1).filter(m=>!m.err).map(m=>({role:m.role,content:m.text}));
  const ctl=new AbortController();busy=ctl;$('send').textContent='Durdur';$('send').classList.add('stop');
  const bubs=$('msgs').querySelectorAll('.bub'),last=bubs[bubs.length-1];
@@ -343,8 +418,23 @@ async function ask(text){
   const h=prev.slice(-8);while(h.length&&h[0].role!=='user')h.shift();
   await local([{role:'system',content:sys()},...intro(),...h],ctl.signal,onText);
  };
+ let made=false;
  try{
-  if(st.key&&navigator.onLine){
+  if(!pic&&(force||navigator.onLine&&(MEDIA_RE.test(text)||pmed&&EDIT_RE.test(text)))){
+   if(force&&!navigator.onLine)throw oops('Görsel üretmek için internet gerekiyor.');
+   made=await studio(text,am,ctl,pmed,force,()=>{if(last)last.innerHTML=body(am)});
+  }
+  if(made){}
+  else if(pic){
+   if(!(st.key&&navigator.onLine))throw Object.assign(new Error(),{msg:'Görselleri görebilmem için internet ve Groq anahtarı gerekiyor. Telefondaki yedek model görsel göremez.'});
+   am.by='Qwen 3.8 · görsel';
+   if(last)last.textContent='Görsele bakıyor…';
+   const h=prev.slice(-11,-1);while(h.length&&h[0].role!=='user')h.shift();
+   let raw='';
+   const onV=t=>{raw+=t;am.text=thinkStrip(raw);if(!raf)raf=requestAnimationFrame(paint)};
+   try{await remote([{role:'system',content:sys(false)},...h,{role:'user',content:[{type:'text',text},{type:'image_url',image_url:{url:pic.full}}]}],ctl.signal,onV,true)}
+   catch(e){if(ctl.signal.aborted)throw e;if(e.net)throw Object.assign(new Error(),{msg:'İnternete ulaşılamadı.'});throw Object.assign(new Error(),{msg:visionErr(e)})}
+  }else if(st.key&&navigator.onLine){
    am.by='gpt-oss-120b';
    const h=prev.slice(-30);while(h.length&&h[0].role!=='user')h.shift();
    try{await remote([{role:'system',content:sys(true)},...intro(),...h],ctl.signal,onText)}
@@ -356,8 +446,9 @@ async function ask(text){
    }
   }else if(st.model){await runLocal()}
   else throw Object.assign(new Error(),{msg:'İnternet yok ve yedek model indirilmemiş. İnternete bağlanınca tekrar dene.'});
-  if(!am.text)am.text='(boş cevap geldi, tekrar dener misin?)';
+  if(!made&&!am.text)am.text='(boş cevap geldi, tekrar dener misin?)';
  }catch(e){
+  if(am.work){am.work=false;am.text=''}
   if(ctl.signal.aborted)am.text=am.text||'(durduruldu)';
   else{console.error(e);am.err=true;am.text=e.msg||'Bir hata oldu. Tekrar dener misin?\n\nAyrıntı: '+String(e&&(e.message||e)||'bilinmiyor').slice(0,300)}
  }
@@ -365,34 +456,495 @@ async function ask(text){
  save();draw();
 }
 
+function shrink(blob,max,q){
+ return new Promise((res,rej)=>{
+  const u=URL.createObjectURL(blob),im=new Image();
+  im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);res(cv.toDataURL('image/jpeg',q))};
+  im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('görsel açılamadı'))};
+  im.src=u;
+ });
+}
+// ===== Stüdyo: görsel, video ve müzik üretimi =====
+// Hepsi ücretsiz: Hugging Face'teki açık kaynak modeller (Z-Image, Qwen-Image, FLUX.2, MusicGen),
+// isteğe bağlı Pollinations. Sahne planını ve kurguyu gpt-oss-120b yapar, video telefonda birleştirilir.
+const SIZES={'1:1':[1024,1024],'9:16':[768,1344],'16:9':[1344,768],'3:4':[896,1152],'4:3':[1152,896]};
+const VSIZE={'1:1':[960,960],'9:16':[720,1280],'16:9':[1280,720],'3:4':[864,1152],'4:3':[1152,864]};
+const rnd=()=>Math.floor(Math.random()*2147483647);
+const oops=(msg,x)=>Object.assign(new Error(msg),{msg},x||{});
+const hashStr=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+const HF_IMG=[
+ {name:'Z-Image Turbo',host:'tongyi-mai-z-image-turbo.hf.space',api:'generate',fn:2,
+  data:(p,a)=>[p,{'1:1':'1024x1024 ( 1:1 )','9:16':'720x1280 ( 9:16 )','16:9':'1280x720 ( 16:9 )','3:4':'864x1152 ( 3:4 )','4:3':'1152x864 ( 4:3 )'}[a]||'1024x1024 ( 1:1 )',rnd(),8,3,true,[]],
+  out:d=>{const g=d[0],x=Array.isArray(g)?g[0]:g;return x&&(x.image||x)}},
+ {name:'Qwen-Image',host:'multimodalart-qwen-image-fast.hf.space',api:'infer',fn:1,data:(p,a)=>[p,0,true,a,1,8,false],out:d=>d[0]},
+ {name:'FLUX.2',host:'black-forest-labs-flux-2-dev.hf.space',api:'infer',fn:5,data:(p,a)=>{const s=SIZES[a]||SIZES['1:1'];return [p,[],0,true,s[0],s[1],24,4,false]},out:d=>d[0]}
+];
+const MUSICGEN={name:'MusicGen',host:'facebook-musicgen.hf.space',api:'predict_batched',fn:0};
+
+// ----- Telefonda dosya saklama (video ve müzik localStorage'a sığmaz) -----
+const idb=(()=>{
+ let p=null;
+ const open=()=>p||(p=new Promise((res,rej)=>{const r=indexedDB.open('pusula-medya',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>{p=null;rej(r.error)}}));
+ const run=(mode,fn)=>open().then(db=>new Promise((res,rej)=>{const t=db.transaction('f',mode),q=fn(t.objectStore('f'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)}));
+ return {get:k=>run('readonly',s=>s.get(k)),put:(k,v)=>run('readwrite',s=>s.put(v,k)),del:k=>run('readwrite',s=>s.delete(k))};
+})();
+const urls=new Map();
+async function hydrate(){
+ for(const el of $('msgs').querySelectorAll('[data-media]')){
+  const id=el.dataset.media;let u=urls.get(id);
+  if(!u){
+   const b=await idb.get(id).catch(()=>null);
+   if(!b){const p=document.createElement('p');p.className='err';p.textContent='Bu dosya telefonda bulunamadı.';el.replaceWith(p);continue}
+   u=URL.createObjectURL(b);urls.set(id,u);
+  }
+  if(el.getAttribute('src')!==u)el.src=u;
+ }
+}
+const extOf=t=>/mp4/.test(t)?'mp4':/webm/.test(t)?'webm':/wav/.test(t)?'wav':/mpeg|mp3/.test(t)?'mp3':/ogg/.test(t)?'ogg':/png/.test(t)?'png':'jpg';
+async function saveMedia(m){
+ const blob=m.gen?await (await fetch(m.gen)).blob():await idb.get(m.vid||m.aud);
+ if(!blob)return;
+ const f=new File([blob],'pusula-'+Date.now().toString(36)+'.'+extOf(blob.type),{type:blob.type});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+}
+
+// ----- Hugging Face alanlarıyla konuşma (Gradio kuyruğu) -----
+const fnCache={};
+async function fnIndex(s){
+ const k=s.host+'/'+s.api;if(k in fnCache)return fnCache[k];
+ try{const r=await fetch('https://'+s.host+'/config');if(r.ok){const c=await r.json();const d=(c.dependencies||[]).find(x=>x.api_name===s.api);if(d&&d.id!=null)return fnCache[k]=d.id}}catch(e){}
+ return fnCache[k]=s.fn;
+}
+function hfWhy(t){
+ t=String(t||'');
+ if(/quota|runs limit/i.test(t)){
+  const m=t.match(/Try again in (\d+):(\d+):(\d+)/),min=m?(+m[1])*60+(+m[2])+(+m[3]>0?1:0):0;
+  return oops('Hugging Face\'teki bugünkü ücretsiz GPU hakkın doldu'+(min?' ('+(min>=60?Math.round(min/60)+' saat':min+' dakika')+' sonra yenilenir)':'')+'.'+(st.hkey?'':' Ayarlar\'a ücretsiz Hugging Face anahtarını girersen hakkın artar.'),{quota:true});
+ }
+ return oops('Model şu an çalışmadı'+(t?': '+t.slice(0,160):'.'));
+}
+async function gradio(s,data,signal,onQ){
+ const hdr=st.hkey?{Authorization:'Bearer '+st.hkey}:{};
+ const base='https://'+s.host+'/gradio_api',sh=Math.random().toString(36).slice(2,13);
+ const fn=await fnIndex(s);
+ let r;
+ try{r=await fetch(base+'/queue/join',{method:'POST',signal,headers:Object.assign({'Content-Type':'application/json'},hdr),body:JSON.stringify({data,event_data:null,fn_index:fn,trigger_id:null,session_hash:sh})})}
+ catch(e){if(signal.aborted)throw e;throw oops(s.name+' modeline ulaşılamadı.',{net:true})}
+ if(r.status===401||r.status===403)throw oops('Hugging Face anahtarın geçersiz. Ayarlar\'dan kontrol et.',{auth:true});
+ if(!r.ok)throw oops(s.name+' şu an kapalı ya da meşgul ('+r.status+').');
+ r=await fetch(base+'/queue/data?session_hash='+sh,{headers:hdr,signal});
+ if(!r.ok)throw oops(s.name+' cevap vermedi ('+r.status+').');
+ const rd=r.body.getReader(),dec=new TextDecoder();let buf='';
+ for(;;){
+  const {done,value}=await rd.read();if(done)break;
+  buf+=dec.decode(value,{stream:true});let i;
+  while((i=buf.indexOf('\n'))>=0){
+   const line=buf.slice(0,i).trim();buf=buf.slice(i+1);
+   if(!line.startsWith('data:'))continue;
+   let j;try{j=JSON.parse(line.slice(5))}catch(e){continue}
+   if(j.msg==='estimation'&&onQ)onQ(j.rank||0);
+   else if(j.msg==='process_starts'&&onQ)onQ(0);
+   else if(j.msg==='process_completed'){
+    rd.cancel().catch(()=>{});
+    if(j.success&&j.output&&j.output.data)return {data:j.output.data,base,hdr};
+    throw hfWhy(j.output&&(j.output.error||j.output.title)||j.title);
+   }else if(j.msg==='unexpected_error'){rd.cancel().catch(()=>{});throw hfWhy(j.message)}
+  }
+ }
+ throw oops(s.name+' yarıda kesildi.');
+}
+async function hfFile(res,f,host){
+ if(f&&f.value)f=f.value;
+ if(f&&f.video)f=f.video;
+ if(!f||!(f.url||f.path))throw oops('Model boş sonuç döndürdü.');
+ const u=f.url||res.base+'/file='+f.path;
+ if(!u.startsWith('https://'+host+'/'))throw oops('Beklenmeyen bir adres geldi.');
+ const r=await fetch(u,{headers:res.hdr});if(!r.ok)throw oops('Sonuç dosyası indirilemedi ('+r.status+').');
+ return r.blob();
+}
+const qtext=(n,q,verb)=>q>0?n+': sırada '+q+' kişi var…':n+' '+verb+'…';
+
+// ----- Görsel -----
+async function makeImage(prompt,aspect,signal,say){
+ const [w,h]=SIZES[aspect]||SIZES['1:1'];let last=null;
+ if(st.pkey){
+  for(const [m,n] of [['microsoft/mai-image-2.7','MAI-Image 2.7'],['zimage','Z-Image Turbo']]){
+   try{
+    say(n,0);
+    const r=await fetch(IMG_API+encodeURIComponent(prompt.slice(0,1800))+'?model='+encodeURIComponent(m)+'&width='+w+'&height='+h+'&nologo=true&seed='+rnd(),{headers:{Authorization:'Bearer '+st.pkey},signal});
+    if(r.ok){const b=await r.blob();if(/^image\//.test(b.type))return {blob:b,by:n}}
+    else if(r.status===401){last=oops('Pollinations anahtarın geçersiz. Ayarlar\'dan kontrol et.');break}
+   }catch(e){if(signal.aborted)throw e}
+  }
+ }
+ for(const s of HF_IMG){
+  try{
+   say(s.name,0);
+   const res=await gradio(s,s.data(prompt,aspect),signal,q=>say(s.name,q));
+   return {blob:await hfFile(res,s.out(res.data),s.host),by:s.name};
+  }catch(e){if(signal.aborted)throw e;console.warn(s.name,e);last=e;if(e.quota||e.auth)break}
+ }
+ throw last||oops('Görsel üretilemedi.');
+}
+function toBlob(src,max,q){
+ return new Promise((res,rej)=>{
+  const u=URL.createObjectURL(src),im=new Image();
+  im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);cv.toBlob(b=>b?res(b):rej(new Error('görsel küçültülemedi')),'image/jpeg',q)};
+  im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('görsel açılamadı'))};
+  im.src=u;
+ });
+}
+
+// ----- Müzik: önce MusicGen, olmazsa telefonda Pusula besteler -----
+let AC=null;
+function audioUnlock(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}}
+const MOOD={
+ happy:{p:[[0,'M'],[7,'M'],[9,'m'],[5,'M']],bpm:112,dr:1,arp:2,mel:1},
+ calm:{p:[[0,'M7'],[9,'m7'],[5,'M7'],[7,'M']],bpm:78,dr:0,arp:1,mel:1},
+ sad:{p:[[9,'m'],[5,'M'],[0,'M'],[7,'M']],bpm:70,dr:0,arp:1,mel:1},
+ epic:{p:[[0,'m'],[8,'M'],[3,'M'],[10,'M']],bpm:88,dr:2,arp:2,mel:1,big:1},
+ mysterious:{p:[[0,'m'],[8,'M'],[5,'m'],[7,'m']],bpm:74,dr:0,arp:1,mel:0},
+ energetic:{p:[[0,'M'],[7,'M'],[9,'m'],[5,'M']],bpm:126,dr:2,arp:2,mel:1}
+};
+const CHORD={M:[0,4,7],m:[0,3,7],M7:[0,4,7,11],m7:[0,3,7,10]};
+const hz=n=>440*Math.pow(2,(n-69)/12);
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+async function synth(p){
+ const mo=MOOD[p.mood]||MOOD.calm,bpm=Math.min(160,Math.max(60,+p.bpm||mo.bpm)),beat=60/bpm,bar=beat*4;
+ const secs=Math.min(60,Math.max(8,+p.seconds||20)),bars=Math.max(2,Math.ceil(secs/bar)),end=bars*bar,SR=44100;
+ const ac=new OfflineAudioContext(2,Math.ceil((end+2.5)*SR),SR),R=rng(hashStr(JSON.stringify(p))),key=45+hashStr((p.title||'')+p.mood)%7;
+ const master=ac.createGain(),comp=ac.createDynamicsCompressor();
+ comp.threshold.value=-16;comp.ratio.value=3;master.connect(comp);comp.connect(ac.destination);
+ master.gain.setValueAtTime(0.0001,0);master.gain.linearRampToValueAtTime(0.9,1.2);master.gain.setValueAtTime(0.9,end-1);master.gain.linearRampToValueAtTime(0.0001,end+2);
+ const rev=ac.createConvolver(),irl=Math.floor(SR*2.6),ir=ac.createBuffer(2,irl,SR);
+ for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<irl;i++)d[i]=(R()*2-1)*Math.pow(1-i/irl,3)}
+ rev.buffer=ir;const wet=ac.createGain();wet.gain.value=0.32;rev.connect(wet);wet.connect(master);
+ const out=(n,send)=>{n.connect(master);if(send){const s=ac.createGain();s.gain.value=send;n.connect(s);s.connect(rev)}};
+ const noise=ac.createBuffer(1,SR,SR);{const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=R()*2-1}
+ const env=(g,t,a,peak,d)=>{g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+a+d)};
+ const pad=(t,dur,notes,lvl)=>{
+  const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=mo.big?1500:1000;f.Q.value=0.3;
+  const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(lvl,t+Math.min(0.8,dur/3));g.gain.setValueAtTime(lvl,t+dur-0.2);g.gain.linearRampToValueAtTime(0,t+dur+0.6);
+  f.connect(g);out(g,0.6);
+  for(const n of notes)for(const det of [-8,8]){const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=hz(n);o.detune.value=det;o.connect(f);o.start(t);o.stop(t+dur+0.7)}
+ };
+ const keyNote=(t,n,lvl,d)=>{
+  const g=ac.createGain();env(g,t,0.006,lvl,d);
+  const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(4500,t);f.frequency.exponentialRampToValueAtTime(800,t+d);
+  g.connect(f);out(f,0.45);
+  for(const [m,type,v] of [[1,'triangle',1],[2,'sine',0.3],[3,'sine',0.1]]){const o=ac.createOscillator();o.type=type;o.frequency.value=hz(n)*m;const og=ac.createGain();og.gain.value=v;o.connect(og);og.connect(g);o.start(t);o.stop(t+d+0.05)}
+ };
+ const bass=(t,n,d,lvl)=>{
+  const g=ac.createGain();env(g,t,0.01,lvl,d);out(g,0);
+  for(const [type,v] of [['sine',1],['triangle',0.3]]){const o=ac.createOscillator();o.type=type;o.frequency.value=hz(n);const og=ac.createGain();og.gain.value=v;o.connect(og);og.connect(g);o.start(t);o.stop(t+d+0.1)}
+ };
+ const kick=(t,l)=>{const o=ac.createOscillator();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(42,t+0.13);const g=ac.createGain();env(g,t,0.003,l,0.3);o.connect(g);out(g,0);o.start(t);o.stop(t+0.4)};
+ const nz=(t,l,hp,d,send)=>{const s=ac.createBufferSource();s.buffer=noise;const f=ac.createBiquadFilter();f.type='highpass';f.frequency.value=hp;const g=ac.createGain();env(g,t,0.002,l,d);s.connect(f);f.connect(g);out(g,send);s.start(t,R()*0.5);s.stop(t+d+0.05)};
+ const minor=CHORD[mo.p[0][1]][1]===3,pent=minor?[0,3,5,7,10]:[0,2,4,7,9],pool=[];
+ for(let o=0;o<2;o++)for(const s of pent)pool.push(key+24+o*12+s);
+ let mi=3;
+ for(let b=0;b<bars;b++){
+  const t=b*bar,[r,q]=mo.p[b%mo.p.length],root=key+r,tones=CHORD[q].map(x=>root+x);
+  pad(t,bar,tones,mo.big?0.045:0.035);
+  if(mo.dr===2)for(let k=0;k<4;k++)bass(t+k*beat,root-12,beat*0.9,0.45);
+  else{bass(t,root-12,beat*1.9,0.45);bass(t+2*beat,root-12,beat*1.8,0.35)}
+  const steps=mo.arp===2?8:4,sl=bar/steps;
+  for(let k=0;k<steps;k++){const n=tones[k%tones.length]+12+(Math.floor(k/tones.length)%2?12:0);keyNote(t+k*sl,n,mo.arp===2?0.07:0.09,mo.arp===2?0.45:1.1)}
+  if(mo.mel&&b>0&&b<bars-1){
+   for(let k=0;k<4;k+=(R()<0.3?1:2)){
+    if(R()<0.18)continue;
+    mi=Math.max(0,Math.min(pool.length-1,mi+Math.round((R()-0.5)*3)));
+    let n=pool[mi];
+    if(k===0){const ct=pool.filter(x=>tones.some(y=>(x-y)%12===0));n=ct.reduce((a,c)=>Math.abs(c-n)<Math.abs(a-n)?c:a,ct[0]||n)}
+    keyNote(t+k*beat,n,0.1,beat*1.6);
+   }
+  }
+  if(mo.dr&&b>0){
+   kick(t,mo.dr===2?0.9:0.6);kick(t+2*beat,mo.dr===2?0.9:0.6);if(mo.dr===2)kick(t+2.5*beat,0.5);
+   if(mo.dr===2){nz(t+beat,0.32,1200,0.16,0.15);nz(t+3*beat,0.32,1200,0.16,0.15)}
+   for(let h=0;h<8;h++)if(mo.dr===2||h%2)nz(t+h*beat/2,0.05,7000,0.04,0);
+  }
+ }
+ const [r0,q0]=mo.p[0];pad(end,1.6,CHORD[q0].map(x=>key+r0+x),0.035);keyNote(end,key+r0+24,0.1,2);
+ return ac.startRendering();
+}
+function wav(buf){
+ const n=buf.length,ch=buf.numberOfChannels,dv=new DataView(new ArrayBuffer(44+n*ch*2));
+ const ws=(o,s)=>{for(let i=0;i<s.length;i++)dv.setUint8(o+i,s.charCodeAt(i))};
+ ws(0,'RIFF');dv.setUint32(4,36+n*ch*2,true);ws(8,'WAVE');ws(12,'fmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,ch,true);
+ dv.setUint32(24,buf.sampleRate,true);dv.setUint32(28,buf.sampleRate*ch*2,true);dv.setUint16(32,ch*2,true);dv.setUint16(34,16,true);ws(36,'data');dv.setUint32(40,n*ch*2,true);
+ const d=[];for(let c=0;c<ch;c++)d.push(buf.getChannelData(c));
+ let o=44;for(let i=0;i<n;i++)for(let c=0;c<ch;c++){const v=Math.max(-1,Math.min(1,d[c][i]));dv.setInt16(o,v<0?v*32768:v*32767,true);o+=2}
+ return new Blob([dv],{type:'audio/wav'});
+}
+async function makeMusic(p,signal,say,ai){
+ if(ai!==false&&p.prompt&&navigator.onLine){
+  try{
+   say('MusicGen',0);
+   const res=await gradio(MUSICGEN,[p.prompt,null],signal,q=>say('MusicGen',q));
+   return {blob:await hfFile(res,res.data[0],MUSICGEN.host),by:'MusicGen'};
+  }catch(e){if(signal.aborted)throw e;console.warn('MusicGen',e)}
+ }
+ say('Pusula',0);
+ return {blob:wav(await synth(p)),by:'Pusula besteci'};
+}
+
+// ----- Kurgu: sahneleri hareket, geçiş, yazı ve müzikle birleştirip video yapar -----
+function pickMime(){
+ if(!window.MediaRecorder)return null;
+ for(const m of ['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'])
+  if(!MediaRecorder.isTypeSupported||MediaRecorder.isTypeSupported(m))return m;
+ return '';
+}
+async function montage(plan,bmps,abuf,onP,signal){
+ const mime=pickMime();
+ if(mime===null||!HTMLCanvasElement.prototype.captureStream)throw oops('Bu tarayıcı video kaydedemiyor. iPhone\'da iOS 15 ya da daha yenisi gerekiyor.');
+ const [W,H]=VSIZE[plan.aspect]||VSIZE['9:16'];
+ const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+ try{await document.fonts.load('800 40px Manrope')}catch(e){}
+ const sh=plan.shots,XF=0.5,st0=[];let T=0;for(const s of sh){st0.push(T);T+=s.dur}
+ const ease=x=>0.5-0.5*Math.cos(Math.PI*Math.min(1,Math.max(0,x)));
+ const wrap=(txt,max)=>{const out=[];let line='';for(const w of txt.split(/\s+/)){const t=line?line+' '+w:w;if(g.measureText(t).width>max&&line){out.push(line);line=w}else line=t}if(line)out.push(line);return out};
+ const caption=(txt,al)=>{
+  if(al<=0)return;
+  const fs=Math.round(Math.min(W,H)*0.07);g.font='800 '+fs+'px Manrope, system-ui, sans-serif';g.textAlign='center';g.textBaseline='middle';
+  const lines=wrap(txt,W*0.84),lh=fs*1.2,y0=H*0.83-(lines.length-1)*lh/2;
+  g.globalAlpha=Math.min(1,al);g.shadowColor='rgba(0,0,0,.7)';g.shadowBlur=fs*0.6;g.fillStyle='#fff';
+  lines.forEach((l,k)=>g.fillText(l,W/2,y0+k*lh));g.shadowBlur=0;g.globalAlpha=1;
+ };
+ const shot=(i,t,alpha)=>{
+  const b=bmps[i],s=sh[i],p=ease((t-st0[i]+XF)/(s.dur+XF*2)),a=0.05;
+  const base=Math.max(W/b.width,H/b.height);let z=1.12,dx=0,dy=0;
+  switch(s.move){case 'in':z=1.04+0.14*p;break;case 'out':z=1.18-0.14*p;break;case 'left':dx=a*(1-2*p);break;case 'right':dx=-a*(1-2*p);break;case 'up':dy=a*(1-2*p);break;case 'down':dy=-a*(1-2*p);break}
+  const w=b.width*base*z,h=b.height*base*z;
+  g.globalAlpha=Math.min(1,alpha);g.drawImage(b,(W-w)/2+dx*W,(H-h)/2+dy*H,w,h);g.globalAlpha=1;
+  if(s.caption)caption(s.caption,alpha*Math.min((t-st0[i])/0.4,(st0[i]+s.dur-t)/0.4));
+ };
+ const frame=t=>{
+  g.fillStyle='#000';g.fillRect(0,0,W,H);
+  let i=0;while(i<sh.length-1&&t>=st0[i+1])i++;
+  shot(i,t,1);
+  const nx=i+1;if(nx<sh.length&&t>st0[nx]-XF)shot(nx,t,(t-(st0[nx]-XF))/XF);
+  const f=Math.max(0,1-t/0.5,1-(T-t)/0.8);if(f>0){g.fillStyle='rgba(0,0,0,'+Math.min(1,f)+')';g.fillRect(0,0,W,H)}
+ };
+ frame(0);
+ const stream=cv.captureStream(30);let src=null;
+ if(abuf&&AC){
+  if(AC.state!=='running')try{await AC.resume()}catch(e){}
+  const dest=AC.createMediaStreamDestination(),gn=AC.createGain();
+  src=AC.createBufferSource();src.buffer=abuf;src.loop=abuf.duration<T;
+  src.connect(gn);gn.connect(dest);dest.stream.getAudioTracks().forEach(tr=>stream.addTrack(tr));
+  const now=AC.currentTime;gn.gain.setValueAtTime(1,now+Math.max(0,T-1.2));gn.gain.linearRampToValueAtTime(0.0001,now+T);
+ }
+ const rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:6000000}:{});
+ const chunks=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+ const stopped=new Promise(r=>{rec.onstop=r});
+ rec.start(500);if(src)src.start();
+ try{
+  await new Promise((res,rej)=>{
+   const t0=performance.now();
+   const tick=()=>{
+    if(signal.aborted){rej(new DOMException('durduruldu','AbortError'));return}
+    const t=(performance.now()-t0)/1000;frame(Math.min(t,T));onP(Math.min(1,t/T));
+    if(t>=T+0.2)res();else requestAnimationFrame(tick);
+   };
+   requestAnimationFrame(tick);
+  });
+ }finally{
+  if(rec.state!=='inactive')rec.stop();if(src)try{src.stop()}catch(e){}
+  await stopped;stream.getTracks().forEach(t=>t.stop());
+ }
+ const type=(rec.mimeType||mime||'video/webm').split(';')[0];
+ const out=new Blob(chunks,{type});
+ if(!out.size)throw oops('Video kaydedilemedi. Tekrar dener misin?');
+ return out;
+}
+
+// ----- gpt-oss: istek görsel mi, video mu, müzik mi? Planı ve kurguyu yapar -----
+const MEDIA_RE=/(görsel|resim|resm|foto|çiz|illüstrasyon|logo|duvar kağıdı|poster|afiş|video|klip|animasyon|müzi|muzi|şarkı|beste|melodi|ezgi|üret|oluştur|tasarla)/i;
+const EDIT_RE=/(değiştir|düzenle|yap|ekle|çıkar|sil|olsun|daha|kısalt|uzat|hızlı|yavaş|renk|arka plan|müzi|sahne|yazı|tekrar|yeniden|aynı|kurgu)/i;
+const PLAN_SYS=`You are the studio director inside Pusula: an expert image prompt engineer, professional film editor and music producer.
+Decide whether the user's latest message asks you to CREATE (or CHANGE a previous creation of) an image, a video or a piece of music. Reply ONLY with one JSON object.
+
+Not a request to create media (a question, a chat, a request for text, code, lyrics only, etc.) -> {"type":"chat"}
+
+IMAGE -> {"type":"image","aspect":"1:1|9:16|16:9|3:4|4:3","prompt":"...","reply":"..."}
+Image prompt rules (they decide the quality, follow all of them):
+- English, 50-110 words, one paragraph.
+- Depict EXACTLY what the user asked: same subject, count, colors, action and setting. Never add extra people, animals, objects or text the user did not ask for. Never write letters/words in the image unless asked (then quote the exact text).
+- If the user names no style, make it a high-end photograph: name the subject first, then pose/action, setting, time of day and lighting (e.g. soft golden-hour light), camera and lens (e.g. 85mm f/1.8, shallow depth of field), composition, rich textures (fur, skin pores, fabric), and "photorealistic, ultra detailed, natural colors, sharp focus".
+- If a style is named (cartoon, anime, 3D render, watercolor, pixel art, logo...), describe that style precisely and consistently instead.
+- Always anatomically correct with natural proportions: correct number of legs, paws, fingers and eyes; symmetrical faces; no deformations.
+- Pick the aspect that suits the subject (portrait 3:4 or 9:16 for people/phone wallpapers, 16:9 for landscapes, 1:1 otherwise) unless the user says.
+
+VIDEO -> {"type":"video","title":"...","aspect":"9:16","shots":[{"prompt":"...","dur":3,"move":"in|out|left|right|up|down","caption":""}],"music":{"prompt":"...","mood":"happy|calm|sad|epic|mysterious|energetic","bpm":96},"reply":"..."}
+The video is made by generating one still image per shot and editing them together with camera moves, crossfades, captions and music. Edit like a professional video editor:
+- 3-6 shots, total 10-22 seconds. Open with a strong hook shot; tell a clear mini story with a beginning, middle and satisfying ending shot.
+- Vary shot sizes: wide establishing shot, medium shot, close-up detail.
+- Consistency is critical: describe the main character/subject with the SAME exact words in every shot (species, breed, colors, clothing, age) and repeat the same style, color palette and lighting keywords in every shot prompt so the frames look like one film.
+- Every shot prompt is a complete standalone image prompt following the image rules above.
+- Durations (dur, seconds) between 2 and 4.5 and close to whole multiples of one beat (60/bpm); calm videos use longer shots, energetic ones shorter.
+- Camera move supports the action: "in" for emotion or focus, "out" for reveals and endings, "left"/"right" for travel or scenery, "up"/"down" for tall subjects.
+- caption: optional very short Turkish text (max 5 words) only where it helps the story; otherwise "".
+- Default aspect 9:16 (phone) unless the user wants landscape.
+- music.prompt: English description for an AI music model: genre, instruments, mood, tempo, e.g. "warm acoustic guitar and soft piano, gentle and hopeful, 90 bpm". No vocals.
+
+MUSIC -> {"type":"music","title":"...","prompt":"...","mood":"happy|calm|sad|epic|mysterious|energetic","bpm":100,"seconds":20,"reply":"..."}
+prompt: English, genre, instruments, mood, tempo; instrumental. seconds 10-60 (default 20).
+
+If a previous creation is given and the user asks to change it, return the COMPLETE updated JSON of the same type: keep every part that should stay the same word-for-word (identical prompts for unchanged shots) and apply only the requested changes. If the user wants something new instead, return the new request.
+"reply": one short, friendly Turkish sentence for the user about what you made (no emoji, do not mention prompts or JSON).`;
+function lastMedia(c){
+ if(!c)return null;
+ for(let i=c.msgs.length-1;i>=0;i--){const m=c.msgs[i];if(m.role==='assistant')return m.plan&&!m.err?m:null}
+ return null;
+}
+function cleanPlan(p,force,text){
+ const A=['1:1','9:16','16:9','3:4','4:3'],str=(x,n)=>String(x==null?'':x).slice(0,n);
+ const img=()=>({type:'image',prompt:text,aspect:'1:1',reply:''});
+ const type=p&&['image','video','music'].includes(p.type)?p.type:'chat';
+ if(type==='chat')return force?img():{type};
+ const o={type,reply:str(p.reply,300),title:str(p.title,80)};
+ if(type==='image'){o.prompt=str(p.prompt||text,1800);o.aspect=A.includes(p.aspect)?p.aspect:'1:1'}
+ else{
+  const m=type==='music'?p:(p.music||{}),mood=MOOD[m.mood]?m.mood:'calm';
+  const mu={prompt:str(m.prompt,400),mood,bpm:Math.min(160,Math.max(60,+m.bpm||MOOD[mood].bpm)),title:o.title};
+  if(type==='music')Object.assign(o,mu,{seconds:Math.min(60,Math.max(8,+p.seconds||20))});else o.music=mu;
+ }
+ if(type==='video'){
+  const M=['in','out','left','right','up','down'];
+  o.aspect=A.includes(p.aspect)?p.aspect:'9:16';
+  o.shots=(Array.isArray(p.shots)?p.shots:[]).slice(0,8).map(s=>({prompt:str(s&&s.prompt,1500),dur:Math.min(6,Math.max(1.5,+(s&&s.dur)||3)),move:M.includes(s&&s.move)?s.move:'in',caption:str(s&&s.caption,48)})).filter(s=>s.prompt);
+  if(!o.shots.length)return force?img():{type:'chat'};
+ }
+ return o;
+}
+async function planMedia(text,prev,force,signal){
+ if(!st.key){
+  if(/(video|klip|animasyon|müzi|muzi|şarkı|beste|melodi)/i.test(text)&&!force)throw oops('Video ve müzik kurgusunu gpt-oss-120b yapıyor. Ayarlar\'a ücretsiz Groq anahtarını girmen gerekiyor.');
+  if(force||/(görsel|resim|resm|foto|çiz)/i.test(text))return {type:'image',prompt:text,aspect:'1:1',reply:''};
+  return {type:'chat'};
+ }
+ const u=(prev?'Previous creation: '+JSON.stringify(prev.plan)+'\n\n':'')+(force?'The user pressed the image button, so this IS an image request.\n\n':'')+'User message: '+text;
+ const body=fmtJson=>JSON.stringify(Object.assign({model:BIG,reasoning_effort:'medium',max_completion_tokens:5000,messages:[{role:'system',content:PLAN_SYS+(st.teach?'\n\nThe user\'s standing preferences (apply when relevant): '+st.teach.slice(0,800):'')},{role:'user',content:u}]},fmtJson?{response_format:{type:'json_object'}}:{}));
+ const post=f=>fetch(API+'/chat/completions',{method:'POST',signal,headers:{Authorization:'Bearer '+st.key,'Content-Type':'application/json'},body:body(f)});
+ let r;
+ try{r=await post(true);if(r.status===400)r=await post(false)}
+ catch(e){if(signal.aborted)throw e;throw oops('İnternete ulaşılamadı.')}
+ if(!r.ok)throw oops(remoteErr({status:r.status}));
+ const j=await r.json(),s=(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||'';
+ let p=null;try{p=JSON.parse(s.slice(s.indexOf('{'),s.lastIndexOf('}')+1))}catch(e){}
+ return cleanPlan(p,force,text);
+}
+
+// ----- Stüdyo akışı: false dönerse istek normal sohbet olarak cevaplanır -----
+async function studio(text,am,ctl,prev,force,repaint){
+ const sig=ctl.signal;
+ let pct=-1;
+ const say=t=>{am.work=true;am.text=t;repaint()};
+ say(force?'Görseli hayal ediyor…':'Düşünüyor…');
+ const plan=await planMedia(text,prev,force,sig);
+ if(plan.type==='chat'){am.work=false;am.text='';repaint();return false}
+ if(!navigator.onLine)throw oops('Görsel, video ve müzik üretmek için internet gerekiyor.');
+ am.plan=plan;
+ if(plan.type==='image'){
+  const r=await makeImage(plan.prompt,plan.aspect,sig,(n,q)=>say(qtext(n,q,'çiziyor')));
+  am.gen=await shrink(r.blob,1280,0.88);am.by=r.by;am.text=plan.reply;
+ }else if(plan.type==='music'){
+  const r=await makeMusic(plan,sig,(n,q)=>say(qtext(n,q,'besteliyor')));
+  const id='m'+Date.now().toString(36);await idb.put(id,r.blob);
+  am.aud=id;am.by=r.by;am.text=plan.reply||plan.title;
+ }else{
+  const sh=plan.shots,keep=[],bmps=[],by=new Set();let failed=null;
+  for(let i=0;i<sh.length;i++){
+   const k='img:'+hashStr(plan.aspect+'|'+sh[i].prompt);
+   let blob=await idb.get(k).catch(()=>null);
+   if(!blob){
+    try{
+     const r=await makeImage(sh[i].prompt,plan.aspect,sig,(n,q)=>say('Sahne '+(i+1)+'/'+sh.length+' · '+qtext(n,q,'çiziyor')));
+     blob=await toBlob(r.blob,1400,0.9);by.add(r.by);idb.put(k,blob).catch(()=>{});
+    }catch(e){if(sig.aborted)throw e;failed=e;if(e.quota||e.auth)break;continue}
+   }
+   bmps.push(await createImageBitmap(blob));keep.push(sh[i]);
+  }
+  if(!keep.length)throw failed||oops('Sahneler çizilemedi.');
+  // Bazı sahneler çizilemediyse elde olanlarla devam et; tek kare varsa farklı kamera hareketleriyle kullan.
+  let shots=keep,frames=bmps;
+  if(keep.length===1&&sh.length>1){shots=sh.map(s=>Object.assign({},s));frames=sh.map(()=>bmps[0])}
+  const total=shots.reduce((a,s)=>a+s.dur,0);
+  const mk='mus:'+hashStr(JSON.stringify(plan.music)+'|'+Math.ceil(total));
+  let mus=await idb.get(mk).catch(()=>null),mby='';
+  if(!mus){const r=await makeMusic(Object.assign({},plan.music,{seconds:Math.ceil(total)+2}),sig,(n,q)=>say('Müzik · '+qtext(n,q,'besteliyor')));mus=r.blob;mby=r.by;idb.put(mk,mus).catch(()=>{})}
+  let abuf=null;
+  try{audioUnlock();abuf=await AC.decodeAudioData(await mus.arrayBuffer())}catch(e){console.warn('müzik çözülemedi',e)}
+  say('Kurgulanıyor… Ekranı açık tut.');
+  const vb=await montage(Object.assign({},plan,{shots}),frames,abuf,p=>{const v=Math.floor(p*20)*5;if(v!==pct){pct=v;say('Kurgulanıyor %'+v+' · ekranı açık tut')}},sig);
+  const id='v'+Date.now().toString(36);await idb.put(id,vb);
+  const cv=document.createElement('canvas'),b0=frames[0],k0=320/Math.max(b0.width,b0.height);cv.width=Math.round(b0.width*k0);cv.height=Math.round(b0.height*k0);cv.getContext('2d').drawImage(b0,0,0,cv.width,cv.height);
+  am.vid=id;am.poster=cv.toDataURL('image/jpeg',0.7);
+  am.by=[...by].concat(mby?[mby]:[]).join(' + ')+(by.size||mby?' · ':'')+'Pusula kurgu';
+  am.text=plan.reply+(keep.length<sh.length?'\n\n('+(sh.length-keep.length)+' sahne çizilemediği için '+(keep.length===1?'tek kareyle':'kalan sahnelerle')+' yaptım. Nedeni: '+(failed&&failed.msg||'bilinmiyor')+')':'');
+ }
+ am.work=false;
+ return true;
+}
+
+function setDraw(on){
+ drawMode=on;$('drawBtn').setAttribute('aria-pressed',String(on));
+ $('inp').placeholder=on?'Ne çizeyim?':'Pusula\'ya bir şey sor…';
+ if(on)clearPick();
+}
+// ----- Görsel ekleme -----
+function clearPick(){attached=null;$('prev').hidden=true;$('prevImg').removeAttribute('src')}
+async function onPick(f){
+ if(!f)return;
+ try{
+  const full=await shrink(f,1536,0.85),thumb=await shrink(f,320,0.7);
+  attached={full,thumb};$('prevImg').src=thumb;$('prev').hidden=false;setDraw(false);$('inp').focus();
+ }catch(e){clearPick()}
+}
+
 function grow(){const t=$('inp');t.style.height='auto';t.style.height=Math.min(t.scrollHeight,180)+'px'}
 
-$('form').addEventListener('submit',e=>{e.preventDefault();if(busy){busy.abort();return}ask($('inp').value)});
+$('form').addEventListener('submit',e=>{e.preventDefault();if(busy){busy.abort();return}audioUnlock();ask($('inp').value)});
 $('inp').addEventListener('input',grow);
+$('attach').addEventListener('click',()=>$('pick').click());
+$('pick').addEventListener('change',()=>{onPick($('pick').files[0]);$('pick').value=''});
+$('prevX').addEventListener('click',clearPick);
+$('drawBtn').addEventListener('click',()=>setDraw(!drawMode));
 $('inp').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(pointer:fine)').matches){e.preventDefault();$('form').requestSubmit()}});
 $('newBtn').addEventListener('click',()=>{st.cur=null;setup=!ready();save();render();$('side').classList.remove('open')});
 $('menuBtn').addEventListener('click',()=>$('side').classList.toggle('open'));
 $('list').addEventListener('click',e=>{
  const d=e.target.closest('[data-del]');
- if(d){st.chats=st.chats.filter(c=>c.id!==d.dataset.del);if(st.cur===d.dataset.del)st.cur=null;save();render();return}
+ if(d){const gone=st.chats.find(c=>c.id===d.dataset.del);if(gone)for(const m of gone.msgs)if(m.vid||m.aud)idb.del(m.vid||m.aud).catch(()=>{});st.chats=st.chats.filter(c=>c.id!==d.dataset.del);if(st.cur===d.dataset.del)st.cur=null;save();render();return}
  const t=e.target.closest('[data-id]');if(t){st.cur=t.dataset.id;setup=false;save();render();$('side').classList.remove('open')}
 });
 $('msgs').addEventListener('click',async e=>{
  const mo=e.target.closest('[data-model]');if(mo){st.pick=mo.dataset.model;save();draw();return}
  if(e.target.closest('#goBtn')){if(!prog)download();return}
  if(e.target.closest('#doneBtn')){setup=false;render();return}
+ if(e.target.closest('#ownGo')){
+  ownOpen=true;
+  const repo=$('ownRepo').value.trim().replace(/^https:\/\/huggingface\.co\//,'').replace(/\/+$/,''),file=$('ownFile').value.trim();
+  if(!/^[\w.-]+\/[\w.-]+$/.test(repo)){ownErr='Depo adı "kullanici/depo" biçiminde olmalı.';draw();return}
+  if(!/^[\w.-]+\.gguf$/i.test(file)){ownErr='Dosya adı .gguf ile bitmeli.';draw();return}
+  ownErr='';st.own={repo,file};syncOwn();st.pick='own';save();draw();return;
+ }
  if(e.target.closest('#keyGo')){
   const b=$('keyGo'),k=$('keySetup').value.trim();if(!k)return;
   b.disabled=true;b.textContent='Kontrol ediliyor…';keyErr='';
   try{await checkKey(k);st.key=k;save();setup=false}catch(err){keyErr=err.message||'Anahtar kontrol edilemedi. İnternet bağlantını kontrol et.'}
   render();return;
  }
- const i=e.target.closest('[data-idea]');if(i){ask(i.dataset.idea);return}
+ const i=e.target.closest('[data-idea]');if(i){audioUnlock();ask(i.dataset.idea);return}
+ const sv=e.target.closest('[data-save]');if(sv){const m=chat().msgs[+sv.dataset.save];saveMedia(m).catch(err=>{console.error(err);sv.textContent='Kaydedilemedi'});return}
  const cp=e.target.closest('[data-copy]');
  if(cp){const m=chat().msgs[+cp.dataset.copy];navigator.clipboard.writeText(m.text).then(()=>{cp.textContent='Kopyalandı'},()=>{cp.textContent='Kopyalanamadı'})}
 });
 $('setBtn').addEventListener('click',async()=>{
- $('userIn').value=st.user;$('keyIn').value=st.key;$('keyMsg').textContent='Anahtar yalnızca bu telefonda saklanır.';$('keyMsg').className='';
+ $('userIn').value=st.user;$('keyIn').value=st.key;$('pkeyIn').value=st.pkey;$('hkeyIn').value=st.hkey||'';$('teachIn').value=st.teach;$('keyMsg').textContent='Anahtar yalnızca bu telefonda saklanır.';$('keyMsg').className='';
  $('mInfo').textContent='Telefon kontrol ediliyor…';
  $('dlg').showModal();
  await findLocal();
@@ -401,7 +953,7 @@ $('setBtn').addEventListener('click',async()=>{
 });
 $('dlgNo').addEventListener('click',()=>$('dlg').close());
 $('dlgOk').addEventListener('click',async()=>{
- st.user=$('userIn').value.trim();
+ st.user=$('userIn').value.trim();st.teach=$('teachIn').value.trim();st.pkey=$('pkeyIn').value.trim();st.hkey=$('hkeyIn').value.trim();
  const k=$('keyIn').value.trim();
  if(k&&k!==st.key){
   $('keyMsg').textContent='Anahtar kontrol ediliyor…';
