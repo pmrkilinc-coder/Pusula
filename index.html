@@ -101,12 +101,30 @@ aside.open{transform:none}
 #menuBtn{display:inline-block}
 }
 @media(prefers-reduced-motion:reduce){aside,.bar i{transition:none}}
+#splash{position:fixed;inset:0;z-index:50;background:#fff;display:grid;place-content:center;justify-items:center;gap:14px;transition:opacity .45s ease,visibility .45s}
+#splash.out{opacity:0;visibility:hidden}
+#splash svg{width:120px;height:120px}
+#splash .ndl{transform-origin:50px 50px;animation:spin 1.3s cubic-bezier(.2,.7,.3,1) both}
+#splash .ring{transform-origin:50px 50px;animation:pop .5s ease-out both}
+#splash h2{margin:0;font-size:34px;font-weight:800;color:#111417;animation:up .5s .75s ease-out both}
+#splash small{color:#5d656c;font-size:14px;animation:up .5s .95s ease-out both}
+@keyframes spin{0%{transform:rotate(-540deg)}70%{transform:rotate(18deg)}85%{transform:rotate(-8deg)}100%{transform:rotate(0)}}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes up{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){#splash *{animation:none!important}}
+
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="pus" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#111417"/><circle cx="50" cy="50" r="36" fill="none" stroke="#f4f4f1" stroke-width="3"/><path d="M50 18 59 50H41Z" fill="#e0402f"/><path d="M50 82 59 50H41Z" fill="#f4f4f1"/><circle cx="50" cy="50" r="3" fill="#111417"/></symbol>
 </defs></svg>
+<div id="splash" aria-hidden="true">
+<svg viewBox="0 0 100 100"><g class="ring"><circle cx="50" cy="50" r="44" fill="#111417"/><circle cx="50" cy="50" r="36" fill="none" stroke="#f4f4f1" stroke-width="3"/></g><g class="ndl"><path d="M50 18 59 50H41Z" fill="#e0402f"/><path d="M50 82 59 50H41Z" fill="#f4f4f1"/></g><circle cx="50" cy="50" r="3" fill="#111417"/></svg>
+<h2>Pusula</h2>
+<small>Pamir Kılınç tarafından yapıldı</small>
+</div>
+<script>{const sp=document.getElementById('splash');const t=matchMedia('(prefers-reduced-motion:reduce)').matches?300:1700;setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),600)},t)}</script>
 <div id="app">
 <aside id="side">
 <button id="newBtn" class="pri" type="button">+ Yeni sohbet</button>
@@ -149,7 +167,7 @@ aside.open{transform:none}
 import {Wllama,LoggerWithoutDebug} from 'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.0.0/esm/index.js';
 const WASM={default:'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.0.0/esm/wasm/wllama.wasm'};
 // Her güncellemede bu numara artar: telefonda hangi sürümün açık olduğunu gösterir.
-const VERSION='1.8',VDATE='12 Aralık 2026';
+const VERSION='1.9',VDATE='12 Aralık 2026';
 const API='https://api.groq.com/openai/v1';
 const BIG='openai/gpt-oss-120b';
 const MODELS=[
