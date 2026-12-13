@@ -1,6 +1,6 @@
 {
-  "name": "Pusula",
-  "short_name": "Pusula",
+  "name": "Pusula AI",
+  "short_name": "Pusula AI",
   "description": "Telefonunda internetsiz çalışan açık kaynak yapay zeka. Pamir Kılınç tarafından yapıldı.",
   "start_url": "./",
   "display": "standalone",
