@@ -229,12 +229,12 @@ aside.open{transform:none}
 <button id="camBright" class="ghost" type="button" aria-pressed="false" hidden>Parlaklık +</button>
 <button id="camAsk" class="ghost" type="button" hidden>Bu cismi yapay zekaya sor</button>
 </div>
-<label class="slide" id="sensWrap" hidden>Hassasiyet<input type="range" id="sens" min="180" max="255" value="228" aria-label="Hassasiyet"></label>
+<label class="slide" id="sensWrap" hidden>Hassasiyet<input type="range" id="sens" min="0" max="100" value="45" aria-label="Hassasiyet"></label>
 <div class="scanCard">
 <h3>Nasıl kullanılır</h3>
 <ul>
-<li>Odayı karart, perdeleri kapat. Kamerayı aç ve her köşeyi, eşyayı yavaşça tara.</li>
-<li>Sabit, küçük ve parlak noktalar <b>olası mercek yansımasıdır</b> (kırmızı halkayla işaretlenir). Mutlaka doğrula: cisme yaklaş, kımıldat; gerçek lens yansıması sen kımıldasan da aynı noktada parlar.</li>
+<li>Odayı karart, perdeleri kapat. Kamerayı aç ve her köşeyi, eşyayı yavaşça tara; kısa aralarla <b>sabit tut</b> (işaretlemenin oturması için nokta birkaç kare aynı yerde kalmalı).</li>
+<li>Yalnızca <b>karanlık bir yüzey üzerinde, çevresinden belirgin parlak, küçük ve sabit</b> noktalar işaretlenir (gerçek lens yansımasının imzası). El, cilt, duvar, beyaz eşya gibi "parlak üstüne parlak" yüzeyler artık elenir. Yine de her parıltı kamera değildir: cam, vida, metal, gözlük de parlar. <b>İşaret = kesin kamera değil, incelenecek nokta demektir.</b> Doğrula: cisme yaklaş, açıyı değiştir; gerçek lens yansıması açı değişse de parlamayı korur.</li>
 <li>Gece görüşlü kameralar görünmez kızılötesi (IR) ışık verir. <b>Ön/Arka</b> ile ön kameraya geç: karanlıkta mor/beyaz titreşen noktalar IR olabilir. <b>Parlaklık +</b> bunları ortaya çıkarır.</li>
 <li>Şüpheli bir cisim bulursan <b>“Bu cismi yapay zekaya sor”</b> ile fotoğrafını gpt-oss-120b'ye incelet.</li>
 </ul>
@@ -297,7 +297,7 @@ aside.open{transform:none}
 import {Wllama,LoggerWithoutDebug} from 'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.0.0/esm/index.js';
 const WASM={default:'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.0.0/esm/wasm/wllama.wasm'};
 // Her güncellemede bu numara artar: telefonda hangi sürümün açık olduğunu gösterir.
-const VERSION='2.3',VDATE='13 Aralık 2026';
+const VERSION='2.4',VDATE='13 Aralık 2026';
 const API='https://api.groq.com/openai/v1';
 const BIG='openai/gpt-oss-120b';
 const VISION='qwen/qwen3.8-27b'; // Groq'ta görsel okuyabilen açık kaynak Qwen modeli
@@ -1088,7 +1088,7 @@ async function findLocal(){
 }
 
 // ===== Gizli Kamera Tarayıcı =====
-let scanStream=null,scanRaf=0,scanFacing='environment',scanTrack=null,torchOn=false,brightOn=false,sensV=228,magSensor=null,magBase=null;
+let scanStream=null,scanRaf=0,scanFacing='environment',scanTrack=null,torchOn=false,brightOn=false,sensV=45,magSensor=null,magBase=null,glintPrev=[];
 const aCv=document.createElement('canvas');
 
 function openScanner(){$('scanner').hidden=false;$('side').classList.remove('open');scanTab('mercek')}
@@ -1113,7 +1113,7 @@ async function startCam(){
   $('sensWrap').hidden=false;$('glintBadge').hidden=false;
   let caps={};try{caps=scanTrack.getCapabilities?scanTrack.getCapabilities():{}}catch(e){}
   $('camTorch').hidden=!('torch' in caps);
-  msg.className='scanNote';msg.textContent='Odayı yavaşça tara. Küçük, sabit, parlak noktalar olası mercektir.';
+  msg.className='scanNote';msg.textContent='Işığı azalt, kamerayı yavaş gezdir ve kısa an sabit tut. Yalnızca karanlık yüzeyde sabit kalan keskin parıltılar işaretlenir.';
   loopGlint();
  }catch(e){
   msg.className='scanNote err';
@@ -1133,36 +1133,46 @@ function stopCam(){
  const bd=$('glintBadge');if(bd){bd.hidden=true;bd.textContent=''}
 }
 function loopGlint(){
- const v=$('scanVid'),ov=$('scanOv');let lastT=0;
+ const v=$('scanVid'),ov=$('scanOv');let lastT=0;glintPrev=[];
  const step=ts=>{
   scanRaf=requestAnimationFrame(step);
   if(!v.videoWidth)return;
   if(ts-lastT<100)return;lastT=ts;
   const dw=v.clientWidth,dh=v.clientHeight;if(!dw||!dh)return;
   if(ov.width!==dw||ov.height!==dh){ov.width=dw;ov.height=dh}
-  const AW=180,AH=Math.max(1,Math.round(AW*v.videoHeight/v.videoWidth));
+  const AW=200,AH=Math.max(1,Math.round(AW*v.videoHeight/v.videoWidth));
   aCv.width=AW;aCv.height=AH;
   const ac=aCv.getContext('2d',{willReadFrequently:true});
   ac.drawImage(v,0,0,AW,AH);
   let data;try{data=ac.getImageData(0,0,AW,AH).data}catch(e){return}
-  const spots=findGlints(data,AW,AH,sensV);
-  drawSpots(ov,spots,AW,AH,dw,dh);
+  const cands=findGlints(data,AW,AH,sensV);
+  // Zaman tutarlılığı: ancak önceki karede de yakınında bir aday varsa göster. Tek karelik parazitler ve salınan parlamalar elenir.
+  const tol=AW*0.08;
+  const shown=cands.filter(c=>glintPrev.some(p=>Math.hypot(p.x-c.x,p.y-c.y)<tol));
+  glintPrev=cands;
+  drawSpots(ov,shown,AW,AH,dw,dh);
   const bd=$('glintBadge');
-  bd.textContent=spots.length?'Olası mercek: '+spots.length:'Parlak nokta yok';
-  bd.className='badge'+(spots.length?' hot':'');
+  bd.textContent=shown.length?'İncelenecek nokta: '+shown.length:'Temiz görünüyor';
+  bd.className='badge'+(shown.length?' hot':'');
  };
  scanRaf=requestAnimationFrame(step);
 }
-function findGlints(d,W,H,thr){
+// Gerçek lens yansımasının imzası: karanlık bir yüzey üzerinde, çevresinden çok daha parlak, küçük ve kompakt bir nokta.
+// Böylece el/cilt/duvar gibi "parlak üstüne parlak" yüzeyler ile büyük ışık kaynakları elenir.
+function findGlints(d,W,H,sens){
  const n=W*H,lum=new Uint8Array(n),seen=new Uint8Array(n);
  for(let i=0;i<n;i++)lum[i]=(d[i*4]*0.299+d[i*4+1]*0.587+d[i*4+2]*0.114)|0;
- const spots=[],stack=[],maxA=Math.round(n*0.018);
+ const thr=238;                    // sadece doymaya yakın çok parlak çekirdek
+ const darkMax=50+sens*1.3;        // noktanın çevresi bundan karanlık olmalı (düşük hassasiyet = daha katı)
+ const contrastMin=185-sens*1.1;   // nokta çevresinden en az bu kadar parlak olmalı
+ const maxA=Math.round(n*0.010),spots=[],stack=[];
+ const ring=(cx,cy,R)=>{let s=0,c=0;for(let a=0;a<12;a++){const x=Math.round(cx+R*Math.cos(a*0.5236)),y=Math.round(cy+R*Math.sin(a*0.5236));if(x>=0&&x<W&&y>=0&&y<H){s+=lum[y*W+x];c++}}return c?s/c:255};
  for(let i=0;i<n;i++){
   if(seen[i]||lum[i]<thr)continue;
   let head=0;stack.length=0;stack.push(i);seen[i]=1;
-  let cnt=0,sx=0,sy=0,minx=W,maxx=0,miny=H,maxy=0;
+  let cnt=0,sx=0,sy=0,peak=0,minx=W,maxx=0,miny=H,maxy=0;
   while(head<stack.length){
-   const p=stack[head++],x=p%W,y=(p/W)|0;cnt++;sx+=x;sy+=y;
+   const p=stack[head++],x=p%W,y=(p/W)|0;cnt++;sx+=x;sy+=y;if(lum[p]>peak)peak=lum[p];
    if(x<minx)minx=x;if(x>maxx)maxx=x;if(y<miny)miny=y;if(y>maxy)maxy=y;
    if(x>0&&!seen[p-1]&&lum[p-1]>=thr){seen[p-1]=1;stack.push(p-1)}
    if(x<W-1&&!seen[p+1]&&lum[p+1]>=thr){seen[p+1]=1;stack.push(p+1)}
@@ -1170,8 +1180,10 @@ function findGlints(d,W,H,thr){
    if(y<H-1&&!seen[p+W]&&lum[p+W]>=thr){seen[p+W]=1;stack.push(p+W)}
   }
   const bw=maxx-minx+1,bh=maxy-miny+1,fill=cnt/(bw*bh);
-  if(cnt>=2&&cnt<=maxA&&bw<=W*0.13&&bh<=H*0.13&&fill>0.38)spots.push({x:sx/cnt,y:sy/cnt,r:Math.max(bw,bh)});
-  if(spots.length>=40)break;
+  if(cnt<2||cnt>maxA||bw>W*0.09||bh>H*0.09||fill<0.42)continue; // küçük ve kompakt değilse ele
+  const cx=sx/cnt,cy=sy/cnt,r=Math.max(bw,bh),rl=ring(cx,cy,r/2+3);
+  if(rl<=darkMax&&(peak-rl)>=contrastMin)spots.push({x:cx,y:cy,r});
+  if(spots.length>=25)break;
  }
  return spots;
 }
