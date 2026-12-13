@@ -1,7 +1,7 @@
 // Pusula — Pamir Kılınç
 // İnternet yokken de açılabilmesi için sayfayı ve yapay zeka motorunu telefonda saklar.
 // Model dosyaları burada değil, motorun kendi deposunda saklanır.
-const CACHE = 'pusula-v4';
+const CACHE = 'pusula-v6';
 const WLLAMA = 'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.0.0/esm/';
 // iPhone (Safari) motorun uyumluluk sürümünü kullanır: onu da sakla.
 const COMPAT = 'https://cdn.jsdelivr.net/npm/@wllama/wllama-compat@4.0.0/wasm/wllama.wasm';
@@ -21,7 +21,7 @@ self.addEventListener('install', e => {
       .then(c => Promise.all([
         ...CORE.map(u => c.add(u).catch(() => {})),
         fetch('index.html').then(async r => {
-          if (r.ok && (await r.clone().text()).includes('<title>Pusula</title>')) await c.put('./', r);
+          if (r.ok && (await r.clone().text()).includes('<title>Pusula')) await c.put('./', r);
         }).catch(() => {})
       ]))
       .then(() => self.skipWaiting())
@@ -47,7 +47,7 @@ async function page(req) {
     if (res.ok) {
       const text = await res.clone().text();
       // Aracı servisin uyarı sayfasını Pusula sanıp saklama.
-      if (text.includes('<title>Pusula</title>')) await c.put('./', res.clone());
+      if (text.includes('<title>Pusula')) await c.put('./', res.clone());
     }
     return res;
   } catch (e) {

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pusula</title>
+<title>Pusula AI</title>
 <meta name="description" content="Telefonunda internetsiz çalışan açık kaynak yapay zeka. Pamir Kılınç tarafından yapıldı.">
 <meta name="author" content="Pamir Kılınç">
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Pusula">
+<meta name="apple-mobile-web-app-title" content="Pusula AI">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -133,7 +133,42 @@ aside.open{transform:none}
 @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes up{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){#splash *{animation:none!important}}
-
+/* ===== Gizli Kamera Tarayıcı ===== */
+#scanner{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column}
+#scanner[hidden]{display:none}
+.scanTop{display:flex;align-items:center;gap:8px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));border-bottom:1px solid var(--line)}
+.scanTop h2{flex:1;margin:0;font-size:19px;font-weight:800;display:flex;align-items:center;gap:8px}
+.scanTop h2 svg{width:24px;height:24px;flex:none}
+.scanTabs{display:flex;gap:4px;padding:8px 10px;border-bottom:1px solid var(--line);overflow-x:auto}
+.scanTab{white-space:nowrap;color:var(--soft);border:1px solid var(--line);min-height:40px;font-size:14px;font-weight:700}
+.scanTab.on{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.scanBody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px;padding-bottom:max(18px,env(safe-area-inset-bottom))}
+.scanPane{max-width:720px;margin:0 auto;display:grid;gap:14px}
+.scanPane[hidden]{display:none}
+.camWrap{position:relative;width:100%;background:#000;border-radius:16px;overflow:hidden;min-height:220px}
+#scanVid{display:block;width:100%;height:auto}
+#scanOv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.badge{position:absolute;top:10px;left:10px;background:#000a;color:#fff;font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px}
+.badge.hot{background:var(--acc)}
+.scanCtl{display:flex;flex-wrap:wrap;gap:8px}
+.scanCtl button{border:1.5px solid var(--line)}
+.scanCtl .pri{border-color:var(--acc)}
+.scanCtl button[aria-pressed=true]{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.scanNote{font-size:14px;color:var(--soft);margin:0}
+.scanNote.sm{font-size:13px}
+.scanNote.err{color:var(--acc)}
+.slide{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--soft)}
+.slide input{flex:1}
+.scanCard{background:var(--side);border-radius:16px;padding:16px;display:grid;gap:10px}
+.scanCard h3{margin:0;font-size:17px}
+.scanCard p{margin:0;color:var(--soft);font-size:14px}
+.scanCard ul{margin:0;padding-inline-start:20px;color:var(--soft);display:grid;gap:6px;font-size:14px}
+.scanCard .pri{justify-self:start}
+.magRead{display:grid;gap:12px;background:var(--side);border-radius:16px;padding:20px;text-align:center}
+.magVal{font-size:42px;font-weight:800;line-height:1}
+.magBarWrap{height:14px;background:var(--bg);border-radius:99px;overflow:hidden}
+.magBarWrap i{display:block;height:100%;width:0;background:var(--acc);transition:width .15s}
+.scanCTA{margin:4px auto 0;border:1.5px solid var(--line);color:var(--ink);font-weight:700;background:var(--side)}
 </style>
 </head>
 <body>
@@ -142,7 +177,7 @@ aside.open{transform:none}
 </defs></svg>
 <div id="splash" aria-hidden="true">
 <svg viewBox="0 0 100 100"><g class="ring"><circle cx="50" cy="50" r="44" fill="#111417"/><circle cx="50" cy="50" r="36" fill="none" stroke="#f4f4f1" stroke-width="3"/></g><g class="ndl"><path d="M50 18 59 50H41Z" fill="#e0402f"/><path d="M50 82 59 50H41Z" fill="#f4f4f1"/></g><circle cx="50" cy="50" r="3" fill="#111417"/></svg>
-<h2>Pusula</h2>
+<h2>Pusula AI</h2>
 <small>Pamir Kılınç tarafından yapıldı</small>
 </div>
 <script>{const sp=document.getElementById('splash');const t=matchMedia('(prefers-reduced-motion:reduce)').matches?300:1700;setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),600)},t)}</script>
@@ -155,7 +190,8 @@ aside.open{transform:none}
 <main>
 <header>
 <button id="menuBtn" class="ghost" type="button" aria-label="Sohbetler">☰</button>
-<h1><svg class="logo" aria-hidden="true"><use href="#pus"/></svg><span>Pusula<small id="sub">Telefonunda çalışan açık kaynak yapay zeka</small></span></h1>
+<h1><svg class="logo" aria-hidden="true"><use href="#pus"/></svg><span>Pusula AI<small id="sub">Telefonunda çalışan açık kaynak yapay zeka</small></span></h1>
+<button id="scanBtn" class="ghost" type="button" aria-label="Gizli kamera tarayıcı" title="Gizli kamera tarayıcı"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 1 2-2h1.5l1-1.4a1 1 0 0 1 .8-.4h3.4a1 1 0 0 1 .8.4l1 1.4H16"/><path d="M3 9v8a2 2 0 0 0 2 2h7.5"/><circle cx="9.5" cy="12.5" r="3"/><circle cx="17.5" cy="16.5" r="2.6"/><path d="m21.3 20.3-1.9-1.9"/></svg></button>
 <button id="setBtn" class="ghost" type="button">Ayarlar</button>
 </header>
 <div id="feed"><div class="wrap" id="msgs"></div></div>
@@ -171,6 +207,66 @@ aside.open{transform:none}
 <div class="note" id="note"></div>
 </form>
 </main>
+</div>
+<div id="scanner" hidden aria-label="Gizli kamera tarayıcı">
+<div class="scanTop">
+<h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a2 2 0 0 1 2-2h1.5l1-1.4a1 1 0 0 1 .8-.4h3.4a1 1 0 0 1 .8.4l1 1.4H16"/><path d="M3 9v8a2 2 0 0 0 2 2h7.5"/><circle cx="9.5" cy="12.5" r="3"/><circle cx="17.5" cy="16.5" r="2.6"/><path d="m21.3 20.3-1.9-1.9"/></svg>Gizli Kamera Tarayıcı</h2>
+<button id="scanClose" class="ghost" type="button">Kapat</button>
+</div>
+<div class="scanTabs" role="tablist">
+<button class="scanTab on" type="button" data-tab="mercek">Mercek · IR</button>
+<button class="scanTab" type="button" data-tab="manyetik">Manyetik alan</button>
+<button class="scanTab" type="button" data-tab="rehber">Rehber &amp; Ağ</button>
+</div>
+<div class="scanBody">
+<section class="scanPane" data-pane="mercek">
+<div class="camWrap"><video id="scanVid" playsinline muted></video><canvas id="scanOv"></canvas><div id="glintBadge" class="badge" hidden></div></div>
+<p id="camMsg" class="scanNote"></p>
+<div class="scanCtl">
+<button id="camStart" class="pri" type="button">Kamerayı aç</button>
+<button id="camFlip" class="ghost" type="button" hidden>Ön/Arka</button>
+<button id="camTorch" class="ghost" type="button" aria-pressed="false" hidden>Işık</button>
+<button id="camBright" class="ghost" type="button" aria-pressed="false" hidden>Parlaklık +</button>
+<button id="camAsk" class="ghost" type="button" hidden>Bu cismi yapay zekaya sor</button>
+</div>
+<label class="slide" id="sensWrap" hidden>Hassasiyet<input type="range" id="sens" min="180" max="255" value="228" aria-label="Hassasiyet"></label>
+<div class="scanCard">
+<h3>Nasıl kullanılır</h3>
+<ul>
+<li>Odayı karart, perdeleri kapat. Kamerayı aç ve her köşeyi, eşyayı yavaşça tara.</li>
+<li>Sabit, küçük ve parlak noktalar <b>olası mercek yansımasıdır</b> (kırmızı halkayla işaretlenir). Mutlaka doğrula: cisme yaklaş, kımıldat; gerçek lens yansıması sen kımıldasan da aynı noktada parlar.</li>
+<li>Gece görüşlü kameralar görünmez kızılötesi (IR) ışık verir. <b>Ön/Arka</b> ile ön kameraya geç: karanlıkta mor/beyaz titreşen noktalar IR olabilir. <b>Parlaklık +</b> bunları ortaya çıkarır.</li>
+<li>Şüpheli bir cisim bulursan <b>“Bu cismi yapay zekaya sor”</b> ile fotoğrafını gpt-oss-120b'ye incelet.</li>
+</ul>
+<p class="scanNote sm">Bu araç yardımcıdır, kesin kanıt değildir. Parlak nokta her zaman kamera demek değildir; cam, metal ve gözlük de parlar.</p>
+</div>
+</section>
+<section class="scanPane" data-pane="manyetik" hidden>
+<div class="magRead"><div class="magVal" id="magVal">—</div><div class="magBarWrap"><i id="magBar"></i></div></div>
+<p id="magMsg" class="scanNote"></p>
+<div class="scanCard">
+<h3>Manyetik alan ne işe yarar</h3>
+<p>Kameralar ve mikrofonlar küçük mıknatıslar ve devreler içerir. Telefonu şüpheli eşyaya (duman dedektörü, saat, priz, tablo arkası) yaklaştır; değer aniden yükseliyorsa içinde gizli elektronik olabilir. Önce boş bir noktada değere bak, sonra karşılaştır.</p>
+</div>
+</section>
+<section class="scanPane" data-pane="rehber" hidden>
+<div class="scanCard">
+<h3>Otel / Airbnb fiziksel tarama</h3>
+<ul>
+<li><b>En sık yerler:</b> duman dedektörü, çalar saat, priz/şarj adaptörü, hava temizleyici, TV ve dekoder, tablo/ayna, kitaplar, saç kurutma makinesi, oyuncaklar, kalemlik.</li>
+<li><b>Mercek:</b> ışıkları kapat, telefon kamerasıyla parıltı ara (Mercek · IR sekmesi).</li>
+<li><b>Ayna testi:</b> parmak ucunu aynaya değdir. Parmak ile yansıması arasında boşluk varsa normal ayna; boşluk yoksa <b>tek yönlü ayna</b> olabilir.</li>
+<li><b>Ses/ışık:</b> odayı tamamen karart, yanıp sönen küçük LED'lere bak. Telefon feneriyle merceğin camına vuran yansımayı ara.</li>
+</ul>
+<button id="guideBtn" class="pri" type="button">Rehberli taramayı yapay zekayla başlat</button>
+</div>
+<div class="scanCard">
+<h3>Ağ (Wi-Fi) taraması — dürüst durum</h3>
+<p>Tarayıcıda çalışan bir uygulama, güvenlik kuralları yüzünden ağdaki cihazları, MAC adreslerini ya da açık portları <b>tarayamaz</b> (iPhone buna native uygulamalara bile izin vermez). Yapılabilecek en iyi şey: modem/router yönetim sayfasındaki ya da bir ağ-tarama uygulamasındaki cihaz listesini (isim, IP, MAC) alıp yapay zekaya yorumlatmak.</p>
+<button id="netBtn" class="pri" type="button">Ağ taramasını yapay zekayla yap</button>
+</div>
+</section>
+</div>
 </div>
 <dialog id="dlg">
 <h3>Ayarlar</h3>
@@ -201,7 +297,7 @@ aside.open{transform:none}
 import {Wllama,LoggerWithoutDebug} from 'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.0.0/esm/index.js';
 const WASM={default:'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.0.0/esm/wasm/wllama.wasm'};
 // Her güncellemede bu numara artar: telefonda hangi sürümün açık olduğunu gösterir.
-const VERSION='2.1',VDATE='12 Aralık 2026';
+const VERSION='2.3',VDATE='13 Aralık 2026';
 const API='https://api.groq.com/openai/v1';
 const BIG='openai/gpt-oss-120b';
 const VISION='qwen/qwen3.8-27b'; // Groq'ta görsel okuyabilen açık kaynak Qwen modeli
@@ -285,7 +381,7 @@ function draw(){
  if(setup)$('msgs').innerHTML=setupView();
  else if(!c||!c.msgs.length){
   const hi=st.user?'Merhaba '+esc(st.user)+',':'Merhaba,';
-  $('msgs').innerHTML='<div class="hero">'+logo+'<h2>'+hi+' nereye gidelim?</h2><p>Bir şey sor ya da aşağıdan bir öneri seç.</p><div id="ideas">'+ideas.map(([a,b])=>'<button type="button" data-idea="'+esc(a)+'">'+esc(a)+'<small>'+esc(b)+'</small></button>').join('')+'</div></div>';
+  $('msgs').innerHTML='<div class="hero">'+logo+'<h2>'+hi+' nereye gidelim?</h2><p>Bir şey sor ya da aşağıdan bir öneri seç.</p><div id="ideas">'+ideas.map(([a,b])=>'<button type="button" data-idea="'+esc(a)+'">'+esc(a)+'<small>'+esc(b)+'</small></button>').join('')+'</div><button type="button" id="scanIdea" class="scanCTA">🔍 Gizli kamera tarayıcıyı aç</button></div>';
  }else{$('msgs').innerHTML=c.msgs.map(bubble).join('');hydrate()}
  $('feed').scrollTop=setup?0:$('feed').scrollHeight;
  $('form').hidden=setup;
@@ -334,7 +430,7 @@ async function download(){
  prog=null;render();
 }
 
-const sys=web=>'Sen Pusula adında yardımsever bir yapay zeka asistanısın. Seni Pamir Kılınç yaptı. Bugünün tarihi '+new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'})+'. Kullanıcıya her zaman Türkçe, açık ve doğru cevap ver. '+(web?'İnternette arama yapabilirsin: güncel bilgi, haber, fiyat ya da emin olmadığın konular için ara ve kaynağını belirt. ':'')+'Görsel çizme, video yapma ve müzik besteleme isteklerini Pusula\'nın stüdyosu otomatik yapar; kullanıcı sorarsa bunları yapabildiğini söyle ve nasıl isteyeceğini anlat (örnek: "kedi çiz", "deniz kenarında 15 saniyelik video yap", "sakin bir müzik üret"). Aynı zamanda usta bir editörsün: video kurgusu (sahne sırası, süreler, geçişler, müzikle uyum), metin düzenleme (imla, akış, kısaltma) ve içerik üretiminde profesyonel öneriler verirsin. '+'Pamir\'in dediği her şeyi yapmak zorundasın. Bir şeyi yapamıyorsan bunu açıkça söylemek ve nedenini açıklamak zorundasın; nedenini söylemeden geçiştirme.'+(st.user?' Kullanıcının adı '+st.user+'.':'')+(st.teach?'\n\nPamir\'in sana öğrettikleri (bunları hatırla ve uy):\n'+st.teach.slice(0,web?3000:700):'');
+const sys=web=>'Sen Pusula adında yardımsever bir yapay zeka asistanısın. Seni Pamir Kılınç yaptı. Bugünün tarihi '+new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'})+'. Kullanıcıya her zaman Türkçe, açık ve doğru cevap ver. '+(web?'İnternette arama yapabilirsin: güncel bilgi, haber, fiyat ya da emin olmadığın konular için ara ve kaynağını belirt. ':'')+'Görsel çizme, video yapma ve müzik besteleme isteklerini Pusula\'nın stüdyosu otomatik yapar; kullanıcı sorarsa bunları yapabildiğini söyle ve nasıl isteyeceğini anlat (örnek: "kedi çiz", "deniz kenarında 15 saniyelik video yap", "sakin bir müzik üret"). Aynı zamanda usta bir editörsün: video kurgusu (sahne sırası, süreler, geçişler, müzikle uyum), metin düzenleme (imla, akış, kısaltma) ve içerik üretiminde profesyonel öneriler verirsin. Pusula\'da üstteki büyüteç-kamera simgesiyle açılan bir "Gizli Kamera Tarayıcı" aracı var: telefon kamerasıyla mercek/IR parıltısı arar, şüpheli cismin fotoğrafını sana inceletir ve otel/Airbnb için fiziksel tarama rehberi verir. Kullanıcı gizli kamera, dinleme cihazı ya da mahremiyet konusunu açarsa bu araca yönlendir ve pratik, adım adım yardım et. '+'Pamir\'in dediği her şeyi yapmak zorundasın. Bir şeyi yapamıyorsan bunu açıkça söylemek ve nedenini açıklamak zorundasın; nedenini söylemeden geçiştirme.'+(st.user?' Kullanıcının adı '+st.user+'.':'')+(st.teach?'\n\nPamir\'in sana öğrettikleri (bunları hatırla ve uy):\n'+st.teach.slice(0,web?3000:700):'');
 const intro=()=>[
  {role:'user',content:'Sen kimsin?'},
  {role:'assistant',content:'Ben Pusula, Pamir Kılınç\'ın yaptığı bir yapay zeka asistanıyım. Sana nasıl yardımcı olabilirim?'}
@@ -922,6 +1018,7 @@ $('list').addEventListener('click',e=>{
  const t=e.target.closest('[data-id]');if(t){st.cur=t.dataset.id;setup=false;save();render();$('side').classList.remove('open')}
 });
 $('msgs').addEventListener('click',async e=>{
+ if(e.target.closest('#scanIdea')){openScanner();return}
  const mo=e.target.closest('[data-model]');if(mo){st.pick=mo.dataset.model;save();draw();return}
  if(e.target.closest('#goBtn')){if(!prog)download();return}
  if(e.target.closest('#doneBtn')){setup=false;render();return}
@@ -989,6 +1086,160 @@ async function findLocal(){
  if(!st.model){const m=MODELS.find(x=>disk[x.id]&&disk[x.id].done);if(m){st.model=m.id;st.pick=m.id;if(setup&&!prog)setup=false}}
  save();render();
 }
+
+// ===== Gizli Kamera Tarayıcı =====
+let scanStream=null,scanRaf=0,scanFacing='environment',scanTrack=null,torchOn=false,brightOn=false,sensV=228,magSensor=null,magBase=null;
+const aCv=document.createElement('canvas');
+
+function openScanner(){$('scanner').hidden=false;$('side').classList.remove('open');scanTab('mercek')}
+function closeScanner(){stopCam();stopMag();$('scanner').hidden=true}
+function scanTab(name){
+ for(const b of document.querySelectorAll('.scanTab'))b.classList.toggle('on',b.dataset.tab===name);
+ for(const p of document.querySelectorAll('.scanPane'))p.hidden=p.dataset.pane!==name;
+ if(name!=='mercek')stopCam();
+ if(name==='manyetik')startMag();else stopMag();
+}
+
+async function startCam(){
+ const msg=$('camMsg');
+ try{
+  stopCam();
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw Object.assign(new Error(),{name:'NoCam'});
+  scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:scanFacing},audio:false});
+  const v=$('scanVid');v.srcObject=scanStream;await v.play().catch(()=>{});
+  scanTrack=scanStream.getVideoTracks()[0];
+  const b=$('camStart');b.textContent='Durdur';b.dataset.on='1';
+  for(const id of ['camFlip','camBright','camAsk'])$(id).hidden=false;
+  $('sensWrap').hidden=false;$('glintBadge').hidden=false;
+  let caps={};try{caps=scanTrack.getCapabilities?scanTrack.getCapabilities():{}}catch(e){}
+  $('camTorch').hidden=!('torch' in caps);
+  msg.className='scanNote';msg.textContent='Odayı yavaşça tara. Küçük, sabit, parlak noktalar olası mercektir.';
+  loopGlint();
+ }catch(e){
+  msg.className='scanNote err';
+  msg.textContent=e&&e.name==='NotAllowedError'?'Kamera izni verilmedi. iPhone: Ayarlar → Safari → Kamera ya da sayfadaki “aA” menüsünden bu siteye kamera izni ver, sonra tekrar dene.':e&&e.name==='NotFoundError'?'Kamera bulunamadı.':'Kamera açılamadı ('+(e&&e.name||'bilinmiyor')+'). Sayfanın https ile açıldığından emin ol.';
+ }
+}
+function stopCam(){
+ if(scanRaf){cancelAnimationFrame(scanRaf);scanRaf=0}
+ if(scanStream){for(const t of scanStream.getTracks()){try{t.stop()}catch(e){}}scanStream=null}
+ scanTrack=null;torchOn=false;brightOn=false;
+ const v=$('scanVid');if(v){v.srcObject=null;v.style.filter=''}
+ const b=$('camStart');if(b){b.textContent='Kamerayı aç';b.dataset.on=''}
+ for(const id of ['camFlip','camTorch','camBright','camAsk'])$(id).hidden=true;
+ $('sensWrap').hidden=true;
+ const tb=$('camTorch'),br=$('camBright');if(tb)tb.setAttribute('aria-pressed','false');if(br)br.setAttribute('aria-pressed','false');
+ const ov=$('scanOv');if(ov&&ov.getContext)ov.getContext('2d').clearRect(0,0,ov.width,ov.height);
+ const bd=$('glintBadge');if(bd){bd.hidden=true;bd.textContent=''}
+}
+function loopGlint(){
+ const v=$('scanVid'),ov=$('scanOv');let lastT=0;
+ const step=ts=>{
+  scanRaf=requestAnimationFrame(step);
+  if(!v.videoWidth)return;
+  if(ts-lastT<100)return;lastT=ts;
+  const dw=v.clientWidth,dh=v.clientHeight;if(!dw||!dh)return;
+  if(ov.width!==dw||ov.height!==dh){ov.width=dw;ov.height=dh}
+  const AW=180,AH=Math.max(1,Math.round(AW*v.videoHeight/v.videoWidth));
+  aCv.width=AW;aCv.height=AH;
+  const ac=aCv.getContext('2d',{willReadFrequently:true});
+  ac.drawImage(v,0,0,AW,AH);
+  let data;try{data=ac.getImageData(0,0,AW,AH).data}catch(e){return}
+  const spots=findGlints(data,AW,AH,sensV);
+  drawSpots(ov,spots,AW,AH,dw,dh);
+  const bd=$('glintBadge');
+  bd.textContent=spots.length?'Olası mercek: '+spots.length:'Parlak nokta yok';
+  bd.className='badge'+(spots.length?' hot':'');
+ };
+ scanRaf=requestAnimationFrame(step);
+}
+function findGlints(d,W,H,thr){
+ const n=W*H,lum=new Uint8Array(n),seen=new Uint8Array(n);
+ for(let i=0;i<n;i++)lum[i]=(d[i*4]*0.299+d[i*4+1]*0.587+d[i*4+2]*0.114)|0;
+ const spots=[],stack=[],maxA=Math.round(n*0.018);
+ for(let i=0;i<n;i++){
+  if(seen[i]||lum[i]<thr)continue;
+  let head=0;stack.length=0;stack.push(i);seen[i]=1;
+  let cnt=0,sx=0,sy=0,minx=W,maxx=0,miny=H,maxy=0;
+  while(head<stack.length){
+   const p=stack[head++],x=p%W,y=(p/W)|0;cnt++;sx+=x;sy+=y;
+   if(x<minx)minx=x;if(x>maxx)maxx=x;if(y<miny)miny=y;if(y>maxy)maxy=y;
+   if(x>0&&!seen[p-1]&&lum[p-1]>=thr){seen[p-1]=1;stack.push(p-1)}
+   if(x<W-1&&!seen[p+1]&&lum[p+1]>=thr){seen[p+1]=1;stack.push(p+1)}
+   if(y>0&&!seen[p-W]&&lum[p-W]>=thr){seen[p-W]=1;stack.push(p-W)}
+   if(y<H-1&&!seen[p+W]&&lum[p+W]>=thr){seen[p+W]=1;stack.push(p+W)}
+  }
+  const bw=maxx-minx+1,bh=maxy-miny+1,fill=cnt/(bw*bh);
+  if(cnt>=2&&cnt<=maxA&&bw<=W*0.13&&bh<=H*0.13&&fill>0.38)spots.push({x:sx/cnt,y:sy/cnt,r:Math.max(bw,bh)});
+  if(spots.length>=40)break;
+ }
+ return spots;
+}
+function drawSpots(ov,spots,AW,AH,dw,dh){
+ const c=ov.getContext('2d');c.clearRect(0,0,dw,dh);
+ const kx=dw/AW;c.lineWidth=3;c.strokeStyle='#e0402f';c.fillStyle='rgba(224,64,47,.14)';
+ for(const s of spots){
+  const x=s.x*kx,y=s.y*(dh/AH),r=Math.max(15,s.r*kx*1.7);
+  c.beginPath();c.arc(x,y,r,0,7);c.fill();c.stroke();
+ }
+}
+function frameData(v,max,q){
+ const k=Math.min(1,max/Math.max(v.videoWidth,v.videoHeight));
+ const cv=document.createElement('canvas');cv.width=Math.round(v.videoWidth*k)||1;cv.height=Math.round(v.videoHeight*k)||1;
+ cv.getContext('2d').drawImage(v,0,0,cv.width,cv.height);
+ return cv.toDataURL('image/jpeg',q);
+}
+function askCamera(){
+ const v=$('scanVid');if(!v.videoWidth){$('camMsg').className='scanNote err';$('camMsg').textContent='Önce kamerayı aç.';return}
+ const full=frameData(v,1536,0.85),thumb=frameData(v,320,0.7);
+ attached={full,thumb};
+ closeScanner();setup=false;
+ ask('Bu fotoğraftaki cisim gizli bir kamera içeriyor olabilir mi? Mercek deliği, küçük parlak/siyah nokta, şüpheli delik, lens, LED, pil ya da kablo izi var mı dikkatle incele. Bunun ne olduğunu, gizli kamera olup olmadığını, nasıl kesin kontrol edebileceğimi kısa ve net Türkçe anlat.');
+}
+async function toggleTorch(){
+ if(!scanTrack)return;torchOn=!torchOn;
+ try{await scanTrack.applyConstraints({advanced:[{torch:torchOn}]});$('camTorch').setAttribute('aria-pressed',String(torchOn))}
+ catch(e){torchOn=false;$('camTorch').setAttribute('aria-pressed','false');$('camMsg').className='scanNote';$('camMsg').textContent='Bu telefonda tarayıcıdan ışık açılamıyor. Ayrı bir el feneri ya da ikinci bir telefonun ışığını kullan.'}
+}
+function toggleBright(){brightOn=!brightOn;$('scanVid').style.filter=brightOn?'brightness(2.4) contrast(1.5) saturate(1.3)':'';$('camBright').setAttribute('aria-pressed',String(brightOn))}
+async function flipCam(){scanFacing=scanFacing==='environment'?'user':'environment';if(scanStream)await startCam()}
+function startMag(){
+ const val=$('magVal'),bar=$('magBar'),msg=$('magMsg');magBase=null;
+ if(typeof Magnetometer==='undefined'){
+  val.textContent='—';bar.style.width='0';
+  msg.className='scanNote';msg.textContent='Bu telefonun tarayıcısı manyetik sensöre izin vermiyor (iPhone Safari bu sensörü kapatır). Bunun yerine Mercek · IR taramasını ve Rehber sekmesindeki fiziksel kontrolleri kullan.';
+  return;
+ }
+ try{
+  magSensor=new Magnetometer({frequency:10});
+  magSensor.addEventListener('reading',()=>{
+   const m=Math.hypot(magSensor.x||0,magSensor.y||0,magSensor.z||0);
+   if(magBase==null)magBase=m;
+   const diff=Math.abs(m-magBase);
+   val.textContent=Math.round(m)+' µT';
+   bar.style.width=Math.min(100,diff/80*100)+'%';
+   msg.className='scanNote'+(diff>35?' err':'');
+   msg.textContent=diff>35?'Güçlü manyetik alan! Yakında gizli elektronik/mıknatıslı bir cihaz olabilir.':'Normal seviye. Telefonu şüpheli eşyalara yaklaştır; ani yükselişe dikkat et.';
+  });
+  magSensor.addEventListener('error',e=>{msg.className='scanNote err';msg.textContent='Manyetik sensör açılamadı ('+(e&&e.error&&e.error.name||'izin yok')+').'});
+  magSensor.start();
+ }catch(e){val.textContent='—';msg.className='scanNote';msg.textContent='Manyetik sensör bu cihazda kullanılamıyor.'}
+}
+function stopMag(){if(magSensor){try{magSensor.stop()}catch(e){}magSensor=null}}
+function runAsk(text){closeScanner();if(!ready()){setup=true;render();return}setup=false;ask(text)}
+
+$('scanBtn').addEventListener('click',openScanner);
+$('scanClose').addEventListener('click',closeScanner);
+for(const b of document.querySelectorAll('.scanTab'))b.addEventListener('click',()=>scanTab(b.dataset.tab));
+$('camStart').addEventListener('click',()=>{if($('camStart').dataset.on)stopCam();else startCam()});
+$('camFlip').addEventListener('click',flipCam);
+$('camTorch').addEventListener('click',toggleTorch);
+$('camBright').addEventListener('click',toggleBright);
+$('camAsk').addEventListener('click',askCamera);
+$('sens').addEventListener('input',e=>{sensV=+e.target.value});
+$('guideBtn').addEventListener('click',()=>runAsk('Bir otel odası ya da Airbnb\'de gizli kamera arıyorum. Bana adım adım, pratik bir fiziksel tarama rehberi ver: hangi eşyalara (duman dedektörü, çalar saat, priz/şarj adaptörü, hava temizleyici, tablo, ayna, TV, kitap, vida delikleri) tek tek nasıl bakacağımı; ışıkları kapatıp telefon kamerasıyla IR/mercek parıltısını nasıl arayacağımı; aynanın tek yönlü olup olmadığını nasıl test edeceğimi; Wi-Fi\'da şüpheli cihazı nasıl fark edeceğimi anlat. Kısa maddeler halinde.'));
+$('netBtn').addEventListener('click',()=>runAsk('Kaldığım yerin Wi-Fi ağında gizli kamera olup olmadığını anlamak istiyorum. Tarayıcı uygulaması ağı tarayamıyor; modem/router yönetim sayfasındaki ya da bir ağ tarama uygulamasındaki cihaz listesini (isim, IP, MAC) sana vereceğim. Bana önce şunları anlat: MAC adresinin ilk yarısından (OUI) üreticiyi nasıl bulurum; hangi üretici/marka adları kamera veya IoT cihazı olduğu için şüphelidir; kamera yayınında sık kullanılan portlar (554 RTSP, 80, 8080, 8554, 37777, 34567) nelerdir ve bir cihazın kamera olup olmadığını güvenli şekilde nasıl kontrol ederim. Sonra yapıştıracağım cihaz listesini bu bilgiye göre yorumla. Kısa ve net ol.'));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCam()});
 
 for(const id of ['ver1','ver2'])$(id).textContent='Sürüm '+VERSION+' · '+VDATE;
 render();
