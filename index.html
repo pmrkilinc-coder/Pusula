@@ -297,7 +297,7 @@ aside.open{transform:none}
 import {Wllama,LoggerWithoutDebug} from 'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.0.0/esm/index.js';
 const WASM={default:'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.0.0/esm/wasm/wllama.wasm'};
 // Her güncellemede bu numara artar: telefonda hangi sürümün açık olduğunu gösterir.
-const VERSION='2.4',VDATE='13 Aralık 2026';
+const VERSION='2.5',VDATE='13 Aralık 2026';
 const API='https://api.groq.com/openai/v1';
 const BIG='openai/gpt-oss-120b';
 const VISION='qwen/qwen3.8-27b'; // Groq'ta görsel okuyabilen açık kaynak Qwen modeli
@@ -1205,8 +1205,8 @@ function askCamera(){
  const v=$('scanVid');if(!v.videoWidth){$('camMsg').className='scanNote err';$('camMsg').textContent='Önce kamerayı aç.';return}
  const full=frameData(v,1536,0.85),thumb=frameData(v,320,0.7);
  attached={full,thumb};
- closeScanner();setup=false;
- ask('Bu fotoğraftaki cisim gizli bir kamera içeriyor olabilir mi? Mercek deliği, küçük parlak/siyah nokta, şüpheli delik, lens, LED, pil ya da kablo izi var mı dikkatle incele. Bunun ne olduğunu, gizli kamera olup olmadığını, nasıl kesin kontrol edebileceğimi kısa ve net Türkçe anlat.');
+ closeScanner();setup=false;st.cur=null;
+ ask('Sen bir güvenlik ve gizli kamera tespit uzmanısın. Bu fotoğrafı çok dikkatli incele. ÖNEMLİ KURAL: Bir kamera GİZLİ olmak zorunda değildir — açıkça görünen bir kamera da (aksiyon kamerası, GoPro, web kamerası, güvenlik/IP kamerası, dürbün, telefon kamerası, kocaman mercekli herhangi bir cihaz) bir kayıt cihazıdır ve mahremiyet tehdididir. Bir mercek/lens görüyorsan bu bir kameradır; "görünüyor demek gizli değil" diyerek ASLA geçiştirme, yine de kamera olduğunu açıkça söyle. Şu sırayla, kısa ve Türkçe cevap ver: 1) Fotoğrafta tam olarak ne görüyorum? 2) Bu bir kamera mı ya da içinde kamera/mercek olabilir mi? Net cevap: EVET, bu bir kameradır / ŞÜPHELİ / HAYIR. 3) Gerekçe: hangi ipuçlarını görüyorsun (mercek, lens yansıması, küçük delik, LED, ekran, kablo, pil yuvası)? 4) Kesinleştirmek için ne yapmalıyım?');
 }
 async function toggleTorch(){
  if(!scanTrack)return;torchOn=!torchOn;
