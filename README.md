@@ -4,7 +4,7 @@ Telefonda çalışan, açık kaynak yapay zeka asistanı.
 
 - **Asıl model:** gpt-oss-120b (Groq'un ücretsiz katmanı üzerinden)
 - **İnternetsiz yedek:** Qwen2.5 (telefonun tarayıcısında, [wllama](https://github.com/ngxson/wllama) ile çalışır)
-- **Görsel okuma:** Qwen 3.8 (Groq)
+- **Görsel okuma:** Llama 4 (Groq), yedekli
 - **Görsel çizme:** Z-Image Turbo, Qwen-Image, FLUX.2 (Hugging Face'teki ücretsiz alanlar)
 - **Video:** gpt-oss-120b sahneleri planlar ve kurgular, her sahne ayrı çizilir, video telefonda müzikle birleştirilir
 - **Müzik:** MusicGen, o olmazsa Pusula'nın kendi bestecisi (telefonda)

@@ -1,7 +1,7 @@
 // Pusula — Pamir Kılınç
 // İnternet yokken de açılabilmesi için sayfayı ve yapay zeka motorunu telefonda saklar.
 // Model dosyaları burada değil, motorun kendi deposunda saklanır.
-const CACHE = 'pusula-v8';
+const CACHE = 'pusula-v9';
 const WLLAMA = 'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.0.0/esm/';
 // iPhone (Safari) motorun uyumluluk sürümünü kullanır: onu da sakla.
 const COMPAT = 'https://cdn.jsdelivr.net/npm/@wllama/wllama-compat@4.0.0/wasm/wllama.wasm';
