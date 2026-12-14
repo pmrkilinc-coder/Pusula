@@ -229,7 +229,7 @@ aside.open{transform:none}
 <button id="camBright" class="ghost" type="button" aria-pressed="false" hidden>Parlaklık +</button>
 <button id="camAsk" class="ghost" type="button" hidden>Bu cismi yapay zekaya sor</button>
 </div>
-<label class="slide" id="sensWrap" hidden>Hassasiyet<input type="range" id="sens" min="0" max="100" value="45" aria-label="Hassasiyet"></label>
+<label class="slide" id="sensWrap" hidden>Hassasiyet<input type="range" id="sens" min="0" max="100" value="35" aria-label="Hassasiyet"></label>
 <div class="scanCard">
 <h3>Nasıl kullanılır</h3>
 <ul>
@@ -297,10 +297,12 @@ aside.open{transform:none}
 import {Wllama,LoggerWithoutDebug} from 'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.0.0/esm/index.js';
 const WASM={default:'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.0.0/esm/wasm/wllama.wasm'};
 // Her güncellemede bu numara artar: telefonda hangi sürümün açık olduğunu gösterir.
-const VERSION='2.5',VDATE='13 Aralık 2026';
+const VERSION='2.6',VDATE='13 Aralık 2026';
 const API='https://api.groq.com/openai/v1';
 const BIG='openai/gpt-oss-120b';
-const VISION='qwen/qwen3.8-27b'; // Groq'ta görsel okuyabilen açık kaynak Qwen modeli
+// Groq'ta görsel okuyabilen modeller, sırayla denenir (biri kapalıysa diğerine düşer).
+const VISION_MODELS=['meta-llama/llama-4-maverick-17b-128e-instruct','meta-llama/llama-4-scout-17b-16e-instruct','qwen/qwen3.8-27b'];
+const VISION=VISION_MODELS[0];
 const IMG_API='https://gen.pollinations.ai/image/'; // isteğe bağlı: Pollen bakiyesi olanlar için
 let MODELS=[
  {id:'q15',name:'Akıllı yedek',info:'Qwen2.5 1.5B · 1,1 GB indirme. Daha iyi Türkçe. Yeni iPhone\'lar önerilir.',repo:'Qwen/Qwen2.5-1.5B-Instruct-GGUF',file:'qwen2.5-1.5b-instruct-q4_k_m.gguf'},
@@ -444,9 +446,13 @@ async function remote(msgs,signal,onText,vision){
  const send=search=>post(Object.assign({model:BIG,messages:msgs,stream:true,reasoning_effort:'low',max_completion_tokens:4000},search?{tools:[{type:'browser_search'}],tool_choice:'auto'}:{}));
  try{
   if(vision){
-   // Qwen'in "düşünme" kısmını gizlemeyi dene; desteklenmezse sade istekle tekrar dene.
-   r=await post({model:VISION,messages:msgs,stream:true,max_completion_tokens:2000,reasoning_format:'hidden'});
-   if(r.status===400)r=await post({model:VISION,messages:msgs,stream:true,max_completion_tokens:2000});
+   // Görsel modellerini sırayla dene; biri kapalı/desteklenmiyorsa (400/404/422) sıradakine düş.
+   for(const vm of VISION_MODELS){
+    r=await post({model:vm,messages:msgs,stream:true,max_completion_tokens:3000});
+    if(r.ok)break;
+    if(r.status===400||r.status===404||r.status===422)continue;
+    break; // 401/429 gibi hatalar dışarıda ele alınır
+   }
   }else{
   r=await send(!searchOff);
   if(!searchOff&&(r.status===400||r.status===403||r.status===404||r.status===422)){
@@ -523,7 +529,7 @@ async function ask(text){
   if(made){}
   else if(pic){
    if(!(st.key&&navigator.onLine))throw Object.assign(new Error(),{msg:'Görselleri görebilmem için internet ve Groq anahtarı gerekiyor. Telefondaki yedek model görsel göremez.'});
-   am.by='Qwen 3.8 · görsel';
+   am.by='Görsel analizi';
    if(last)last.textContent='Görsele bakıyor…';
    const h=prev.slice(-11,-1);while(h.length&&h[0].role!=='user')h.shift();
    let raw='';
@@ -1088,7 +1094,7 @@ async function findLocal(){
 }
 
 // ===== Gizli Kamera Tarayıcı =====
-let scanStream=null,scanRaf=0,scanFacing='environment',scanTrack=null,torchOn=false,brightOn=false,sensV=45,magSensor=null,magBase=null,glintPrev=[];
+let scanStream=null,scanRaf=0,scanFacing='environment',scanTrack=null,torchOn=false,brightOn=false,sensV=35,magSensor=null,magBase=null,glintPrev=[];
 const aCv=document.createElement('canvas');
 
 function openScanner(){$('scanner').hidden=false;$('side').classList.remove('open');scanTab('mercek')}
