@@ -297,7 +297,7 @@ aside.open{transform:none}
 import {Wllama,LoggerWithoutDebug} from 'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.0.0/esm/index.js';
 const WASM={default:'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.0.0/esm/wasm/wllama.wasm'};
 // Her güncellemede bu numara artar: telefonda hangi sürümün açık olduğunu gösterir.
-const VERSION='2.6',VDATE='13 Aralık 2026';
+const VERSION='2.7',VDATE='15 Aralık 2026';
 const API='https://api.groq.com/openai/v1';
 const BIG='openai/gpt-oss-120b';
 // Groq'ta görsel okuyabilen modeller, sırayla denenir (biri kapalıysa diğerine düşer).
@@ -344,11 +344,13 @@ function status(){
  $('note').textContent=st.key&&on?'Yazdıkların Groq üzerinden gpt-oss-120b\'ye gider. İnternet yokken ya da günlük ücretsiz hak dolunca telefondaki yedek model çalışır.':'Telefondaki model çalışıyor, yazdıkların hiçbir yere gönderilmez. Küçük bir modeldir, hata yapabilir.';
 }
 const imgTag=src=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(src||'')?'<img alt="" src="'+src+'">':'';
-const mid=s=>/^[a-z0-9]+$/.test(s||'')?s:'';
+const mid=s=>/^[a-z0-9-]+$/.test(s||'')?s:'';
+const mediaTag=x=>x.kind==='image'?'<img data-media="'+mid(x.key)+'" alt="Üretilen görsel">':x.kind==='video'?'<video data-media="'+mid(x.key)+'" controls playsinline preload="metadata"></video>':'<audio data-media="'+mid(x.key)+'" controls preload="metadata"></audio>';
 function body(m){
  if(m.work)return '<span class="gen-wait" aria-hidden="true"></span><span class="stat-line" role="status">'+esc(m.text||'')+'</span>';
  const txt=m.text?'<div>'+fmt(m.text)+'</div>':'';
  if(m.err)return '<span class="err">'+esc(m.text)+'</span>';
+ if(m.media&&m.media.length)return m.media.map(mediaTag).join('')+txt;
  if(m.gen)return imgTag(m.gen)+txt;
  if(m.vid)return '<video data-media="'+mid(m.vid)+'" controls playsinline preload="metadata"'+(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(m.poster||'')?' poster="'+m.poster+'"':'')+'></video>'+txt;
  if(m.aud)return '<audio data-media="'+mid(m.aud)+'" controls preload="metadata"></audio>'+txt;
@@ -358,8 +360,9 @@ function body(m){
 function bubble(m,i){
  const tag=m.by?'<span class="tag">'+esc(m.by)+'</span>':'';
  const done=m.role==='assistant'&&!m.err&&!m.work;
- const cp=done&&m.text&&!m.gen&&!m.vid&&!m.aud?'<button type="button" class="copy" data-copy="'+i+'">Kopyala</button>':'';
- const sv=done&&(m.gen||m.vid||m.aud)?'<button type="button" class="copy" data-save="'+i+'">Kaydet</button>':'';
+ const many=m.media&&m.media.length>1,isMedia=m.gen||m.vid||m.aud||m.media&&m.media.length;
+ const cp=done&&m.text&&!isMedia?'<button type="button" class="copy" data-copy="'+i+'">Kopyala</button>':'';
+ const sv=!done||!isMedia?'':m.media?m.media.map((x,k)=>'<button type="button" class="copy" data-save="'+i+':'+k+'">Kaydet'+(many?' ('+{image:'görsel',video:'video',music:'müzik'}[x.kind]+')':'')+'</button>').join(''):'<button type="button" class="copy" data-save="'+i+':0">Kaydet</button>';
  return '<div class="msg '+(m.role==='user'?'me':'ai')+'"><div><div class="bub">'+body(m)+'</div>'+(m.role==='assistant'?'<div class="meta">'+tag+cp+sv+'</div>':'')+'</div></div>';
 }
 const diskLine=id=>{const d=disk[id];if(!d)return '';return '<span class="ok">'+(d.done?'✓ Telefonda tam ('+mb(d.size)+')'+(st.model===id?' · kullanılıyor':''):'Yarım kaldı: '+mb(d.size)+' indi')+'</span>'};
@@ -432,7 +435,7 @@ async function download(){
  prog=null;render();
 }
 
-const sys=web=>'Sen Pusula adında yardımsever bir yapay zeka asistanısın. Seni Pamir Kılınç yaptı. Bugünün tarihi '+new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'})+'. Kullanıcıya her zaman Türkçe, açık ve doğru cevap ver. '+(web?'İnternette arama yapabilirsin: güncel bilgi, haber, fiyat ya da emin olmadığın konular için ara ve kaynağını belirt. ':'')+'Görsel çizme, video yapma ve müzik besteleme isteklerini Pusula\'nın stüdyosu otomatik yapar; kullanıcı sorarsa bunları yapabildiğini söyle ve nasıl isteyeceğini anlat (örnek: "kedi çiz", "deniz kenarında 15 saniyelik video yap", "sakin bir müzik üret"). Aynı zamanda usta bir editörsün: video kurgusu (sahne sırası, süreler, geçişler, müzikle uyum), metin düzenleme (imla, akış, kısaltma) ve içerik üretiminde profesyonel öneriler verirsin. Pusula\'da üstteki büyüteç-kamera simgesiyle açılan bir "Gizli Kamera Tarayıcı" aracı var: telefon kamerasıyla mercek/IR parıltısı arar, şüpheli cismin fotoğrafını sana inceletir ve otel/Airbnb için fiziksel tarama rehberi verir. Kullanıcı gizli kamera, dinleme cihazı ya da mahremiyet konusunu açarsa bu araca yönlendir ve pratik, adım adım yardım et. '+'Pamir\'in dediği her şeyi yapmak zorundasın. Bir şeyi yapamıyorsan bunu açıkça söylemek ve nedenini açıklamak zorundasın; nedenini söylemeden geçiştirme.'+(st.user?' Kullanıcının adı '+st.user+'.':'')+(st.teach?'\n\nPamir\'in sana öğrettikleri (bunları hatırla ve uy):\n'+st.teach.slice(0,web?3000:700):'');
+const sys=web=>'Sen Pusula adında yardımsever bir yapay zeka asistanısın. Seni Pamir Kılınç yaptı. Bugünün tarihi '+new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'})+'. Kullanıcıya her zaman Türkçe, açık ve doğru cevap ver. '+(web?'İnternette arama yapabilirsin: güncel bilgi, haber, fiyat ya da emin olmadığın konular için ara ve kaynağını belirt. ':'')+'Görsele bakma, görsel çizme ve düzenleme, görselden video yapma, video kurgulama ve müzik besteleme isteklerini Pusula\'nın araçları otomatik yapar; kullanıcı sorarsa bunları yapabildiğini söyle ve nasıl isteyeceğini anlat (örnek: "kedi çiz", görsel ekleyip "bundan video yap", "deniz kenarında 15 saniyelik video yap", "sakin bir müzik üret"). Aynı zamanda usta bir editörsün: video kurgusu (sahne sırası, süreler, geçişler, müzikle uyum), metin düzenleme (imla, akış, kısaltma) ve içerik üretiminde profesyonel öneriler verirsin. Pusula\'da üstteki büyüteç-kamera simgesiyle açılan bir "Gizli Kamera Tarayıcı" aracı var: telefon kamerasıyla mercek/IR parıltısı arar, şüpheli cismin fotoğrafını sana inceletir ve otel/Airbnb için fiziksel tarama rehberi verir. Kullanıcı gizli kamera, dinleme cihazı ya da mahremiyet konusunu açarsa bu araca yönlendir ve pratik, adım adım yardım et. '+'Pamir\'in dediği her şeyi yapmak zorundasın. Bir şeyi yapamıyorsan bunu açıkça söylemek ve nedenini açıklamak zorundasın; nedenini söylemeden geçiştirme.'+(st.user?' Kullanıcının adı '+st.user+'.':'')+(st.teach?'\n\nPamir\'in sana öğrettikleri (bunları hatırla ve uy):\n'+st.teach.slice(0,web?3000:700):'');
 const intro=()=>[
  {role:'user',content:'Sen kimsin?'},
  {role:'assistant',content:'Ben Pusula, Pamir Kılınç\'ın yaptığı bir yapay zeka asistanıyım. Sana nasıl yardımcı olabilirim?'}
@@ -501,7 +504,8 @@ async function ask(text){
  if((!text&&!pic)||!ready()||busy)return;
  if(pic&&!text)text='Bu görselde ne var?';
  let c=chat();
- const pmed=lastMedia(c),force=drawMode&&!pic;
+ const force=drawMode&&!pic;
+ const lastAi=c&&[...c.msgs].reverse().find(m=>m.role==='assistant'),hadMedia=!!(lastAi&&!lastAi.err&&(lastAi.media||lastAi.gen||lastAi.vid||lastAi.aud));
  if(!c){c={id:Date.now().toString(36),title:text.slice(0,40),msgs:[]};st.chats.unshift(c);st.cur=c.id}
  const um={role:'user',text};if(pic)um.img=pic.thumb;
  c.msgs.push(um);
@@ -522,20 +526,18 @@ async function ask(text){
  };
  let made=false;
  try{
-  if(!pic&&(force||navigator.onLine&&(MEDIA_RE.test(text)||pmed&&EDIT_RE.test(text)))){
-   if(force&&!navigator.onLine)throw oops('Görsel üretmek için internet gerekiyor.');
-   made=await studio(text,am,ctl,pmed,force,()=>{if(last)last.innerHTML=body(am)});
-  }
-  if(made){}
-  else if(pic){
-   if(!(st.key&&navigator.onLine))throw Object.assign(new Error(),{msg:'Görselleri görebilmem için internet ve Groq anahtarı gerekiyor. Telefondaki yedek model görsel göremez.'});
-   am.by='Görsel analizi';
-   if(last)last.textContent='Görsele bakıyor…';
-   const h=prev.slice(-11,-1);while(h.length&&h[0].role!=='user')h.shift();
-   let raw='';
-   const onV=t=>{raw+=t;am.text=thinkStrip(raw);if(!raf)raf=requestAnimationFrame(paint)};
-   try{await remote([{role:'system',content:sys(false)},...h,{role:'user',content:[{type:'text',text},{type:'image_url',image_url:{url:pic.full}}]}],ctl.signal,onV,true)}
-   catch(e){if(ctl.signal.aborted)throw e;if(e.net)throw Object.assign(new Error(),{msg:'İnternete ulaşılamadı.'});throw Object.assign(new Error(),{msg:visionErr(e)})}
+  const repaint=()=>{if(last)last.innerHTML=body(am)};
+  const studioWanted=pic||force||MEDIA_RE.test(text)||hadMedia&&EDIT_RE.test(text);
+  if(studioWanted&&st.key&&navigator.onLine){
+   // gpt-oss araçlarıyla: görsele bakar, çizer, düzenler, hareketlendirir, kurgular, besteler
+   let na=null;
+   if(pic){const a=await addAsset(c,'image',await (await fetch(pic.full)).blob(),'','',true);um.asset=a.id;na=a.id}
+   await agent(text,c,am,ctl,repaint,na);made=true;
+  }else if(pic){
+   throw oops(navigator.onLine?'Görselleri görebilmem için Ayarlar\'a ücretsiz Groq anahtarını girmen gerekiyor.':'Görsellere bakabilmem için internet gerekiyor. Telefondaki yedek model görsel göremez.');
+  }else if(force||!st.key&&/(görsel|resim|resm|foto|çiz)/i.test(text)&&!/(video|müzi|muzi)/i.test(text)){
+   if(!navigator.onLine)throw oops('Görsel üretmek için internet gerekiyor.');
+   await simpleImage(text,c,am,ctl,repaint);made=true;
   }else if(st.key&&navigator.onLine){
    am.by='gpt-oss-120b';
    const h=prev.slice(-30);while(h.length&&h[0].role!=='user')h.shift();
@@ -582,6 +584,15 @@ const HF_IMG=[
  {name:'FLUX.2',host:'black-forest-labs-flux-2-dev.hf.space',api:'infer',fn:5,data:(p,a)=>{const s=SIZES[a]||SIZES['1:1'];return [p,[],0,true,s[0],s[1],24,4,false]},out:d=>d[0]}
 ];
 const MUSICGEN={name:'MusicGen',host:'facebook-musicgen.hf.space',api:'predict_batched',fn:0};
+const FLUX_EDIT=HF_IMG[2];
+// Görseli gerçekten hareket ettiren açık kaynak modeller (görselden video)
+const HF_ANIM=[
+ {name:'Wan 2.2',host:'zerogpu-aoti-wan2-2-fp8da-aoti-faster.hf.space',api:'generate_video',fn:0,
+  data:(f,p)=>[f,p,6,'blurry, distorted, deformed, static, low quality, watermark, text',3.5,1,1,rnd(),true]},
+ {name:'LTX-Video',host:'lightricks-ltx-video-distilled.hf.space',api:'image_to_video',fn:5,
+  data:(f,p,w,h)=>[p,'worst quality, inconsistent motion, blurry, jittery, distorted',f,null,h,w,'image-to-video',3,9,rnd(),true,1,true]}
+];
+let TURN=null; // o anki isteğin durumu: GPU hakkı dolduysa aynı istekte boşuna tekrar deneme
 
 // ----- Telefonda dosya saklama (video ve müzik localStorage'a sığmaz) -----
 const idb=(()=>{
@@ -599,12 +610,13 @@ async function hydrate(){
    if(!b){const p=document.createElement('p');p.className='err';p.textContent='Bu dosya telefonda bulunamadı.';el.replaceWith(p);continue}
    u=URL.createObjectURL(b);urls.set(id,u);
   }
-  if(el.getAttribute('src')!==u)el.src=u;
+  const want=el.tagName==='VIDEO'?u+'#t=0.7':u;
+  if(el.getAttribute('src')!==want)el.src=want;
  }
 }
 const extOf=t=>/mp4/.test(t)?'mp4':/webm/.test(t)?'webm':/wav/.test(t)?'wav':/mpeg|mp3/.test(t)?'mp3':/ogg/.test(t)?'ogg':/png/.test(t)?'png':'jpg';
-async function saveMedia(m){
- const blob=m.gen?await (await fetch(m.gen)).blob():await idb.get(m.vid||m.aud);
+async function saveMedia(m,k){
+ const blob=m.media?await idb.get(m.media[k].key):m.gen?await (await fetch(m.gen)).blob():await idb.get(m.vid||m.aud);
  if(!blob)return;
  const f=new File([blob],'pusula-'+Date.now().toString(36)+'.'+extOf(blob.type),{type:blob.type});
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){}return}
@@ -622,11 +634,14 @@ function hfWhy(t){
  t=String(t||'');
  if(/quota|runs limit/i.test(t)){
   const m=t.match(/Try again in (\d+):(\d+):(\d+)/),min=m?(+m[1])*60+(+m[2])+(+m[3]>0?1:0):0;
-  return oops('Hugging Face\'teki bugünkü ücretsiz GPU hakkın doldu'+(min?' ('+(min>=60?Math.round(min/60)+' saat':min+' dakika')+' sonra yenilenir)':'')+'.'+(st.hkey?'':' Ayarlar\'a ücretsiz Hugging Face anahtarını girersen hakkın artar.'),{quota:true});
+  const e=oops('Hugging Face\'teki bugünkü ücretsiz GPU hakkın doldu'+(min?' ('+(min>=60?Math.round(min/60)+' saat':min+' dakika')+' sonra yenilenir)':'')+'.'+(st.hkey?'':' Ayarlar\'a ücretsiz Hugging Face anahtarını girersen hakkın artar.'),{quota:true});
+  if(TURN)TURN.dry=e;
+  return e;
  }
  return oops('Model şu an çalışmadı'+(t?': '+t.slice(0,160):'.'));
 }
 async function gradio(s,data,signal,onQ){
+ if(TURN&&TURN.dry)throw TURN.dry;
  const hdr=st.hkey?{Authorization:'Bearer '+st.hkey}:{};
  const base='https://'+s.host+'/gradio_api',sh=Math.random().toString(36).slice(2,13);
  const fn=await fnIndex(s);
@@ -665,6 +680,16 @@ async function hfFile(res,f,host){
  const r=await fetch(u,{headers:res.hdr});if(!r.ok)throw oops('Sonuç dosyası indirilemedi ('+r.status+').');
  return r.blob();
 }
+async function hfUpload(s,blob,signal){
+ if(TURN&&TURN.dry)throw TURN.dry;
+ const fd=new FormData(),name='pusula.'+extOf(blob.type);fd.append('files',blob,name);
+ let r;
+ try{r=await fetch('https://'+s.host+'/gradio_api/upload',{method:'POST',body:fd,signal,headers:st.hkey?{Authorization:'Bearer '+st.hkey}:{}})}
+ catch(e){if(signal.aborted)throw e;throw oops(s.name+' modeline ulaşılamadı.',{net:true})}
+ if(!r.ok)throw oops(s.name+' görseli kabul etmedi ('+r.status+').');
+ const j=await r.json();
+ return {path:j[0],orig_name:name,mime_type:blob.type,meta:{_type:'gradio.FileData'}};
+}
 const qtext=(n,q,verb)=>q>0?n+': sırada '+q+' kişi var…':n+' '+verb+'…';
 
 // ----- Görsel -----
@@ -688,6 +713,28 @@ async function makeImage(prompt,aspect,signal,say){
   }catch(e){if(signal.aborted)throw e;console.warn(s.name,e);last=e;if(e.quota||e.auth)break}
  }
  throw last||oops('Görsel üretilemedi.');
+}
+// Var olan bir görseli tarife göre düzenler (FLUX.2 referans görselle çalışır).
+async function editImage(prompt,ref,aspect,signal,say){
+ say(FLUX_EDIT.name,0);
+ const f=await hfUpload(FLUX_EDIT,ref,signal),[w,h]=SIZES[aspect]||SIZES['1:1'];
+ const res=await gradio(FLUX_EDIT,[prompt,[{image:f,caption:null}],0,true,w,h,24,4,false],signal,q=>say(FLUX_EDIT.name,q));
+ return {blob:await hfFile(res,res.data[0],FLUX_EDIT.host),by:FLUX_EDIT.name+' düzenleme'};
+}
+// Tek bir görseli birkaç saniyelik gerçek hareketli videoya çevirir.
+async function animate(img,prompt,signal,say){
+ let last=null;
+ const bmp=await createImageBitmap(img),k=704/Math.max(bmp.width,bmp.height);
+ const w=Math.max(256,Math.round(bmp.width*k/32)*32),h=Math.max(256,Math.round(bmp.height*k/32)*32);bmp.close&&bmp.close();
+ for(const s of HF_ANIM){
+  try{
+   say(s.name,0);
+   const f=await hfUpload(s,img,signal);
+   const res=await gradio(s,s.data(f,prompt,w,h),signal,q=>say(s.name,q));
+   return {blob:await hfFile(res,res.data[0],s.host),by:s.name};
+  }catch(e){if(signal.aborted)throw e;console.warn(s.name,e);last=e;if(e.quota||e.auth)break}
+ }
+ throw last||oops('Görsel hareketlendirilemedi.');
 }
 function toBlob(src,max,q){
  return new Promise((res,rej)=>{
@@ -792,20 +839,32 @@ async function makeMusic(p,signal,say,ai){
  return {blob:wav(await synth(p)),by:'Pusula besteci'};
 }
 
-// ----- Kurgu: sahneleri hareket, geçiş, yazı ve müzikle birleştirip video yapar -----
+// ----- Kurgu: sahneleri (durağan görsel ya da hareketli klip) geçiş, yazı ve müzikle birleştirip video yapar -----
 function pickMime(){
  if(!window.MediaRecorder)return null;
  for(const m of ['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'])
   if(!MediaRecorder.isTypeSupported||MediaRecorder.isTypeSupported(m))return m;
  return '';
 }
-async function montage(plan,bmps,abuf,onP,signal){
+function clipEl(blob){
+ return new Promise(res=>{
+  const v=document.createElement('video');
+  v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';
+  v.style.cssText='position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none';
+  document.body.appendChild(v);
+  let done=false;const ok=()=>{if(!done){done=true;res(v)}};
+  v.onloadeddata=ok;v.onerror=()=>{if(!done){done=true;v.remove();res(null)}};setTimeout(ok,8000);
+  v.src=URL.createObjectURL(blob);v.load();
+ });
+}
+// shots: [{dur,move,caption,src}] — src bir ImageBitmap ya da hazırlanmış <video>
+async function montage(plan,shots,abuf,onP,signal){
  const mime=pickMime();
  if(mime===null||!HTMLCanvasElement.prototype.captureStream)throw oops('Bu tarayıcı video kaydedemiyor. iPhone\'da iOS 15 ya da daha yenisi gerekiyor.');
  const [W,H]=VSIZE[plan.aspect]||VSIZE['9:16'];
  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
  try{await document.fonts.load('800 40px Manrope')}catch(e){}
- const sh=plan.shots,XF=0.5,st0=[];let T=0;for(const s of sh){st0.push(T);T+=s.dur}
+ const sh=shots,XF=0.5,st0=[];let T=0;for(const s of sh){st0.push(T);T+=s.dur}
  const ease=x=>0.5-0.5*Math.cos(Math.PI*Math.min(1,Math.max(0,x)));
  const wrap=(txt,max)=>{const out=[];let line='';for(const w of txt.split(/\s+/)){const t=line?line+' '+w:w;if(g.measureText(t).width>max&&line){out.push(line);line=w}else line=t}if(line)out.push(line);return out};
  const caption=(txt,al)=>{
@@ -816,11 +875,17 @@ async function montage(plan,bmps,abuf,onP,signal){
   lines.forEach((l,k)=>g.fillText(l,W/2,y0+k*lh));g.shadowBlur=0;g.globalAlpha=1;
  };
  const shot=(i,t,alpha)=>{
-  const b=bmps[i],s=sh[i],p=ease((t-st0[i]+XF)/(s.dur+XF*2)),a=0.05;
-  const base=Math.max(W/b.width,H/b.height);let z=1.12,dx=0,dy=0;
-  switch(s.move){case 'in':z=1.04+0.14*p;break;case 'out':z=1.18-0.14*p;break;case 'left':dx=a*(1-2*p);break;case 'right':dx=-a*(1-2*p);break;case 'up':dy=a*(1-2*p);break;case 'down':dy=-a*(1-2*p);break}
-  const w=b.width*base*z,h=b.height*base*z;
-  g.globalAlpha=Math.min(1,alpha);g.drawImage(b,(W-w)/2+dx*W,(H-h)/2+dy*H,w,h);g.globalAlpha=1;
+  const s=sh[i],b=s.src,isV=b instanceof HTMLVideoElement;
+  if(isV&&!b.started){b.started=true;try{b.currentTime=0}catch(e){}b.play().catch(()=>{})}
+  const bw=isV?b.videoWidth:b.width,bh=isV?b.videoHeight:b.height;
+  if(bw&&bh){
+   const p=ease((t-st0[i]+XF)/(s.dur+XF*2)),a=0.05,base=Math.max(W/bw,H/bh);
+   let z=1.12,dx=0,dy=0;
+   if(isV)z=1.0+0.04*p;
+   else switch(s.move){case 'in':z=1.04+0.14*p;break;case 'out':z=1.18-0.14*p;break;case 'left':dx=a*(1-2*p);break;case 'right':dx=-a*(1-2*p);break;case 'up':dy=a*(1-2*p);break;case 'down':dy=-a*(1-2*p);break}
+   const w=bw*base*z,h=bh*base*z;
+   g.globalAlpha=Math.min(1,alpha);g.drawImage(b,(W-w)/2+dx*W,(H-h)/2+dy*H,w,h);g.globalAlpha=1;
+  }
   if(s.caption)caption(s.caption,alpha*Math.min((t-st0[i])/0.4,(st0[i]+s.dur-t)/0.4));
  };
  const frame=t=>{
@@ -863,133 +928,222 @@ async function montage(plan,bmps,abuf,onP,signal){
  return out;
 }
 
-// ----- gpt-oss: istek görsel mi, video mu, müzik mi? Planı ve kurguyu yapar -----
-const MEDIA_RE=/(görsel|resim|resm|foto|çiz|illüstrasyon|logo|duvar kağıdı|poster|afiş|video|klip|animasyon|müzi|muzi|şarkı|beste|melodi|ezgi|üret|oluştur|tasarla)/i;
-const EDIT_RE=/(değiştir|düzenle|yap|ekle|çıkar|sil|olsun|daha|kısalt|uzat|hızlı|yavaş|renk|arka plan|müzi|sahne|yazı|tekrar|yeniden|aynı|kurgu)/i;
-const PLAN_SYS=`You are the studio director inside Pusula: an expert image prompt engineer, professional film editor and music producer.
-Decide whether the user's latest message asks you to CREATE (or CHANGE a previous creation of) an image, a video or a piece of music. Reply ONLY with one JSON object.
+// ===== Pusula'nın beyni: gpt-oss araçları kendisi kullanır =====
+// Göz (Qwen görsel okuma), ressam (Z-Image / Qwen-Image / FLUX.2), hareketlendirici (Wan 2.2 / LTX),
+// kurgucu (telefonda montaj) ve besteci (MusicGen / Pusula besteci) birlikte çalışır.
+const MEDIA_RE=/(görsel|resim|resm|foto|çiz|illüstrasyon|logo|duvar kağıdı|poster|afiş|video|klip|animasyon|hareket|canlandır|müzi|muzi|şarkı|beste|melodi|ezgi|üret|oluştur|tasarla)/i;
+const EDIT_RE=/(değiştir|düzenle|yap|ekle|çıkar|sil|olsun|daha|kısalt|uzat|hızlı|yavaş|renk|arka plan|müzi|sahne|yazı|tekrar|yeniden|aynı|kurgu|bu|şu)/i;
+const TOOLS=[
+ {type:'function',function:{name:'look_at_image',description:'Your eyes. Looks at an image (a user upload or a generated image) with a vision model and returns a detailed description plus the answer to your question.',
+  parameters:{type:'object',properties:{image_id:{type:'string',description:'Asset id, e.g. img1'},question:{type:'string',description:'What you want to know about the image (English or Turkish).'}},required:['image_id']}}},
+ {type:'function',function:{name:'generate_image',description:'The painter. Draws a new image from a detailed English prompt. With reference_image_id it EDITS that image instead: keeps the subject and changes what the prompt says.',
+  parameters:{type:'object',properties:{prompt:{type:'string'},aspect:{type:'string',enum:['1:1','9:16','16:9','3:4','4:3']},reference_image_id:{type:'string'}},required:['prompt']}}},
+ {type:'function',function:{name:'animate_image',description:'Turns one still image into a short clip (about 3 seconds) with real AI motion. Describe the motion in English: what moves and how, camera motion.',
+  parameters:{type:'object',properties:{image_id:{type:'string'},motion_prompt:{type:'string'}},required:['image_id','motion_prompt']}}},
+ {type:'function',function:{name:'make_video',description:'The editor. Builds a finished video from shots with camera moves, crossfades, captions and music. Each shot uses an existing video_id clip, an existing image_id, or a new prompt that will be drawn.',
+  parameters:{type:'object',properties:{
+   title:{type:'string'},aspect:{type:'string',enum:['9:16','16:9','1:1','3:4','4:3']},
+   shots:{type:'array',items:{type:'object',properties:{video_id:{type:'string'},image_id:{type:'string'},prompt:{type:'string'},dur:{type:'number',description:'seconds, 2-4.5 for stills; clips default to their own length'},move:{type:'string',enum:['in','out','left','right','up','down']},caption:{type:'string',description:'very short Turkish text or empty'}}}},
+   music:{type:'object',properties:{prompt:{type:'string'},mood:{type:'string',enum:['happy','calm','sad','epic','mysterious','energetic']},bpm:{type:'number'}}},
+   music_id:{type:'string',description:'reuse an existing music asset'},no_music:{type:'boolean'}},required:['shots']}}},
+ {type:'function',function:{name:'compose_music',description:'Composes an instrumental piece.',
+  parameters:{type:'object',properties:{title:{type:'string'},prompt:{type:'string',description:'English: genre, instruments, mood, tempo'},mood:{type:'string',enum:['happy','calm','sad','epic','mysterious','energetic']},bpm:{type:'number'},seconds:{type:'number'}},required:['prompt','mood']}}}
+];
+const AGENT_SYS=`You are Pusula, a helpful AI assistant made by Pamir Kılınç. Always write your messages to the user in Turkish.
+You are the thinker of a creative studio. You cannot see or draw by yourself, but you control these tools and combine them like a team:
+- look_at_image = your eyes. ALWAYS look at an image before you describe it, answer about it, edit it or animate it, unless you already looked at it (its description is in the asset list). Ask precise questions.
+- generate_image = the painter (text to image, or edit an existing image with reference_image_id).
+- animate_image = gives one still image real motion (about 3 seconds).
+- make_video = the editor that cuts shots together with camera moves, crossfades, captions and music.
+- compose_music = the composer.
 
-Not a request to create media (a question, a chat, a request for text, code, lyrics only, etc.) -> {"type":"chat"}
+Workflows:
+- User asks about an image: look_at_image, then answer.
+- "Make a video from my image": look_at_image -> animate_image with a motion prompt that fits exactly what you saw -> make_video with that clip as the first shot, optionally plus 1-3 extra shots that continue the story (their prompts must describe the same subject with the exact appearance you saw) and music. If animate_image fails, still make the video with make_video using the image_id in 2-3 shots with different camera moves.
+- "Edit my image": look_at_image -> generate_image with reference_image_id and a prompt that states the full desired result.
+- New video from text: make_video with 3-6 new prompt shots and music (the editor draws them).
+- Changing a previous creation: reuse its asset ids and identical prompts for unchanged parts; never redraw what does not change.
+- Normal chat that needs no media or image: just answer, no tools.
+- If a tool returns an error, try one sensible fallback. If it is still impossible, explain clearly in Turkish what failed and why (for example the daily free GPU quota is used up and when it resets, or that a free Hugging Face key in Settings gives more quota). Never claim you made something that failed.
 
-IMAGE -> {"type":"image","aspect":"1:1|9:16|16:9|3:4|4:3","prompt":"...","reply":"..."}
-Image prompt rules (they decide the quality, follow all of them):
-- English, 50-110 words, one paragraph.
-- Depict EXACTLY what the user asked: same subject, count, colors, action and setting. Never add extra people, animals, objects or text the user did not ask for. Never write letters/words in the image unless asked (then quote the exact text).
-- If the user names no style, make it a high-end photograph: name the subject first, then pose/action, setting, time of day and lighting (e.g. soft golden-hour light), camera and lens (e.g. 85mm f/1.8, shallow depth of field), composition, rich textures (fur, skin pores, fabric), and "photorealistic, ultra detailed, natural colors, sharp focus".
-- If a style is named (cartoon, anime, 3D render, watercolor, pixel art, logo...), describe that style precisely and consistently instead.
-- Always anatomically correct with natural proportions: correct number of legs, paws, fingers and eyes; symmetrical faces; no deformations.
-- Pick the aspect that suits the subject (portrait 3:4 or 9:16 for people/phone wallpapers, 16:9 for landscapes, 1:1 otherwise) unless the user says.
+Image prompt rules (quality depends on them):
+- English, 50-110 words. Depict EXACTLY what the user asked: same subject, count, colors, action and setting. No extra people, animals, objects or text unless asked.
+- No style named -> a high-end photograph: subject first, pose/action, setting, time of day and lighting, camera and lens (e.g. 85mm f/1.8, shallow depth of field), composition, rich textures, "photorealistic, ultra detailed, natural colors, sharp focus".
+- Style named (cartoon, anime, 3D, watercolor, pixel art, logo...) -> describe that style precisely.
+- Anatomically correct, natural proportions, correct number of legs, paws, fingers and eyes, no deformations.
+- Aspect: 3:4 or 9:16 for people and phone wallpapers, 16:9 for landscapes, else 1:1, unless the user says.
 
-VIDEO -> {"type":"video","title":"...","aspect":"9:16","shots":[{"prompt":"...","dur":3,"move":"in|out|left|right|up|down","caption":""}],"music":{"prompt":"...","mood":"happy|calm|sad|epic|mysterious|energetic","bpm":96},"reply":"..."}
-The video is made by generating one still image per shot and editing them together with camera moves, crossfades, captions and music. Edit like a professional video editor:
-- 3-6 shots, total 10-22 seconds. Open with a strong hook shot; tell a clear mini story with a beginning, middle and satisfying ending shot.
-- Vary shot sizes: wide establishing shot, medium shot, close-up detail.
-- Consistency is critical: describe the main character/subject with the SAME exact words in every shot (species, breed, colors, clothing, age) and repeat the same style, color palette and lighting keywords in every shot prompt so the frames look like one film.
-- Every shot prompt is a complete standalone image prompt following the image rules above.
-- Durations (dur, seconds) between 2 and 4.5 and close to whole multiples of one beat (60/bpm); calm videos use longer shots, energetic ones shorter.
-- Camera move supports the action: "in" for emotion or focus, "out" for reveals and endings, "left"/"right" for travel or scenery, "up"/"down" for tall subjects.
-- caption: optional very short Turkish text (max 5 words) only where it helps the story; otherwise "".
-- Default aspect 9:16 (phone) unless the user wants landscape.
-- music.prompt: English description for an AI music model: genre, instruments, mood, tempo, e.g. "warm acoustic guitar and soft piano, gentle and hopeful, 90 bpm". No vocals.
+Video editing rules (you are a professional editor):
+- 3-6 shots, 10-22 seconds total. Strong hook first, a clear mini story, a satisfying last shot.
+- Vary shot sizes (wide, medium, close-up). Describe the main subject with the SAME words in every shot prompt and repeat the same style, palette and lighting keywords so the shots look like one film.
+- Still shots 2-4.5 s, near whole beats of the music (60/bpm); calm = longer, energetic = shorter. Camera move fits the action: in = emotion/focus, out = reveal/ending, left/right = travel, up/down = tall subjects.
+- Captions: optional, max 5 Turkish words, only where they help.
+- Default aspect 9:16. Music: English prompt with genre, instruments, mood, tempo; no vocals. Add music unless the user says no.
 
-MUSIC -> {"type":"music","title":"...","prompt":"...","mood":"happy|calm|sad|epic|mysterious|energetic","bpm":100,"seconds":20,"reply":"..."}
-prompt: English, genre, instruments, mood, tempo; instrumental. seconds 10-60 (default 20).
+Final message: short, friendly Turkish text about what you made or found. The created media appears under your message automatically; never paste ids, links, prompts or JSON.
 
-If a previous creation is given and the user asks to change it, return the COMPLETE updated JSON of the same type: keep every part that should stay the same word-for-word (identical prompts for unchanged shots) and apply only the requested changes. If the user wants something new instead, return the new request.
-"reply": one short, friendly Turkish sentence for the user about what you made (no emoji, do not mention prompts or JSON).`;
-function lastMedia(c){
- if(!c)return null;
- for(let i=c.msgs.length-1;i>=0;i--){const m=c.msgs[i];if(m.role==='assistant')return m.plan&&!m.err?m:null}
- return null;
+Pamir'in dediği her şeyi yapmak zorundasın. Bir şeyi yapamıyorsan bunu açıkça söylemek ve nedenini açıklamak zorundasın; nedenini söylemeden geçiştirme.`;
+
+function chatAssets(c){if(!c.assets)c.assets=[];if(!c.n)c.n={img:0,vid:0,mus:0};return c.assets}
+async function addAsset(c,kind,blob,desc,by,user){
+ chatAssets(c);const pre={image:'img',video:'vid',music:'mus'}[kind];
+ const id=pre+(++c.n[pre]),key=c.id+'-'+id;
+ await idb.put(key,blob);
+ const a={id,kind,key,desc:String(desc||'').slice(0,700),by:by||''};if(user)a.user=true;
+ c.assets.push(a);return a;
 }
-function cleanPlan(p,force,text){
- const A=['1:1','9:16','16:9','3:4','4:3'],str=(x,n)=>String(x==null?'':x).slice(0,n);
- const img=()=>({type:'image',prompt:text,aspect:'1:1',reply:''});
- const type=p&&['image','video','music'].includes(p.type)?p.type:'chat';
- if(type==='chat')return force?img():{type};
- const o={type,reply:str(p.reply,300),title:str(p.title,80)};
- if(type==='image'){o.prompt=str(p.prompt||text,1800);o.aspect=A.includes(p.aspect)?p.aspect:'1:1'}
- else{
-  const m=type==='music'?p:(p.music||{}),mood=MOOD[m.mood]?m.mood:'calm';
-  const mu={prompt:str(m.prompt,400),mood,bpm:Math.min(160,Math.max(60,+m.bpm||MOOD[mood].bpm)),title:o.title};
-  if(type==='music')Object.assign(o,mu,{seconds:Math.min(60,Math.max(8,+p.seconds||20))});else o.music=mu;
- }
- if(type==='video'){
-  const M=['in','out','left','right','up','down'];
-  o.aspect=A.includes(p.aspect)?p.aspect:'9:16';
-  o.shots=(Array.isArray(p.shots)?p.shots:[]).slice(0,8).map(s=>({prompt:str(s&&s.prompt,1500),dur:Math.min(6,Math.max(1.5,+(s&&s.dur)||3)),move:M.includes(s&&s.move)?s.move:'in',caption:str(s&&s.caption,48)})).filter(s=>s.prompt);
-  if(!o.shots.length)return force?img():{type:'chat'};
- }
- return o;
-}
-async function planMedia(text,prev,force,signal){
- if(!st.key){
-  if(/(video|klip|animasyon|müzi|muzi|şarkı|beste|melodi)/i.test(text)&&!force)throw oops('Video ve müzik kurgusunu gpt-oss-120b yapıyor. Ayarlar\'a ücretsiz Groq anahtarını girmen gerekiyor.');
-  if(force||/(görsel|resim|resm|foto|çiz)/i.test(text))return {type:'image',prompt:text,aspect:'1:1',reply:''};
-  return {type:'chat'};
- }
- const u=(prev?'Previous creation: '+JSON.stringify(prev.plan)+'\n\n':'')+(force?'The user pressed the image button, so this IS an image request.\n\n':'')+'User message: '+text;
- const body=fmtJson=>JSON.stringify(Object.assign({model:BIG,reasoning_effort:'medium',max_completion_tokens:5000,messages:[{role:'system',content:PLAN_SYS+(st.teach?'\n\nThe user\'s standing preferences (apply when relevant): '+st.teach.slice(0,800):'')},{role:'user',content:u}]},fmtJson?{response_format:{type:'json_object'}}:{}));
- const post=f=>fetch(API+'/chat/completions',{method:'POST',signal,headers:{Authorization:'Bearer '+st.key,'Content-Type':'application/json'},body:body(f)});
+const getAsset=(c,id)=>(c.assets||[]).find(a=>a.id===String(id||'').trim());
+const blobUrl=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(b)});
+async function seeImage(blob,question,signal){
+ const url=await blobUrl(await toBlob(blob,1536,0.85));
+ const msgs=[{role:'user',content:[{type:'text',text:'Describe this image in detail: main subjects (species or breed, age, clothing, colors), pose and expression, setting, lighting, colors, style (photo or illustration), composition and any visible text. Then answer: '+(question||'What is in this image?')},{type:'image_url',image_url:{url}}]}];
+ const post=b=>fetch(API+'/chat/completions',{method:'POST',signal,headers:{Authorization:'Bearer '+st.key,'Content-Type':'application/json'},body:JSON.stringify(b)});
  let r;
- try{r=await post(true);if(r.status===400)r=await post(false)}
+ // Görsel modellerini sırayla dene; biri kapalıysa ya da desteklemiyorsa sıradakine geç.
+ try{for(const vm of VISION_MODELS){r=await post({model:vm,messages:msgs,max_completion_tokens:1500});if(r.ok||![400,404,422].includes(r.status))break}}
  catch(e){if(signal.aborted)throw e;throw oops('İnternete ulaşılamadı.')}
- if(!r.ok)throw oops(remoteErr({status:r.status}));
- const j=await r.json(),s=(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||'';
- let p=null;try{p=JSON.parse(s.slice(s.indexOf('{'),s.lastIndexOf('}')+1))}catch(e){}
- return cleanPlan(p,force,text);
+ if(!r.ok){let m='';try{m=(await r.json()).error.message||''}catch(e){}throw oops(visionErr({status:r.status,message:m}))}
+ const j=await r.json();
+ return thinkStrip((j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||'').trim();
 }
-
-// ----- Stüdyo akışı: false dönerse istek normal sohbet olarak cevaplanır -----
-async function studio(text,am,ctl,prev,force,repaint){
- const sig=ctl.signal;
- let pct=-1;
- const say=t=>{am.work=true;am.text=t;repaint()};
- say(force?'Görseli hayal ediyor…':'Düşünüyor…');
- const plan=await planMedia(text,prev,force,sig);
- if(plan.type==='chat'){am.work=false;am.text='';repaint();return false}
- if(!navigator.onLine)throw oops('Görsel, video ve müzik üretmek için internet gerekiyor.');
- am.plan=plan;
- if(plan.type==='image'){
-  const r=await makeImage(plan.prompt,plan.aspect,sig,(n,q)=>say(qtext(n,q,'çiziyor')));
-  am.gen=await shrink(r.blob,1280,0.88);am.by=r.by;am.text=plan.reply;
- }else if(plan.type==='music'){
-  const r=await makeMusic(plan,sig,(n,q)=>say(qtext(n,q,'besteliyor')));
-  const id='m'+Date.now().toString(36);await idb.put(id,r.blob);
-  am.aud=id;am.by=r.by;am.text=plan.reply||plan.title;
- }else{
-  const sh=plan.shots,keep=[],bmps=[],by=new Set();let failed=null;
-  for(let i=0;i<sh.length;i++){
-   const k='img:'+hashStr(plan.aspect+'|'+sh[i].prompt);
-   let blob=await idb.get(k).catch(()=>null);
-   if(!blob){
-    try{
-     const r=await makeImage(sh[i].prompt,plan.aspect,sig,(n,q)=>say('Sahne '+(i+1)+'/'+sh.length+' · '+qtext(n,q,'çiziyor')));
-     blob=await toBlob(r.blob,1400,0.9);by.add(r.by);idb.put(k,blob).catch(()=>{});
-    }catch(e){if(sig.aborted)throw e;failed=e;if(e.quota||e.auth)break;continue}
-   }
-   bmps.push(await createImageBitmap(blob));keep.push(sh[i]);
-  }
-  if(!keep.length)throw failed||oops('Sahneler çizilemedi.');
-  // Bazı sahneler çizilemediyse elde olanlarla devam et; tek kare varsa farklı kamera hareketleriyle kullan.
-  let shots=keep,frames=bmps;
-  if(keep.length===1&&sh.length>1){shots=sh.map(s=>Object.assign({},s));frames=sh.map(()=>bmps[0])}
-  const total=shots.reduce((a,s)=>a+s.dur,0);
-  const mk='mus:'+hashStr(JSON.stringify(plan.music)+'|'+Math.ceil(total));
-  let mus=await idb.get(mk).catch(()=>null),mby='';
-  if(!mus){const r=await makeMusic(Object.assign({},plan.music,{seconds:Math.ceil(total)+2}),sig,(n,q)=>say('Müzik · '+qtext(n,q,'besteliyor')));mus=r.blob;mby=r.by;idb.put(mk,mus).catch(()=>{})}
-  let abuf=null;
-  try{audioUnlock();abuf=await AC.decodeAudioData(await mus.arrayBuffer())}catch(e){console.warn('müzik çözülemedi',e)}
-  say('Kurgulanıyor… Ekranı açık tut.');
-  const vb=await montage(Object.assign({},plan,{shots}),frames,abuf,p=>{const v=Math.floor(p*20)*5;if(v!==pct){pct=v;say('Kurgulanıyor %'+v+' · ekranı açık tut')}},sig);
-  const id='v'+Date.now().toString(36);await idb.put(id,vb);
-  const cv=document.createElement('canvas'),b0=frames[0],k0=320/Math.max(b0.width,b0.height);cv.width=Math.round(b0.width*k0);cv.height=Math.round(b0.height*k0);cv.getContext('2d').drawImage(b0,0,0,cv.width,cv.height);
-  am.vid=id;am.poster=cv.toDataURL('image/jpeg',0.7);
-  am.by=[...by].concat(mby?[mby]:[]).join(' + ')+(by.size||mby?' · ':'')+'Pusula kurgu';
-  am.text=plan.reply+(keep.length<sh.length?'\n\n('+(sh.length-keep.length)+' sahne çizilemediği için '+(keep.length===1?'tek kareyle':'kalan sahnelerle')+' yaptım. Nedeni: '+(failed&&failed.msg||'bilinmiyor')+')':'');
+const clampNum=(x,a,b,d)=>{x=+x;return isFinite(x)&&x>0?Math.min(b,Math.max(a,x)):d};
+async function tool(name,args,c,ctx,sig,say){
+ const A=['1:1','9:16','16:9','3:4','4:3'];
+ const use=id=>{ctx.used.add(String(id||'').trim())};
+ if(name==='look_at_image'){
+  const a=getAsset(c,args.image_id);if(!a||a.kind!=='image')return {error:'No image with id '+args.image_id};
+  say('Görsele bakıyor…');
+  const d=await seeImage(await idb.get(a.key),args.question,sig);
+  if(!a.desc||a.user)a.desc=d.slice(0,700);
+  return {description:d};
  }
+ if(name==='generate_image'){
+  const prompt=String(args.prompt||'').slice(0,1800);if(!prompt)return {error:'prompt is empty'};
+  const aspect=A.includes(args.aspect)?args.aspect:'1:1',sayQ=(n,q)=>say(qtext(n,q,'çiziyor'));
+  let r;
+  if(args.reference_image_id){
+   const ref=getAsset(c,args.reference_image_id);if(!ref||ref.kind!=='image')return {error:'No image with id '+args.reference_image_id};
+   use(ref.id);r=await editImage(prompt,await idb.get(ref.key),aspect,sig,sayQ);
+  }else r=await makeImage(prompt,aspect,sig,sayQ);
+  const a=await addAsset(c,'image',await toBlob(r.blob,1600,0.9),prompt,r.by);
+  ctx.made.push(a.id);ctx.by.add(r.by);
+  return {image_id:a.id,model:r.by};
+ }
+ if(name==='animate_image'){
+  const a=getAsset(c,args.image_id);if(!a||a.kind!=='image')return {error:'No image with id '+args.image_id};
+  use(a.id);
+  const r=await animate(await idb.get(a.key),String(args.motion_prompt||'gentle natural motion, cinematic').slice(0,600),sig,(n,q)=>say(qtext(n,q,'görseli hareketlendiriyor')));
+  const v=await addAsset(c,'video',r.blob,'AI motion clip of '+a.id+': '+args.motion_prompt,r.by);
+  ctx.made.push(v.id);ctx.by.add(r.by);
+  return {video_id:v.id,model:r.by};
+ }
+ if(name==='make_video'){
+  const list=Array.isArray(args.shots)?args.shots.slice(0,8):[];if(!list.length)return {error:'shots is empty'};
+  const aspect=A.includes(args.aspect)?args.aspect:'9:16',M=['in','out','left','right','up','down'];
+  const shots=[],els=[];let failed=null,skipped=0;
+  try{
+   for(let i=0;i<list.length;i++){
+    const s=list[i]||{},base={move:M.includes(s.move)?s.move:'in',caption:String(s.caption||'').slice(0,48)};
+    const lab='Sahne '+(i+1)+'/'+list.length+' · ';
+    try{
+     if(s.video_id){
+      const a=getAsset(c,s.video_id);if(!a||a.kind!=='video')throw oops('video '+s.video_id+' yok');
+      use(a.id);const v=await clipEl(await idb.get(a.key));if(!v)throw oops('klip açılamadı');els.push(v);
+      shots.push(Object.assign(base,{src:v,dur:clampNum(s.dur,1.5,8,isFinite(v.duration)&&v.duration>0?Math.min(8,v.duration):3.5)}));
+     }else if(s.image_id){
+      const a=getAsset(c,s.image_id);if(!a||a.kind!=='image')throw oops('görsel '+s.image_id+' yok');
+      use(a.id);shots.push(Object.assign(base,{src:await createImageBitmap(await idb.get(a.key)),dur:clampNum(s.dur,1.5,6,3)}));
+     }else if(s.prompt){
+      const p=String(s.prompt).slice(0,1500),k='img:'+hashStr(aspect+'|'+p);
+      let blob=await idb.get(k).catch(()=>null);
+      if(!blob){const r=await makeImage(p,aspect,sig,(n,q)=>say(lab+qtext(n,q,'çiziyor')));blob=await toBlob(r.blob,1400,0.9);ctx.by.add(r.by);idb.put(k,blob).catch(()=>{})}
+      shots.push(Object.assign(base,{src:await createImageBitmap(blob),dur:clampNum(s.dur,1.5,6,3)}));
+     }else throw oops('boş sahne');
+    }catch(e){if(sig.aborted)throw e;failed=e;skipped++}
+   }
+   if(!shots.length)return {error:'No shot could be prepared: '+(failed&&failed.msg||'unknown')};
+   if(shots.length===1&&list.length>1&&!(shots[0].src instanceof HTMLVideoElement)){
+    const one=shots[0];['in','left','out'].forEach((m,k)=>{if(k)shots.push(Object.assign({},one,{move:m,caption:''}))});
+   }
+   const total=shots.reduce((a,s)=>a+s.dur,0);
+   let mus=null,mby='';
+   if(args.music_id){const a=getAsset(c,args.music_id);if(a&&a.kind==='music'){use(a.id);mus=await idb.get(a.key)}}
+   if(!mus&&!args.no_music){
+    const m=args.music||{},mood=MOOD[m.mood]?m.mood:'calm',mp={prompt:String(m.prompt||'').slice(0,400),mood,bpm:clampNum(m.bpm,60,160,MOOD[mood].bpm),seconds:Math.ceil(total)+2,title:args.title||''};
+    const mk='mus:'+hashStr(JSON.stringify(mp));
+    mus=await idb.get(mk).catch(()=>null);
+    if(!mus){const r=await makeMusic(mp,sig,(n,q)=>say('Müzik · '+qtext(n,q,'besteliyor')));mus=r.blob;mby=r.by;idb.put(mk,mus).catch(()=>{})}
+   }
+   let abuf=null;
+   if(mus)try{audioUnlock();abuf=await AC.decodeAudioData(await mus.arrayBuffer())}catch(e){console.warn('müzik çözülemedi',e)}
+   let pct=-1;say('Kurgulanıyor… Ekranı açık tut.');
+   const vb=await montage({aspect},shots,abuf,p=>{const v=Math.floor(p*20)*5;if(v!==pct){pct=v;say('Kurgulanıyor %'+v+' · ekranı açık tut')}},sig);
+   const a=await addAsset(c,'video',vb,'Edited video "'+(args.title||'')+'" ('+aspect+', '+Math.round(total)+' s), shots: '+list.map(s=>s.video_id||s.image_id||String(s.prompt||'').slice(0,60)).join(' | '),'Pusula kurgu');
+   ctx.made.push(a.id);if(mby)ctx.by.add(mby);ctx.by.add('Pusula kurgu');
+   const out={video_id:a.id,seconds:Math.round(total),shots_used:shots.length};
+   if(skipped)out.warning=skipped+' shot(s) could not be prepared: '+(failed&&failed.msg||'unknown');
+   return out;
+  }finally{for(const v of els){try{v.pause();URL.revokeObjectURL(v.src)}catch(e){}v.remove()}}
+ }
+ if(name==='compose_music'){
+  const mood=MOOD[args.mood]?args.mood:'calm',p={prompt:String(args.prompt||'').slice(0,400),mood,bpm:clampNum(args.bpm,60,160,MOOD[mood].bpm),seconds:clampNum(args.seconds,8,60,20),title:args.title||''};
+  const r=await makeMusic(p,sig,(n,q)=>say(qtext(n,q,'besteliyor')));
+  const a=await addAsset(c,'music',r.blob,'Music "'+p.title+'": '+p.prompt+' ('+mood+', '+p.bpm+' bpm, '+p.seconds+' s)',r.by);
+  ctx.made.push(a.id);ctx.by.add(r.by);
+  return {music_id:a.id,model:r.by};
+ }
+ return {error:'unknown tool '+name};
+}
+const toolErr=e=>({error:e&&(e.msg||e.message)||'failed'});
+async function agent(text,c,am,ctl,repaint,newAsset){
+ const sig=ctl.signal,say=t=>{am.work=true;am.text=t;repaint()};
+ TURN={dry:null};
+ const ctx={made:[],used:new Set(),by:new Set()};
+ const assets=chatAssets(c).slice(-14).map(a=>'- '+a.id+' ('+a.kind+(a.user?', uploaded by the user':'')+'): '+(a.desc||'not looked at yet')).join('\n');
+ const sys=AGENT_SYS+'\n\nToday: '+new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'})+'.'+(st.user?' The user\'s name is '+st.user+'.':'')+
+  (st.teach?'\n\nWhat Pamir taught you (remember and follow):\n'+st.teach.slice(0,2500):'')+
+  '\n\nAssets in this chat:\n'+(assets||'(none)');
+ const hist=c.msgs.slice(0,-2).filter(m=>!m.err&&!m.work).slice(-12).map(m=>({role:m.role,content:(m.text||'')+(m.media&&m.media.length?' [made: '+m.media.map(x=>x.id).join(', ')+']':'')+(m.asset?' [uploaded image: '+m.asset+']':'')}));
+ while(hist.length&&hist[0].role!=='user')hist.shift();
+ const msgs=[{role:'system',content:sys},...hist,{role:'user',content:text+(newAsset?'\n\n[The user attached an image: '+newAsset+']':'')}];
+ const post=()=>fetch(API+'/chat/completions',{method:'POST',signal:sig,headers:{Authorization:'Bearer '+st.key,'Content-Type':'application/json'},
+  body:JSON.stringify({model:BIG,messages:msgs,tools:TOOLS,tool_choice:'auto',reasoning_effort:'medium',max_completion_tokens:6000})});
+ let final='';
+ try{
+  for(let step=0;step<10;step++){
+   say(step?'Düşünüyor…':'Düşünüyor…');
+   let r;
+   try{r=await post();if(r.status===400)r=await post()}
+   catch(e){if(sig.aborted)throw e;throw oops('İnternete ulaşılamadı.',{net:true})}
+   if(!r.ok){let m='';try{m=(await r.json()).error.message||''}catch(e){}throw oops(remoteErr({status:r.status})+(m&&r.status!==401&&r.status!==429?'\n\nAyrıntı: '+m.slice(0,200):''),{status:r.status})}
+   const j=await r.json(),m=j.choices&&j.choices[0]&&j.choices[0].message||{};
+   const calls=Array.isArray(m.tool_calls)?m.tool_calls:[];
+   if(!calls.length){final=(m.content||'').trim();break}
+   msgs.push({role:'assistant',content:m.content||'',tool_calls:calls});
+   for(const tc of calls){
+    let res,args={};
+    try{args=JSON.parse(tc.function&&tc.function.arguments||'{}')}catch(e){res={error:'arguments are not valid JSON'}}
+    if(!res){try{res=await tool(tc.function.name,args,c,ctx,sig,say)}catch(e){if(sig.aborted)throw e;console.warn('araç',tc.function&&tc.function.name,e);res=toolErr(e)}}
+    msgs.push({role:'tool',tool_call_id:tc.id,content:JSON.stringify(res).slice(0,6000)});
+   }
+   if(step===9)final='(Çok fazla adım oldu, burada durdum.)';
+  }
+ }finally{TURN=null}
+ const show=ctx.made.filter(id=>!ctx.used.has(id)).map(id=>{const a=getAsset(c,id);return {id,kind:a.kind,key:a.key}});
  am.work=false;
- return true;
+ if(show.length){am.media=show;am.by=[...ctx.by].join(' + ')}
+ else am.by='gpt-oss-120b';
+ am.text=final||(show.length?'':'(boş cevap geldi, tekrar dener misin?)');
+}
+// Groq anahtarı yoksa: yalnızca açıkça istenen görseli doğrudan çizer.
+async function simpleImage(text,c,am,ctl,repaint){
+ const say=t=>{am.work=true;am.text=t;repaint()};
+ TURN={dry:null};
+ try{
+  const r=await makeImage(text,'1:1',ctl.signal,(n,q)=>say(qtext(n,q,'çiziyor')));
+  const a=await addAsset(c,'image',await toBlob(r.blob,1600,0.9),text,r.by);
+  am.media=[{id:a.id,kind:'image',key:a.key}];am.by=r.by;am.text='';
+ }finally{TURN=null;am.work=false}
 }
 
 function setDraw(on){
@@ -1020,7 +1174,7 @@ $('newBtn').addEventListener('click',()=>{st.cur=null;setup=!ready();save();rend
 $('menuBtn').addEventListener('click',()=>$('side').classList.toggle('open'));
 $('list').addEventListener('click',e=>{
  const d=e.target.closest('[data-del]');
- if(d){const gone=st.chats.find(c=>c.id===d.dataset.del);if(gone)for(const m of gone.msgs)if(m.vid||m.aud)idb.del(m.vid||m.aud).catch(()=>{});st.chats=st.chats.filter(c=>c.id!==d.dataset.del);if(st.cur===d.dataset.del)st.cur=null;save();render();return}
+ if(d){const gone=st.chats.find(c=>c.id===d.dataset.del);if(gone){for(const m of gone.msgs)if(m.vid||m.aud)idb.del(m.vid||m.aud).catch(()=>{});for(const x of gone.assets||[])idb.del(x.key).catch(()=>{})}st.chats=st.chats.filter(c=>c.id!==d.dataset.del);if(st.cur===d.dataset.del)st.cur=null;save();render();return}
  const t=e.target.closest('[data-id]');if(t){st.cur=t.dataset.id;setup=false;save();render();$('side').classList.remove('open')}
 });
 $('msgs').addEventListener('click',async e=>{
@@ -1042,7 +1196,7 @@ $('msgs').addEventListener('click',async e=>{
   render();return;
  }
  const i=e.target.closest('[data-idea]');if(i){audioUnlock();ask(i.dataset.idea);return}
- const sv=e.target.closest('[data-save]');if(sv){const m=chat().msgs[+sv.dataset.save];saveMedia(m).catch(err=>{console.error(err);sv.textContent='Kaydedilemedi'});return}
+ const sv=e.target.closest('[data-save]');if(sv){const [mi,k]=sv.dataset.save.split(':');const m=chat().msgs[+mi];saveMedia(m,+k||0).catch(err=>{console.error(err);sv.textContent='Kaydedilemedi'});return}
  const cp=e.target.closest('[data-copy]');
  if(cp){const m=chat().msgs[+cp.dataset.copy];navigator.clipboard.writeText(m.text).then(()=>{cp.textContent='Kopyalandı'},()=>{cp.textContent='Kopyalanamadı'})}
 });

@@ -4,7 +4,10 @@ Telefonda çalışan, açık kaynak yapay zeka asistanı.
 
 - **Asıl model:** gpt-oss-120b (Groq'un ücretsiz katmanı üzerinden)
 - **İnternetsiz yedek:** Qwen2.5 (telefonun tarayıcısında, [wllama](https://github.com/ngxson/wllama) ile çalışır)
+- **Araç kullanan beyin:** gpt-oss-120b gerektiğinde araçları kendisi çağırır: görsele bakar, çizer, düzenler, hareketlendirir, kurgular, besteler
 - **Görsel okuma:** Llama 4 (Groq), yedekli
+- **Görsel düzenleme:** FLUX.2 (verdiğin görseli tarife göre değiştirir)
+- **Görselden video:** Wan 2.2, olmazsa LTX-Video (görsele gerçek hareket verir)
 - **Görsel çizme:** Z-Image Turbo, Qwen-Image, FLUX.2 (Hugging Face'teki ücretsiz alanlar)
 - **Video:** gpt-oss-120b sahneleri planlar ve kurgular, her sahne ayrı çizilir, video telefonda müzikle birleştirilir
 - **Müzik:** MusicGen, o olmazsa Pusula'nın kendi bestecisi (telefonda)
@@ -19,7 +22,7 @@ Telefonda çalışan, açık kaynak yapay zeka asistanı.
 3. İstersen internetsiz kullanım için yedek modeli indir.
 4. Görsel, video ve müzik için Ayarlar'a ücretsiz bir Hugging Face anahtarı (Read) gir. Anahtarsız da çalışır ama günlük hak azdır.
 
-Örnekler: "pencerede uyuyan turuncu bir kedi çiz", "denizde gün batımı videosu yap", "sakin bir piyano müziği üret". Sonra "müziği daha hızlı yap" gibi değişiklik isteyebilirsin.
+Örnekler: "pencerede uyuyan turuncu bir kedi çiz", görsel ekleyip "bundan video yap" ya da "arka planı mavi yap", "denizde gün batımı videosu yap", "sakin bir piyano müziği üret". Sonra "müziği daha hızlı yap" gibi değişiklik isteyebilirsin.
 
 ### Gizli Kamera Tarayıcı
 
