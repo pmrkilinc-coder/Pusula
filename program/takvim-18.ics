@@ -1,0 +1,2163 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Test Programi//TR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Test Programım
+X-WR-TIMEZONE:Europe/Istanbul
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:20261217@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20261217T150000Z
+DTEND:20261217T160000Z
+SUMMARY:Test: Fen s.89 + Türkçe s.125
+DESCRIPTION:Fen: 3. Ünite Vücudumuzdaki Sistemler\, Test 1\, sayfa 89\nT
+ ürkçe: 3. Tema İletişim ve Sosyal İlişkiler\, Test 1 (Sözcükte An
+ lam)\, sayfa 125
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Fen s.89 + Türkçe s.125
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261218@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20261218T150000Z
+DTEND:20261218T160000Z
+SUMMARY:Test: Sosyal s.90 + Matematik s.115
+DESCRIPTION:Sosyal: 3. Alan Ortak Mirasımız\, Test 7 (Osmanlı'nın Yeni
+ likleri)\, sayfa 90\nMatematik: 3. Tema İstatistiksel Araştırma Sürec
+ i\, Test 1\, sayfa 115
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Sosyal s.90 + Matematik s.115
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261220@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20261220T150000Z
+DTEND:20261220T160000Z
+SUMMARY:Test: Fen s.95 + Paragraf s.9
+DESCRIPTION:Fen: 3. Ünite Vücudumuzdaki Sistemler\, Test 2\, sayfa 95\nP
+ aragraf kitabı: 1. Konu Sözcükte Anlam\, Test 1\, sayfa 9
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Fen s.95 + Paragraf s.9
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261221@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20261221T150000Z
+DTEND:20261221T160000Z
+SUMMARY:Test: Fen s.102 + Türkçe s.130
+DESCRIPTION:Fen: 3. Ünite Vücudumuzdaki Sistemler\, Test 3\, sayfa 102\n
+ Türkçe: 3. Tema İletişim ve Sosyal İlişkiler\, Test 2 (Sözcükte A
+ nlam)\, sayfa 130
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Fen s.102 + Türkçe s.130
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261222@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20261222T150000Z
+DTEND:20261222T160000Z
+SUMMARY:Test: Sosyal s.93 + Matematik s.119
+DESCRIPTION:Sosyal: 3. Alan Ortak Mirasımız\, Test 8 (Osmanlı'nın Yeni
+ likleri)\, sayfa 93\nMatematik: 3. Tema İstatistiksel Araştırma Sürec
+ i\, Test 2\, sayfa 119
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Sosyal s.93 + Matematik s.119
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261224@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20261224T150000Z
+DTEND:20261224T160000Z
+SUMMARY:Test: Fen s.109 + Türkçe s.135
+DESCRIPTION:Fen: 3. Ünite Vücudumuzdaki Sistemler\, Test 4\, sayfa 109\n
+ Türkçe: 3. Tema İletişim ve Sosyal İlişkiler\, Test 3 (Cümlede Anl
+ am)\, sayfa 135
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Fen s.109 + Türkçe s.135
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261225@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20261225T150000Z
+DTEND:20261225T160000Z
+SUMMARY:Test: Sosyal s.95 + Matematik s.9
+DESCRIPTION:Sosyal: 3. Alan Ortak Mirasımız\, Test 9 (Osmanlı'nın Yeni
+ likleri)\, sayfa 95\nMatematik: 1. Tema Sayılar ve Nicelikler (1)\, Test
+  1\, sayfa 9
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Sosyal s.95 + Matematik s.9
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261227@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20261227T150000Z
+DTEND:20261227T160000Z
+SUMMARY:Test: Fen s.37 + Paragraf s.14
+DESCRIPTION:Fen: 2. Ünite Kuvvet ve Enerji\, Test 1\, sayfa 37\nParagraf 
+ kitabı: 1. Konu Sözcükte Anlam\, Test 2\, sayfa 14
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Fen s.37 + Paragraf s.14
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261228@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20261228T150000Z
+DTEND:20261228T160000Z
+SUMMARY:Test: Matematik s.124 + Sosyal s.98
+DESCRIPTION:Matematik: 3. Tema İstatistiksel Araştırma Süreci\, Test 3
+ \, sayfa 124\nSosyal: 3. Alan Ortak Mirasımız\, Test 10 (Osmanlı'nın 
+ Yenilikleri)\, sayfa 98
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Matematik s.124 + Sosyal s.98
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261229@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20261229T150000Z
+DTEND:20261229T160000Z
+SUMMARY:Test: Matematik s.14 + Fen s.115
+DESCRIPTION:Matematik: 1. Tema Sayılar ve Nicelikler (1)\, Test 2\, sayfa
+  14\nFen: 3. Ünite Vücudumuzdaki Sistemler\, Test 5\, sayfa 115
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Matematik s.14 + Fen s.115
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261231@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20261231T150000Z
+DTEND:20261231T160000Z
+SUMMARY:Test: Matematik s.19 + Türkçe s.139
+DESCRIPTION:Matematik: 1. Tema Sayılar ve Nicelikler (1)\, Test 3\, sayfa
+  19\nTürkçe: 3. Tema İletişim ve Sosyal İlişkiler\, Test 4 (Cümled
+ e Anlam)\, sayfa 139
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Matematik s.19 + Türkçe s.139
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270101@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270101T150000Z
+DTEND:20270101T160000Z
+SUMMARY:Test: Sosyal s.102 + Matematik s.24
+DESCRIPTION:Sosyal: 3. Alan Ortak Mirasımız\, Test 11 (Osmanlı Kültür
+  ve Medeniyeti)\, sayfa 102\nMatematik: 1. Tema Sayılar ve Nicelikler (1
+ )\, Test 4\, sayfa 24
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Sosyal s.102 + Matematik s.24
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270103@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270103T150000Z
+DTEND:20270103T160000Z
+SUMMARY:Test: Fen s.44 + Paragraf s.19
+DESCRIPTION:Fen: 2. Ünite Kuvvet ve Enerji\, Test 2\, sayfa 44\nParagraf 
+ kitabı: 1. Konu Sözcükte Anlam\, Test 3\, sayfa 19
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Fen s.44 + Paragraf s.19
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270104@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270104T150000Z
+DTEND:20270104T160000Z
+SUMMARY:Test: Matematik s.130 + Türkçe s.143
+DESCRIPTION:Matematik: 3. Tema İstatistiksel Araştırma Süreci\, Test 4
+ \, sayfa 130\nTürkçe: 3. Tema İletişim ve Sosyal İlişkiler\, Test 5
+  (Paragraf)\, sayfa 143
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Matematik s.130 + Türkçe s.143
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270105@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270105T150000Z
+DTEND:20270105T160000Z
+SUMMARY:Test: Matematik s.29 + Fen s.122
+DESCRIPTION:Matematik: 1. Tema Sayılar ve Nicelikler (1)\, Test 5\, sayfa
+  29\nFen: 3. Ünite Vücudumuzdaki Sistemler\, Test 6\, sayfa 122
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Matematik s.29 + Fen s.122
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270107@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270107T150000Z
+DTEND:20270107T160000Z
+SUMMARY:Test: Matematik s.35 + Türkçe s.148
+DESCRIPTION:Matematik: 1. Tema Sayılar ve Nicelikler (1)\, Test 6\, sayfa
+  35\nTürkçe: 3. Tema İletişim ve Sosyal İlişkiler\, Test 6 (Paragra
+ f)\, sayfa 148
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Matematik s.35 + Türkçe s.148
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270108@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270108T150000Z
+DTEND:20270108T160000Z
+SUMMARY:Test: Sosyal s.105 + Matematik s.41
+DESCRIPTION:Sosyal: 3. Alan Ortak Mirasımız\, Test 12 (Osmanlı Kültür
+  ve Medeniyeti)\, sayfa 105\nMatematik: 1. Tema Sayılar ve Nicelikler (1
+ )\, Test 7\, sayfa 41
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Sosyal s.105 + Matematik s.41
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270110@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270110T150000Z
+DTEND:20270110T160000Z
+SUMMARY:Test: Fen s.53 + Paragraf s.24
+DESCRIPTION:Fen: 2. Ünite Kuvvet ve Enerji\, Test 3\, sayfa 53\nParagraf 
+ kitabı: 1. Konu Sözcükte Anlam\, Test 4\, sayfa 24
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Fen s.53 + Paragraf s.24
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270111@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270111T150000Z
+DTEND:20270111T160000Z
+SUMMARY:Test: Sosyal s.107 + Matematik s.137
+DESCRIPTION:Sosyal: 3. Alan Ortak Mirasımız\, Test 13 (Osmanlı Kültür
+  ve Medeniyeti)\, sayfa 107\nMatematik: 4. Tema Dönüşüm\, Test 1\, sa
+ yfa 137
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Sosyal s.107 + Matematik s.137
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270112@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270112T150000Z
+DTEND:20270112T160000Z
+SUMMARY:Test: Fen s.131 + Türkçe s.153
+DESCRIPTION:Fen: 4. Ünite Işığın Kırılması ve Mercekler\, Test 1\,
+  sayfa 131\nTürkçe: 3. Tema İletişim ve Sosyal İlişkiler\, Test 7 (
+ Anlatım Bilgileri ve Düzyazı Türleri)\, sayfa 153
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Fen s.131 + Türkçe s.153
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270114@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270114T150000Z
+DTEND:20270114T160000Z
+SUMMARY:Test: Sosyal s.109 + Matematik s.47
+DESCRIPTION:Sosyal: 3. Alan Ortak Mirasımız\, Test 14 (Osmanlı Kültür
+  ve Medeniyeti)\, sayfa 109\nMatematik: 1. Tema Sayılar ve Nicelikler (1
+ )\, Test 8\, sayfa 47
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Sosyal s.109 + Matematik s.47
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270115@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270115T150000Z
+DTEND:20270115T160000Z
+SUMMARY:Test: Fen s.58 + Paragraf s.28
+DESCRIPTION:Fen: 2. Ünite Kuvvet ve Enerji\, Test 4\, sayfa 58\nParagraf 
+ kitabı: 1. Konu Sözcükte Anlam\, Test 5\, sayfa 28
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Fen s.58 + Paragraf s.28
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270117@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270117T150000Z
+DTEND:20270117T160000Z
+SUMMARY:Yanlış tekrarı: 40 soru
+DESCRIPTION:Son testlerde yanlış yaptığın 40 soruyu yeniden çöz
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Yanlış tekrarı: 40 soru
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270118@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270118T150000Z
+DTEND:20270118T160000Z
+SUMMARY:Test: Matematik s.144 + Fen s.138
+DESCRIPTION:Matematik: 4. Tema Dönüşüm\, Test 2\, sayfa 144\nFen: 4. 
+ Ünite Işığın Kırılması ve Mercekler\, Test 2\, sayfa 138
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Matematik s.144 + Fen s.138
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270119@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270119T150000Z
+DTEND:20270119T160000Z
+SUMMARY:Test: Türkçe s.159 + Sosyal s.115
+DESCRIPTION:Türkçe: 3. Tema İletişim ve Sosyal İlişkiler\, Test 8 (Y
+ azım Kuralları ve Noktalama)\, sayfa 159\nSosyal: 4. Alan Yaşayan Demo
+ krasimiz\, Test 1 (Cumhuriyet'in Nitelikleri)\, sayfa 115
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Türkçe s.159 + Sosyal s.115
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270121@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270121T150000Z
+DTEND:20270121T160000Z
+SUMMARY:Test: Matematik s.53 + Fen s.145
+DESCRIPTION:Matematik: 1. Tema Sayılar ve Nicelikler (1)\, Test 9\, sayfa
+  53\nFen: 4. Ünite Işığın Kırılması ve Mercekler\, Test 3\, sayfa
+  145
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Matematik s.53 + Fen s.145
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270122@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270122T150000Z
+DTEND:20270122T160000Z
+SUMMARY:Test: Türkçe s.164 + Sosyal s.118
+DESCRIPTION:Türkçe: 3. Tema İletişim ve Sosyal İlişkiler\, Test 9 (G
+ örsel Okuma\, Tablo-Grafik\, Mantık)\, sayfa 164\nSosyal: 4. Alan Yaşa
+ yan Demokrasimiz\, Test 2 (Cumhuriyet'in Nitelikleri)\, sayfa 118
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Türkçe s.164 + Sosyal s.118
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270124@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270124T150000Z
+DTEND:20270124T160000Z
+SUMMARY:Test: Matematik s.59 + Fen s.65 + Paragraf s.33
+DESCRIPTION:Matematik: 1. Tema Sayılar ve Nicelikler (1)\, Test 10\, sayf
+ a 59\nFen: 2. Ünite Kuvvet ve Enerji\, Test 5\, sayfa 65\nParagraf kitab
+ ı: 1. Konu Sözcükte Anlam\, Test 6\, sayfa 33
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Matematik s.59 + Fen s.65 + Paragraf s.33
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270125@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270125T150000Z
+DTEND:20270125T160000Z
+SUMMARY:Test: Matematik s.64 + Fen s.71 + Sosyal s.73
+DESCRIPTION:Matematik: 1. Tema Sayılar ve Nicelikler (1)\, Test 11\, sayf
+ a 64\nFen: 2. Ünite Kuvvet ve Enerji\, Test 6\, sayfa 71\nSosyal: 3. Ala
+ n Ortak Mirasımız\, Test 1 (Osmanlı'nın Cihan Devleti Olması)\, sayf
+ a 73
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Matematik s.64 + Fen s.71 + Sosyal s.73
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270126@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270126T150000Z
+DTEND:20270126T160000Z
+SUMMARY:Test: Matematik s.69 + Türkçe s.9 + Fen s.78
+DESCRIPTION:Matematik: 1. Tema Sayılar ve Nicelikler (1)\, Test 12\, sayf
+ a 69\nTürkçe: 1. Tema Hayat Boyu Gelişim\, Test 1 (Sözcükte Anlam)\,
+  sayfa 9\nFen: 2. Ünite Kuvvet ve Enerji\, Test 7\, sayfa 78
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Matematik s.69 + Türkçe s.9 + Fen s.78
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270128@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270128T150000Z
+DTEND:20270128T160000Z
+SUMMARY:Test: Matematik s.74 + Sosyal s.76 + Türkçe s.14
+DESCRIPTION:Matematik: 1. Tema Sayılar ve Nicelikler (1)\, Test 13\, sayf
+ a 74\nSosyal: 3. Alan Ortak Mirasımız\, Test 2 (Osmanlı'nın Cihan Dev
+ leti Olması)\, sayfa 76\nTürkçe: 1. Tema Hayat Boyu Gelişim\, Test 2 
+ (Sözcükte Anlam)\, sayfa 14
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Matematik s.74 + Sosyal s.76 + Türkçe s.14
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270129@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270129T150000Z
+DTEND:20270129T160000Z
+SUMMARY:Test: Matematik s.83 + Paragraf s.39 + Fen s.9
+DESCRIPTION:Matematik: 2. Tema Geometrik Nicelikler (1)\, Test 1\, sayfa 8
+ 3\nParagraf kitabı: 1. Konu Sözcükte Anlam\, Test 7\, sayfa 39\nFen: 1
+ . Ünite Uzay Çağı\, Test 1\, sayfa 9
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Matematik s.83 + Paragraf s.39 + Fen s.9
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270131@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270131T150000Z
+DTEND:20270131T160000Z
+SUMMARY:Test: Matematik s.90 + Sosyal s.79 + Türkçe s.19
+DESCRIPTION:Matematik: 2. Tema Geometrik Nicelikler (1)\, Test 2\, sayfa 9
+ 0\nSosyal: 3. Alan Ortak Mirasımız\, Test 3 (Osmanlı'nın Cihan Devlet
+ i Olması)\, sayfa 79\nTürkçe: 1. Tema Hayat Boyu Gelişim\, Test 3 (C
+ ümlede Anlam)\, sayfa 19
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Matematik s.90 + Sosyal s.79 + Türkçe s.19
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270201@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270201T150000Z
+DTEND:20270201T160000Z
+SUMMARY:Test: Sosyal s.82 + Türkçe s.24 + Fen s.14
+DESCRIPTION:Sosyal: 3. Alan Ortak Mirasımız\, Test 4 (Osmanlı'nın Ciha
+ n Devleti Olması)\, sayfa 82\nTürkçe: 1. Tema Hayat Boyu Gelişim\, Te
+ st 4 (Cümlede Anlam)\, sayfa 24\nFen: 1. Ünite Uzay Çağı\, Test 2\, 
+ sayfa 14
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Sosyal s.82 + Türkçe s.24 + Fen s.14
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270202@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270202T150000Z
+DTEND:20270202T160000Z
+SUMMARY:Test: Sosyal s.85 + Türkçe s.29 + Fen s.19
+DESCRIPTION:Sosyal: 3. Alan Ortak Mirasımız\, Test 5 (Osmanlı'nın Ciha
+ n Devleti Olması)\, sayfa 85\nTürkçe: 1. Tema Hayat Boyu Gelişim\, Te
+ st 5 (Paragraf)\, sayfa 29\nFen: 1. Ünite Uzay Çağı\, Test 3\, sayfa 
+ 19
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Sosyal s.85 + Türkçe s.29 + Fen s.19
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270204@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270204T150000Z
+DTEND:20270204T160000Z
+SUMMARY:Test: Sosyal s.88 + Türkçe s.34 + Matematik s.96
+DESCRIPTION:Sosyal: 3. Alan Ortak Mirasımız\, Test 6 (Osmanlı'nın Yeni
+ likleri)\, sayfa 88\nTürkçe: 1. Tema Hayat Boyu Gelişim\, Test 6 (Para
+ graf)\, sayfa 34\nMatematik: 2. Tema Geometrik Nicelikler (1)\, Test 3\, 
+ sayfa 96
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Sosyal s.88 + Türkçe s.34 + Matematik s.96
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270205@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270205T150000Z
+DTEND:20270205T160000Z
+SUMMARY:Test: Sosyal s.9 + Paragraf s.44 + Fen s.24
+DESCRIPTION:Sosyal: 1. Alan Birlikte Yaşamak\, Test 1 (Gruplarda ve Sosya
+ l Hayatta İletişim)\, sayfa 9\nParagraf kitabı: 1. Konu Sözcükte Anl
+ am\, Test 8\, sayfa 44\nFen: 1. Ünite Uzay Çağı\, Test 4\, sayfa 24
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Sosyal s.9 + Paragraf s.44 + Fen s.24
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270207@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270207T150000Z
+DTEND:20270207T160000Z
+SUMMARY:Test: Sosyal s.12 + Türkçe s.39 + Matematik s.102
+DESCRIPTION:Sosyal: 1. Alan Birlikte Yaşamak\, Test 2 (Gruplarda ve Sosya
+ l Hayatta İletişim)\, sayfa 12\nTürkçe: 1. Tema Hayat Boyu Gelişim\,
+  Test 7 (Anlatım Bilgileri ve Düzyazı Türleri)\, sayfa 39\nMatematik:
+  2. Tema Geometrik Nicelikler (1)\, Test 4\, sayfa 102
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Sosyal s.12 + Türkçe s.39 + Matematik s.102
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270208@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270208T150000Z
+DTEND:20270208T160000Z
+SUMMARY:Test: Türkçe s.179 + Sosyal s.121
+DESCRIPTION:Türkçe: 4. Tema Türk Sanatı\, Test 1 (Sözcükte Anlam)\, 
+ sayfa 179\nSosyal: 4. Alan Yaşayan Demokrasimiz\, Test 3 (Cumhuriyet'in 
+ Nitelikleri)\, sayfa 121
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Türkçe s.179 + Sosyal s.121
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270209@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270209T150000Z
+DTEND:20270209T160000Z
+SUMMARY:Test: Türkçe s.45 + Sosyal s.123
+DESCRIPTION:Türkçe: 1. Tema Hayat Boyu Gelişim\, Test 8 (Yazım Kuralla
+ rı ve Noktalama)\, sayfa 45\nSosyal: 4. Alan Yaşayan Demokrasimiz\, Tes
+ t 4 (Cumhuriyet'in Nitelikleri)\, sayfa 123
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Türkçe s.45 + Sosyal s.123
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270211@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270211T150000Z
+DTEND:20270211T160000Z
+SUMMARY:Test: Matematik s.153 + Türkçe s.49
+DESCRIPTION:Matematik: 5. Tema Geometrik Şekiller\, Test 1\, sayfa 153\nT
+ ürkçe: 1. Tema Hayat Boyu Gelişim\, Test 9 (Görsel Okuma\, Tablo-Graf
+ ik\, Mantık)\, sayfa 49
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Matematik s.153 + Türkçe s.49
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270212@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270212T150000Z
+DTEND:20270212T160000Z
+SUMMARY:Test: Sosyal s.15 + Matematik s.107
+DESCRIPTION:Sosyal: 1. Alan Birlikte Yaşamak\, Test 3 (Gruplarda ve Sosya
+ l Hayatta İletişim)\, sayfa 15\nMatematik: 2. Tema Geometrik Nicelikler
+  (1)\, Test 5\, sayfa 107
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Sosyal s.15 + Matematik s.107
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270214@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270214T150000Z
+DTEND:20270214T160000Z
+SUMMARY:Test: Fen s.152 + Paragraf s.49
+DESCRIPTION:Fen: 4. Ünite Işığın Kırılması ve Mercekler\, Test 4\,
+  sayfa 152\nParagraf kitabı: 1. Konu Sözcükte Anlam\, Test 9\, sayfa 4
+ 9
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Fen s.152 + Paragraf s.49
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270215@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270215T150000Z
+DTEND:20270215T160000Z
+SUMMARY:Test: Sosyal s.126 + Türkçe s.184
+DESCRIPTION:Sosyal: 4. Alan Yaşayan Demokrasimiz\, Test 5 (Yönetim Yapı
+ sı)\, sayfa 126\nTürkçe: 4. Tema Türk Sanatı\, Test 2 (Sözcükte An
+ lam)\, sayfa 184
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Sosyal s.126 + Türkçe s.184
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270216@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270216T150000Z
+DTEND:20270216T160000Z
+SUMMARY:Test: Sosyal s.129 + Matematik s.161
+DESCRIPTION:Sosyal: 4. Alan Yaşayan Demokrasimiz\, Test 6 (Yönetim Yapı
+ sı)\, sayfa 129\nMatematik: 5. Tema Geometrik Şekiller\, Test 2\, sayfa
+  161
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Sosyal s.129 + Matematik s.161
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270218@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270218T150000Z
+DTEND:20270218T160000Z
+SUMMARY:Test: Türkçe s.189 + Sosyal s.132
+DESCRIPTION:Türkçe: 4. Tema Türk Sanatı\, Test 3 (Cümlede Anlam)\, sa
+ yfa 189\nSosyal: 4. Alan Yaşayan Demokrasimiz\, Test 7 (Yönetim Yapıs
+ ı)\, sayfa 132
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Türkçe s.189 + Sosyal s.132
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270219@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270219T150000Z
+DTEND:20270219T160000Z
+SUMMARY:Test: Matematik s.169 + Paragraf s.54
+DESCRIPTION:Matematik: 6. Tema Sayılar ve Nicelikler (2)\, Test 1\, sayfa
+  169\nParagraf kitabı: 1. Konu Sözcükte Anlam\, Test 10\, sayfa 54
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Matematik s.169 + Paragraf s.54
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270221@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270221T150000Z
+DTEND:20270221T160000Z
+SUMMARY:Yanlış tekrarı: 40 soru
+DESCRIPTION:Son testlerde yanlış yaptığın 40 soruyu yeniden çöz
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Yanlış tekrarı: 40 soru
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270222@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270222T150000Z
+DTEND:20270222T160000Z
+SUMMARY:Test: Fen s.159 + Sosyal s.135
+DESCRIPTION:Fen: 4. Ünite Işığın Kırılması ve Mercekler\, Test 5\,
+  sayfa 159\nSosyal: 4. Alan Yaşayan Demokrasimiz\, Test 8 (Yönetim Yap
+ ısı)\, sayfa 135
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Fen s.159 + Sosyal s.135
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270223@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270223T150000Z
+DTEND:20270223T160000Z
+SUMMARY:Test: Fen s.167 + Sosyal s.138
+DESCRIPTION:Fen: 4. Ünite Işığın Kırılması ve Mercekler\, Test 6\,
+  sayfa 167\nSosyal: 4. Alan Yaşayan Demokrasimiz\, Test 9 (Demokrasinin 
+ Gelişimi)\, sayfa 138
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Fen s.167 + Sosyal s.138
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270225@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270225T150000Z
+DTEND:20270225T160000Z
+SUMMARY:Test: Matematik s.174 + Fen s.177
+DESCRIPTION:Matematik: 6. Tema Sayılar ve Nicelikler (2)\, Test 2\, sayfa
+  174\nFen: 5. Ünite Maddenin Doğasına Yolculuk\, Test 1\, sayfa 177
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Matematik s.174 + Fen s.177
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270226@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270226T150000Z
+DTEND:20270226T160000Z
+SUMMARY:Test: Türkçe s.194 + Sosyal s.17
+DESCRIPTION:Türkçe: 4. Tema Türk Sanatı\, Test 4 (Cümlede Anlam)\, sa
+ yfa 194\nSosyal: 1. Alan Birlikte Yaşamak\, Test 4 (Gruplarda ve Sosyal 
+ Hayatta İletişim)\, sayfa 17
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Türkçe s.194 + Sosyal s.17
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270228@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270228T150000Z
+DTEND:20270228T160000Z
+SUMMARY:Test: Matematik s.179 + Paragraf
+DESCRIPTION:Matematik: 6. Tema Sayılar ve Nicelikler (2)\, Test 3\, sayfa
+  179\nParagraf kitabı: 2. Konu Cümlede Anlam\, Test 1\, sayfa için kit
+ abın içindekilerine bak
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Matematik s.179 + Paragraf
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270301@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270301T150000Z
+DTEND:20270301T160000Z
+SUMMARY:Test: Türkçe s.198 + Fen s.183
+DESCRIPTION:Türkçe: 4. Tema Türk Sanatı\, Test 5 (Paragraf)\, sayfa 19
+ 8\nFen: 5. Ünite Maddenin Doğasına Yolculuk\, Test 2\, sayfa 183
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Türkçe s.198 + Fen s.183
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270302@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270302T150000Z
+DTEND:20270302T160000Z
+SUMMARY:Test: Türkçe s.203 + Sosyal s.141
+DESCRIPTION:Türkçe: 4. Tema Türk Sanatı\, Test 6 (Paragraf)\, sayfa 20
+ 3\nSosyal: 4. Alan Yaşayan Demokrasimiz\, Test 10 (Demokrasinin Gelişim
+ i)\, sayfa 141
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Türkçe s.203 + Sosyal s.141
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270304@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270304T150000Z
+DTEND:20270304T160000Z
+SUMMARY:Test: Matematik s.184 + Fen s.189
+DESCRIPTION:Matematik: 6. Tema Sayılar ve Nicelikler (2)\, Test 4\, sayfa
+  184\nFen: 5. Ünite Maddenin Doğasına Yolculuk\, Test 3\, sayfa 189
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Matematik s.184 + Fen s.189
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270305@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270305T150000Z
+DTEND:20270305T160000Z
+SUMMARY:Test: Türkçe s.65 + Sosyal s.144
+DESCRIPTION:Türkçe: 2. Tema Bir Hilal Uğruna\, Test 1 (Sözcükte Anlam
+ )\, sayfa 65\nSosyal: 4. Alan Yaşayan Demokrasimiz\, Test 11 (Demokrasin
+ in Gelişimi)\, sayfa 144
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Türkçe s.65 + Sosyal s.144
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270307@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270307T150000Z
+DTEND:20270307T160000Z
+SUMMARY:Test: Matematik s.190 + Fen s.29 + Paragraf
+DESCRIPTION:Matematik: 6. Tema Sayılar ve Nicelikler (2)\, Test 5\, sayfa
+  190\nFen: 1. Ünite Uzay Çağı\, Test 5\, sayfa 29\nParagraf kitabı: 
+ 2. Konu Cümlede Anlam\, Test 2\, sayfa için kitabın içindekilerine ba
+ k
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Matematik s.190 + Fen s.29 + Paragraf
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270308@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270308T150000Z
+DTEND:20270308T160000Z
+SUMMARY:Test: Paragraf + Sosyal s.20 + Türkçe s.70
+DESCRIPTION:Paragraf kitabı: 2. Konu Cümlede Anlam\, Test 3\, sayfa içi
+ n kitabın içindekilerine bak\nSosyal: 1. Alan Birlikte Yaşamak\, Test 
+ 5 (Özel Gereksinimliler İçin Fırsat Eşitliği)\, sayfa 20\nTürkçe:
+  2. Tema Bir Hilal Uğruna\, Test 2 (Sözcükte Anlam)\, sayfa 70
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Paragraf + Sosyal s.20 + Türkçe s.70
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270309@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270309T150000Z
+DTEND:20270309T160000Z
+SUMMARY:Test: Paragraf + Sosyal s.22 + Türkçe s.75
+DESCRIPTION:Paragraf kitabı: 2. Konu Cümlede Anlam\, Test 4\, sayfa içi
+ n kitabın içindekilerine bak\nSosyal: 1. Alan Birlikte Yaşamak\, Test 
+ 6 (Özel Gereksinimliler İçin Fırsat Eşitliği)\, sayfa 22\nTürkçe:
+  2. Tema Bir Hilal Uğruna\, Test 3 (Cümlede Anlam)\, sayfa 75
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Paragraf + Sosyal s.22 + Türkçe s.75
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270311@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270311T150000Z
+DTEND:20270311T160000Z
+SUMMARY:Test: Paragraf + Sosyal s.24 + Türkçe s.80
+DESCRIPTION:Paragraf kitabı: 2. Konu Cümlede Anlam\, Test 5\, sayfa içi
+ n kitabın içindekilerine bak\nSosyal: 1. Alan Birlikte Yaşamak\, Test 
+ 7 (Özel Gereksinimliler İçin Fırsat Eşitliği)\, sayfa 24\nTürkçe:
+  2. Tema Bir Hilal Uğruna\, Test 4 (Cümlede Anlam)\, sayfa 80
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Paragraf + Sosyal s.24 + Türkçe s.80
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270312@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270312T150000Z
+DTEND:20270312T160000Z
+SUMMARY:Test: Paragraf + Sosyal s.27 + Türkçe s.85
+DESCRIPTION:Paragraf kitabı: 2. Konu Cümlede Anlam\, Test 6\, sayfa içi
+ n kitabın içindekilerine bak\nSosyal: 1. Alan Birlikte Yaşamak\, Test 
+ 8 (Özel Gereksinimliler İçin Fırsat Eşitliği)\, sayfa 27\nTürkçe:
+  2. Tema Bir Hilal Uğruna\, Test 5 (Paragraf)\, sayfa 85
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Paragraf + Sosyal s.27 + Türkçe s.85
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270314@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270314T150000Z
+DTEND:20270314T160000Z
+SUMMARY:Test: Paragraf + Sosyal s.30 + Türkçe s.90
+DESCRIPTION:Paragraf kitabı: 2. Konu Cümlede Anlam\, Test 7\, sayfa içi
+ n kitabın içindekilerine bak\nSosyal: 1. Alan Birlikte Yaşamak\, Test 
+ 9 (Millî Meseleler Karşısında Türk Toplumu)\, sayfa 30\nTürkçe: 2.
+  Tema Bir Hilal Uğruna\, Test 6 (Paragraf)\, sayfa 90
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Paragraf + Sosyal s.30 + Türkçe s.90
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270315@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270315T150000Z
+DTEND:20270315T160000Z
+SUMMARY:Test: Sosyal s.147 + Matematik s.197
+DESCRIPTION:Sosyal: 4. Alan Yaşayan Demokrasimiz\, Test 12 (Demokrasinin 
+ Gelişimi)\, sayfa 147\nMatematik: 6. Tema Sayılar ve Nicelikler (2)\, T
+ est 6\, sayfa 197
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Sosyal s.147 + Matematik s.197
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270316@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270316T150000Z
+DTEND:20270316T160000Z
+SUMMARY:Test: Sosyal s.151 + Matematik s.204
+DESCRIPTION:Sosyal: 4. Alan Yaşayan Demokrasimiz\, Test 13 (Demokraside K
+ arşılaşılan Sorunlar)\, sayfa 151\nMatematik: 6. Tema Sayılar ve Nic
+ elikler (2)\, Test 7\, sayfa 204
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Sosyal s.151 + Matematik s.204
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270318@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270318T150000Z
+DTEND:20270318T160000Z
+SUMMARY:Test: Paragraf + Türkçe s.208
+DESCRIPTION:Paragraf kitabı: 2. Konu Cümlede Anlam\, Test 8\, sayfa içi
+ n kitabın içindekilerine bak\nTürkçe: 4. Tema Türk Sanatı\, Test 7 
+ (Anlatım Bilgileri ve Düzyazı Türleri)\, sayfa 208
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Paragraf + Türkçe s.208
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270319@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270319T150000Z
+DTEND:20270319T160000Z
+SUMMARY:Test: Sosyal s.33 + Matematik s.213
+DESCRIPTION:Sosyal: 1. Alan Birlikte Yaşamak\, Test 10 (Millî Meseleler 
+ Karşısında Türk Toplumu)\, sayfa 33\nMatematik: 7. Tema Veriden Olas
+ ılığa\, Test 1\, sayfa 213
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Sosyal s.33 + Matematik s.213
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270321@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270321T150000Z
+DTEND:20270321T160000Z
+SUMMARY:Test: Fen s.195 + Paragraf
+DESCRIPTION:Fen: 5. Ünite Maddenin Doğasına Yolculuk\, Test 4\, sayfa 1
+ 95\nParagraf kitabı: 2. Konu Cümlede Anlam\, Test 9\, sayfa için kitab
+ ın içindekilerine bak
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Fen s.195 + Paragraf
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270322@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270322T150000Z
+DTEND:20270322T160000Z
+SUMMARY:Test: Türkçe s.214 + Sosyal s.154
+DESCRIPTION:Türkçe: 4. Tema Türk Sanatı\, Test 8 (Yazım Kuralları ve
+  Noktalama)\, sayfa 214\nSosyal: 4. Alan Yaşayan Demokrasimiz\, Test 14 
+ (Demokraside Karşılaşılan Sorunlar)\, sayfa 154
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Türkçe s.214 + Sosyal s.154
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270323@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270323T150000Z
+DTEND:20270323T160000Z
+SUMMARY:Test: Türkçe s.219 + Matematik s.221
+DESCRIPTION:Türkçe: 4. Tema Türk Sanatı\, Test 9 (Görsel Okuma\, Tabl
+ o-Grafik\, Mantık)\, sayfa 219\nMatematik: 7. Tema Veriden Olasılığa\
+ , Test 2\, sayfa 221
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Türkçe s.219 + Matematik s.221
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270325@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270325T150000Z
+DTEND:20270325T160000Z
+SUMMARY:Test: Paragraf + Türkçe s.96
+DESCRIPTION:Paragraf kitabı: 2. Konu Cümlede Anlam\, Test 10\, sayfa iç
+ in kitabın içindekilerine bak\nTürkçe: 2. Tema Bir Hilal Uğruna\, Te
+ st 7 (Anlatım Bilgileri ve Düzyazı Türleri)\, sayfa 96
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Paragraf + Türkçe s.96
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270326@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270326T150000Z
+DTEND:20270326T160000Z
+SUMMARY:Test: Sosyal s.157 + Matematik s.228
+DESCRIPTION:Sosyal: 4. Alan Yaşayan Demokrasimiz\, Test 15 (Demokraside K
+ arşılaşılan Sorunlar)\, sayfa 157\nMatematik: 7. Tema Veriden Olasıl
+ ığa\, Test 3\, sayfa 228
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Sosyal s.157 + Matematik s.228
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270328@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270328T150000Z
+DTEND:20270328T160000Z
+SUMMARY:Test: Fen s.201 + Paragraf
+DESCRIPTION:Fen: 5. Ünite Maddenin Doğasına Yolculuk\, Test 5\, sayfa 2
+ 01\nParagraf kitabı: 3. Konu Paragraf\, Test 1\, sayfa için kitabın i
+ çindekilerine bak
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Fen s.201 + Paragraf
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270329@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270329T150000Z
+DTEND:20270329T160000Z
+SUMMARY:Test: Sosyal s.160 + Türkçe s.239
+DESCRIPTION:Sosyal: 4. Alan Yaşayan Demokrasimiz\, Test 16 (Demokraside K
+ arşılaşılan Sorunlar)\, sayfa 160\nTürkçe: 5. Tema Okuma Kültürü
+ \, Test 1 (Sözcükte Anlam)\, sayfa 239
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Sosyal s.160 + Türkçe s.239
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270330@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270330T150000Z
+DTEND:20270330T160000Z
+SUMMARY:Test: Sosyal s.167 + Paragraf
+DESCRIPTION:Sosyal: 5. Alan Hayatımızdaki Ekonomi\, Test 1 (Millî Kalk
+ ınma Hamleleri)\, sayfa 167\nParagraf kitabı: 3. Konu Paragraf\, Test 2
+ \, sayfa için kitabın içindekilerine bak
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Sosyal s.167 + Paragraf
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270401@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270401T150000Z
+DTEND:20270401T160000Z
+SUMMARY:Test: Türkçe s.103 + Sosyal s.36
+DESCRIPTION:Türkçe: 2. Tema Bir Hilal Uğruna\, Test 8 (Yazım Kurallar
+ ı ve Noktalama)\, sayfa 103\nSosyal: 1. Alan Birlikte Yaşamak\, Test 11
+  (Millî Meseleler Karşısında Türk Toplumu)\, sayfa 36
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Türkçe s.103 + Sosyal s.36
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270402@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270402T150000Z
+DTEND:20270402T160000Z
+SUMMARY:Test: Fen s.207 + Paragraf
+DESCRIPTION:Fen: 5. Ünite Maddenin Doğasına Yolculuk\, Test 6\, sayfa 2
+ 07\nParagraf kitabı: 3. Konu Paragraf\, Test 3\, sayfa için kitabın i
+ çindekilerine bak
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Fen s.207 + Paragraf
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270404@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270404T150000Z
+DTEND:20270404T160000Z
+SUMMARY:Yanlış tekrarı: 40 soru
+DESCRIPTION:Son testlerde yanlış yaptığın 40 soruyu yeniden çöz
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Yanlış tekrarı: 40 soru
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270405@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270405T150000Z
+DTEND:20270405T160000Z
+SUMMARY:Test: Sosyal s.170 + Türkçe s.244
+DESCRIPTION:Sosyal: 5. Alan Hayatımızdaki Ekonomi\, Test 2 (Millî Kalk
+ ınma Hamleleri)\, sayfa 170\nTürkçe: 5. Tema Okuma Kültürü\, Test 2
+  (Sözcükte Anlam)\, sayfa 244
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Sosyal s.170 + Türkçe s.244
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270406@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270406T150000Z
+DTEND:20270406T160000Z
+SUMMARY:Test: Sosyal s.173 + Fen s.213
+DESCRIPTION:Sosyal: 5. Alan Hayatımızdaki Ekonomi\, Test 3 (Millî Kalk
+ ınma Hamleleri)\, sayfa 173\nFen: 5. Ünite Maddenin Doğasına Yolculuk
+ \, Test 7\, sayfa 213
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Sosyal s.173 + Fen s.213
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270408@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270408T150000Z
+DTEND:20270408T160000Z
+SUMMARY:Test: Paragraf + Türkçe s.249
+DESCRIPTION:Paragraf kitabı: 3. Konu Paragraf\, Test 4\, sayfa için kita
+ bın içindekilerine bak\nTürkçe: 5. Tema Okuma Kültürü\, Test 3 (C
+ ümlede Anlam)\, sayfa 249
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Paragraf + Türkçe s.249
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270409@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270409T150000Z
+DTEND:20270409T160000Z
+SUMMARY:Test: Sosyal s.39 + Matematik s.237
+DESCRIPTION:Sosyal: 1. Alan Birlikte Yaşamak\, Test 12 (Millî Meseleler 
+ Karşısında Türk Toplumu)\, sayfa 39\nMatematik: 8. Tema Cebirsel Dü
+ şünme ve Değişimler\, Test 1\, sayfa 237
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Sosyal s.39 + Matematik s.237
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270411@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270411T150000Z
+DTEND:20270411T160000Z
+SUMMARY:Test: Fen s.218 + Paragraf
+DESCRIPTION:Fen: 5. Ünite Maddenin Doğasına Yolculuk\, Test 8\, sayfa 2
+ 18\nParagraf kitabı: 3. Konu Paragraf\, Test 5\, sayfa için kitabın i
+ çindekilerine bak
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Fen s.218 + Paragraf
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270412@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270412T150000Z
+DTEND:20270412T160000Z
+SUMMARY:Test: Sosyal s.176 + Türkçe s.253
+DESCRIPTION:Sosyal: 5. Alan Hayatımızdaki Ekonomi\, Test 4 (Üretim\, Da
+ ğıtım\, Tüketim Döngüsü)\, sayfa 176\nTürkçe: 5. Tema Okuma Kül
+ türü\, Test 4 (Cümlede Anlam)\, sayfa 253
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Sosyal s.176 + Türkçe s.253
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270413@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270413T150000Z
+DTEND:20270413T160000Z
+SUMMARY:Test: Sosyal s.45 + Paragraf
+DESCRIPTION:Sosyal: 2. Alan Evimiz Dünya\, Test 1 (Küreselleşmenin Etki
+ si)\, sayfa 45\nParagraf kitabı: 3. Konu Paragraf\, Test 6\, sayfa için
+  kitabın içindekilerine bak
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Sosyal s.45 + Paragraf
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270415@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270415T150000Z
+DTEND:20270415T160000Z
+SUMMARY:Test: Sosyal s.48 + Türkçe s.108
+DESCRIPTION:Sosyal: 2. Alan Evimiz Dünya\, Test 2 (Küreselleşmenin Etki
+ si)\, sayfa 48\nTürkçe: 2. Tema Bir Hilal Uğruna\, Test 9 (Görsel Oku
+ ma\, Tablo-Grafik\, Mantık)\, sayfa 108
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Sosyal s.48 + Türkçe s.108
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270416@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270416T150000Z
+DTEND:20270416T160000Z
+SUMMARY:Test: Sosyal s.51 + Matematik s.242
+DESCRIPTION:Sosyal: 2. Alan Evimiz Dünya\, Test 3 (Küreselleşmenin Etki
+ si)\, sayfa 51\nMatematik: 8. Tema Cebirsel Düşünme ve Değişimler\, 
+ Test 2\, sayfa 242
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Sosyal s.51 + Matematik s.242
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270418@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270418T150000Z
+DTEND:20270418T160000Z
+SUMMARY:Test: Fen s.224 + Paragraf s.147
+DESCRIPTION:Fen: 5. Ünite Maddenin Doğasına Yolculuk\, Test 9\, sayfa 2
+ 24\nParagraf kitabı: 3. Konu Paragraf\, Test 7\, sayfa 147
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Fen s.224 + Paragraf s.147
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270419@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270419T150000Z
+DTEND:20270419T160000Z
+SUMMARY:Test: Sosyal s.179 + Türkçe s.257
+DESCRIPTION:Sosyal: 5. Alan Hayatımızdaki Ekonomi\, Test 5 (Üretim\, Da
+ ğıtım\, Tüketim Döngüsü)\, sayfa 179\nTürkçe: 5. Tema Okuma Kül
+ türü\, Test 5 (Paragraf)\, sayfa 257
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Sosyal s.179 + Türkçe s.257
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270420@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270420T150000Z
+DTEND:20270420T160000Z
+SUMMARY:Test: Sosyal s.182 + Paragraf s.152
+DESCRIPTION:Sosyal: 5. Alan Hayatımızdaki Ekonomi\, Test 6 (Üretim\, Da
+ ğıtım\, Tüketim Döngüsü)\, sayfa 182\nParagraf kitabı: 3. Konu Pa
+ ragraf\, Test 8\, sayfa 152
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Sosyal s.182 + Paragraf s.152
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270422@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270422T150000Z
+DTEND:20270422T160000Z
+SUMMARY:Test: Türkçe s.263 + Sosyal s.54
+DESCRIPTION:Türkçe: 5. Tema Okuma Kültürü\, Test 6 (Paragraf)\, sayfa
+  263\nSosyal: 2. Alan Evimiz Dünya\, Test 4 (Küreselleşmenin Etkisi)\,
+  sayfa 54
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Türkçe s.263 + Sosyal s.54
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270423@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270423T150000Z
+DTEND:20270423T160000Z
+SUMMARY:Test: Fen s.229 + Paragraf s.157
+DESCRIPTION:Fen: 5. Ünite Maddenin Doğasına Yolculuk\, Test 10\, sayfa 
+ 229\nParagraf kitabı: 3. Konu Paragraf\, Test 9\, sayfa 157
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Fen s.229 + Paragraf s.157
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270425@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270425T150000Z
+DTEND:20270425T160000Z
+SUMMARY:Yanlış tekrarı: 40 soru
+DESCRIPTION:Son testlerde yanlış yaptığın 40 soruyu yeniden çöz
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Yanlış tekrarı: 40 soru
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270426@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270426T150000Z
+DTEND:20270426T160000Z
+SUMMARY:Test: Sosyal s.187 + Fen s.235
+DESCRIPTION:Sosyal: 6. Alan Teknoloji ve Sosyal Bilimler\, Test 1 (Bilim v
+ e Teknolojinin Geleceğe Etkisi)\, sayfa 187\nFen: 5. Ünite Maddenin Do
+ ğasına Yolculuk\, Test 11\, sayfa 235
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Sosyal s.187 + Fen s.235
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270427@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270427T150000Z
+DTEND:20270427T160000Z
+SUMMARY:Test: Sosyal s.59 + Paragraf s.164
+DESCRIPTION:Sosyal: 2. Alan Evimiz Dünya\, Test 5 (Küresel Sorunlar ve 
+ Ülkemizin Rolü)\, sayfa 59\nParagraf kitabı: 3. Konu Paragraf\, Test 1
+ 0\, sayfa 164
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Sosyal s.59 + Paragraf s.164
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270429@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270429T150000Z
+DTEND:20270429T160000Z
+SUMMARY:Test: Sosyal s.62 + Türkçe s.269
+DESCRIPTION:Sosyal: 2. Alan Evimiz Dünya\, Test 6 (Küresel Sorunlar ve 
+ Ülkemizin Rolü)\, sayfa 62\nTürkçe: 5. Tema Okuma Kültürü\, Test 7
+  (Anlatım Bilgileri ve Düzyazı Türleri)\, sayfa 269
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Sosyal s.62 + Türkçe s.269
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270430@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270430T150000Z
+DTEND:20270430T160000Z
+SUMMARY:Test: Sosyal s.65 + Matematik s.248
+DESCRIPTION:Sosyal: 2. Alan Evimiz Dünya\, Test 7 (Küresel Sorunlar ve 
+ Ülkemizin Rolü)\, sayfa 65\nMatematik: 8. Tema Cebirsel Düşünme ve D
+ eğişimler\, Test 3\, sayfa 248
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Sosyal s.65 + Matematik s.248
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270502@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270502T150000Z
+DTEND:20270502T160000Z
+SUMMARY:Test: Fen s.243 + Paragraf s.169
+DESCRIPTION:Fen: 6. Ünite Elektriklenme\, Test 1\, sayfa 243\nParagraf ki
+ tabı: 3. Konu Paragraf\, Test 11\, sayfa 169
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Fen s.243 + Paragraf s.169
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270503@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270503T150000Z
+DTEND:20270503T160000Z
+SUMMARY:Test: Sosyal s.190 + Paragraf s.176
+DESCRIPTION:Sosyal: 6. Alan Teknoloji ve Sosyal Bilimler\, Test 2 (Bilim v
+ e Teknolojinin Geleceğe Etkisi)\, sayfa 190\nParagraf kitabı: 3. Konu P
+ aragraf\, Test 12\, sayfa 176
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Sosyal s.190 + Paragraf s.176
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270504@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270504T150000Z
+DTEND:20270504T160000Z
+SUMMARY:Test: Türkçe s.275 + Sosyal s.193
+DESCRIPTION:Türkçe: 5. Tema Okuma Kültürü\, Test 8 (Yazım Kuralları
+  ve Noktalama)\, sayfa 275\nSosyal: 6. Alan Teknoloji ve Sosyal Bilimler\
+ , Test 3 (Bilim ve Teknolojinin Geleceğe Etkisi)\, sayfa 193
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Türkçe s.275 + Sosyal s.193
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270506@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270506T150000Z
+DTEND:20270506T160000Z
+SUMMARY:Test: Paragraf s.181 + Türkçe s.280
+DESCRIPTION:Paragraf kitabı: 3. Konu Paragraf\, Test 13\, sayfa 181\nTür
+ kçe: 5. Tema Okuma Kültürü\, Test 9 (Görsel Okuma\, Tablo-Grafik\, M
+ antık)\, sayfa 280
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Paragraf s.181 + Türkçe s.280
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270507@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270507T150000Z
+DTEND:20270507T160000Z
+SUMMARY:Test: Sosyal s.68 + Matematik s.255
+DESCRIPTION:Sosyal: 2. Alan Evimiz Dünya\, Test 8 (Küresel Sorunlar ve 
+ Ülkemizin Rolü)\, sayfa 68\nMatematik: 8. Tema Cebirsel Düşünme ve D
+ eğişimler\, Test 4\, sayfa 255
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Sosyal s.68 + Matematik s.255
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270509@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270509T150000Z
+DTEND:20270509T160000Z
+SUMMARY:Test: Fen s.252 + Paragraf s.186
+DESCRIPTION:Fen: 6. Ünite Elektriklenme\, Test 2\, sayfa 252\nParagraf ki
+ tabı: 3. Konu Paragraf\, Test 14\, sayfa 186
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Fen s.252 + Paragraf s.186
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270510@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270510T150000Z
+DTEND:20270510T160000Z
+SUMMARY:Test: Paragraf s.191 + Türkçe s.293
+DESCRIPTION:Paragraf kitabı: 3. Konu Paragraf\, Test 15\, sayfa 191\nTür
+ kçe: 6. Tema Hak ve Sorumluluklar\, Test 1 (Sözcükte Anlam)\, sayfa 29
+ 3
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Paragraf s.191 + Türkçe s.293
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270511@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270511T150000Z
+DTEND:20270511T160000Z
+SUMMARY:Test: Paragraf s.196 + Sosyal s.196
+DESCRIPTION:Paragraf kitabı: 3. Konu Paragraf\, Test 16\, sayfa 196\nSosy
+ al: 6. Alan Teknoloji ve Sosyal Bilimler\, Test 4 (Bilim ve Teknolojinin 
+ Geleceğe Etkisi)\, sayfa 196
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Paragraf s.196 + Sosyal s.196
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270513@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270513T150000Z
+DTEND:20270513T160000Z
+SUMMARY:Test: Fen s.260 + Paragraf s.201
+DESCRIPTION:Fen: 6. Ünite Elektriklenme\, Test 3\, sayfa 260\nParagraf ki
+ tabı: 3. Konu Paragraf\, Test 17\, sayfa 201
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Fen s.260 + Paragraf s.201
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270514@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270514T150000Z
+DTEND:20270514T160000Z
+SUMMARY:Test: Türkçe s.299 + Sosyal s.200
+DESCRIPTION:Türkçe: 6. Tema Hak ve Sorumluluklar\, Test 2 (Sözcükte An
+ lam)\, sayfa 299\nSosyal: 6. Alan Teknoloji ve Sosyal Bilimler\, Test 5 (
+ Sosyal Bilimlerin Çalışma Alanları)\, sayfa 200
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Türkçe s.299 + Sosyal s.200
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270516@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270516T150000Z
+DTEND:20270516T160000Z
+SUMMARY:Test: Fen s.267 + Paragraf s.206
+DESCRIPTION:Fen: 6. Ünite Elektriklenme\, Test 4\, sayfa 267\nParagraf ki
+ tabı: 3. Konu Paragraf\, Test 18\, sayfa 206
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Fen s.267 + Paragraf s.206
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270517@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270517T150000Z
+DTEND:20270517T160000Z
+SUMMARY:Test: Türkçe s.305 + Sosyal s.203
+DESCRIPTION:Türkçe: 6. Tema Hak ve Sorumluluklar\, Test 3 (Cümlede Anla
+ m)\, sayfa 305\nSosyal: 6. Alan Teknoloji ve Sosyal Bilimler\, Test 6 (So
+ syal Bilimlerin Çalışma Alanları)\, sayfa 203
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Türkçe s.305 + Sosyal s.203
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270518@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270518T150000Z
+DTEND:20270518T160000Z
+SUMMARY:Test: Paragraf s.213 + Türkçe s.310
+DESCRIPTION:Paragraf kitabı: 4. Konu Anlatım Bilgileri\, Test 1\, sayfa 
+ 213\nTürkçe: 6. Tema Hak ve Sorumluluklar\, Test 4 (Cümlede Anlam)\, s
+ ayfa 310
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Paragraf s.213 + Türkçe s.310
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270520@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270520T150000Z
+DTEND:20270520T160000Z
+SUMMARY:Test: Sosyal s.206 + Matematik s.261
+DESCRIPTION:Sosyal: 6. Alan Teknoloji ve Sosyal Bilimler\, Test 7 (Sosyal 
+ Bilimlerin Çalışma Alanları)\, sayfa 206\nMatematik: 8. Tema Cebirsel
+  Düşünme ve Değişimler\, Test 5\, sayfa 261
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Sosyal s.206 + Matematik s.261
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270521@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270521T150000Z
+DTEND:20270521T160000Z
+SUMMARY:Test: Fen s.275 + Paragraf s.219
+DESCRIPTION:Fen: 6. Ünite Elektriklenme\, Test 6\, sayfa 275\nParagraf ki
+ tabı: 4. Konu Anlatım Bilgileri\, Test 2\, sayfa 219
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Fen s.275 + Paragraf s.219
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270523@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270523T150000Z
+DTEND:20270523T160000Z
+SUMMARY:Yanlış tekrarı: 40 soru
+DESCRIPTION:Son testlerde yanlış yaptığın 40 soruyu yeniden çöz
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Yanlış tekrarı: 40 soru
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270524@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270524T150000Z
+DTEND:20270524T160000Z
+SUMMARY:Test: Fen s.293 + Paragraf s.224
+DESCRIPTION:Fen: 7. Ünite Sürdürülebilir Yaşam ve Enerji\, Test 1\, s
+ ayfa 293\nParagraf kitabı: 4. Konu Anlatım Bilgileri\, Test 3\, sayfa 2
+ 24
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Fen s.293 + Paragraf s.224
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270525@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270525T150000Z
+DTEND:20270525T160000Z
+SUMMARY:Test: Fen s.300 + Sosyal s.210
+DESCRIPTION:Fen: 7. Ünite Sürdürülebilir Yaşam ve Enerji\, Test 2\, s
+ ayfa 300\nSosyal: 6. Alan Teknoloji ve Sosyal Bilimler\, Test 8 (Sosyal B
+ ilimlerin Çalışma Alanları)\, sayfa 210
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Fen s.300 + Sosyal s.210
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270527@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270527T150000Z
+DTEND:20270527T160000Z
+SUMMARY:Test: Paragraf s.231 + Fen s.306
+DESCRIPTION:Paragraf kitabı: 5. Konu Mantık Muhakeme\, Test 1\, sayfa 23
+ 1\nFen: 7. Ünite Sürdürülebilir Yaşam ve Enerji\, Test 3\, sayfa 306
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Paragraf s.231 + Fen s.306
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270528@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270528T150000Z
+DTEND:20270528T160000Z
+SUMMARY:Test: Türkçe s.314 + Sosyal s.213
+DESCRIPTION:Türkçe: 6. Tema Hak ve Sorumluluklar\, Test 5 (Paragraf)\, s
+ ayfa 314\nSosyal: 6. Alan Teknoloji ve Sosyal Bilimler\, Test 9 (Toplumsa
+ l Problemlere Çözüm)\, sayfa 213
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Türkçe s.314 + Sosyal s.213
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270530@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270530T150000Z
+DTEND:20270530T160000Z
+SUMMARY:Test: Matematik s.273 + Paragraf s.238
+DESCRIPTION:Matematik: 9. Tema Geometrik Nicelikler (2)\, Test 1\, sayfa 2
+ 73\nParagraf kitabı: 5. Konu Mantık Muhakeme\, Test 2\, sayfa 238
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Matematik s.273 + Paragraf s.238
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270531@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270531T150000Z
+DTEND:20270531T160000Z
+SUMMARY:Test: Türkçe s.319 + Fen s.314
+DESCRIPTION:Türkçe: 6. Tema Hak ve Sorumluluklar\, Test 6 (Paragraf)\, s
+ ayfa 319\nFen: 7. Ünite Sürdürülebilir Yaşam ve Enerji\, Test 4\, sa
+ yfa 314
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Türkçe s.319 + Fen s.314
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270601@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270601T150000Z
+DTEND:20270601T160000Z
+SUMMARY:Test: Paragraf s.245 + Türkçe s.325
+DESCRIPTION:Paragraf kitabı: 5. Konu Mantık Muhakeme\, Test 3\, sayfa 24
+ 5\nTürkçe: 6. Tema Hak ve Sorumluluklar\, Test 7 (Anlatım Bilgileri ve
+  Düzyazı Türleri)\, sayfa 325
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Paragraf s.245 + Türkçe s.325
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270603@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270603T150000Z
+DTEND:20270603T160000Z
+SUMMARY:Test: Sosyal s.216 + Matematik s.280
+DESCRIPTION:Sosyal: 6. Alan Teknoloji ve Sosyal Bilimler\, Test 10 (Toplum
+ sal Problemlere Çözüm)\, sayfa 216\nMatematik: 9. Tema Geometrik Nicel
+ ikler (2)\, Test 2\, sayfa 280
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Sosyal s.216 + Matematik s.280
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270604@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270604T150000Z
+DTEND:20270604T160000Z
+SUMMARY:Test: Fen s.320 + Paragraf s.253
+DESCRIPTION:Fen: 7. Ünite Sürdürülebilir Yaşam ve Enerji\, Test 5\, s
+ ayfa 320\nParagraf kitabı: 6. Konu Görsel\, Grafik ve Tablo\, Test 1\, 
+ sayfa 253
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Fen s.320 + Paragraf s.253
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270606@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270606T150000Z
+DTEND:20270606T160000Z
+SUMMARY:Yanlış tekrarı: 40 soru
+DESCRIPTION:Son testlerde yanlış yaptığın 40 soruyu yeniden çöz
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Yanlış tekrarı: 40 soru
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270607@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270607T150000Z
+DTEND:20270607T160000Z
+SUMMARY:Test: Türkçe s.331 + Paragraf s.268
+DESCRIPTION:Türkçe: 6. Tema Hak ve Sorumluluklar\, Test 8 (Yazım Kurall
+ arı ve Noktalama)\, sayfa 331\nParagraf kitabı: 6. Konu Görsel\, Grafi
+ k ve Tablo\, Test 2\, sayfa 268
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Türkçe s.331 + Paragraf s.268
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270608@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270608T150000Z
+DTEND:20270608T160000Z
+SUMMARY:Test: Türkçe s.335 + Sosyal s.219
+DESCRIPTION:Türkçe: 6. Tema Hak ve Sorumluluklar\, Test 9 (Görsel Okuma
+ \, Tablo-Grafik\, Mantık)\, sayfa 335\nSosyal: 6. Alan Teknoloji ve Sosy
+ al Bilimler\, Test 11 (Toplumsal Problemlere Çözüm)\, sayfa 219
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Türkçe s.335 + Sosyal s.219
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270610@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270610T150000Z
+DTEND:20270610T160000Z
+SUMMARY:Test: Matematik s.285 + Fen s.327
+DESCRIPTION:Matematik: 9. Tema Geometrik Nicelikler (2)\, Test 3\, sayfa 2
+ 85\nFen: 7. Ünite Sürdürülebilir Yaşam ve Enerji\, Test 6\, sayfa 32
+ 7
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Matematik s.285 + Fen s.327
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270611@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270611T150000Z
+DTEND:20270611T160000Z
+SUMMARY:Test: Paragraf s.284
+DESCRIPTION:Paragraf kitabı: 6. Konu Görsel\, Grafik ve Tablo\, Test 3\,
+  sayfa 284
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Paragraf s.284
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270614@test-programi
+DTSTAMP:20261215T190000Z
+DTSTART:20270614T150000Z
+DTEND:20270614T160000Z
+SUMMARY:Test: Matematik s.290
+DESCRIPTION:Matematik: 9. Tema Geometrik Nicelikler (2)\, Test 4\, sayfa 2
+ 90
+URL:https://pmrkilinc-coder.github.io/Pusula/program/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Test: Matematik s.290
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
